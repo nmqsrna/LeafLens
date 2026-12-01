@@ -1,0 +1,169 @@
+<resources>
+    <!-- App -->
+    <string name="app_tagline">Kesan penyakit daun dengan kamera anda</string>
+
+    <!-- Login screen -->
+    <string name="login_title">Selamat kembali</string>
+    <string name="login_subtitle">Log masuk untuk teruskan</string>
+    <string name="hint_email">E-mel</string>
+    <string name="hint_password">Kata laluan</string>
+    <string name="btn_login">Log Masuk</string>
+    <string name="btn_forgot_password">Lupa kata laluan?</string>
+    <string name="label_or">atau</string>
+    <string name="btn_google">Teruskan dengan Google</string>
+    <string name="label_no_account">Tiada akaun?</string>
+    <string name="btn_create_account">Cipta Akaun</string>
+    <string name="msg_logging_in">Sedang log masuk…</string>
+
+    <!-- Login messages -->
+    <string name="error_email_required">Sila masukkan e-mel anda</string>
+    <string name="error_email_invalid">Sila masukkan e-mel yang sah</string>
+    <string name="error_password_required">Sila masukkan kata laluan anda</string>
+    <string name="error_login_failed">E-mel atau kata laluan tidak betul</string>
+    <string name="error_account_locked">Terlalu banyak percubaan gagal. Cuba lagi dalam %1$d minit.</string>
+    <string name="error_use_google">Akaun ini menggunakan log masuk Google. Sila tekan \"Teruskan dengan Google\".</string>
+    <string name="error_generic">Ralat berlaku. Sila cuba lagi.</string>
+    <string name="msg_login_success">Log masuk berjaya</string>
+
+    <!-- Create Account screen -->
+    <string name="register_title">Cipta akaun anda</string>
+    <string name="register_subtitle">Isi maklumat anda untuk bermula</string>
+    <string name="hint_full_name">Nama penuh</string>
+    <string name="hint_confirm_password">Sahkan kata laluan</string>
+    <string name="helper_password">Sekurang-kurangnya 8 aksara, dengan huruf dan nombor</string>
+    <string name="label_security_section">Soalan keselamatan</string>
+    <string name="label_security_hint">Digunakan untuk menetapkan semula kata laluan jika anda terlupa</string>
+    <string name="hint_security_question">Pilih soalan</string>
+    <string name="hint_security_answer">Jawapan anda</string>
+    <string name="label_have_account">Sudah mempunyai akaun?</string>
+    <string name="cd_back">Kembali</string>
+
+    <!-- Create Account messages -->
+    <string name="error_name_required">Sila masukkan nama penuh anda</string>
+    <string name="error_password_weak">Kata laluan mesti sekurang-kurangnya 8 aksara dan mengandungi huruf serta nombor</string>
+    <string name="error_password_mismatch">Kata laluan tidak sepadan</string>
+    <string name="error_question_required">Sila pilih soalan keselamatan</string>
+    <string name="error_answer_required">Sila masukkan jawapan anda</string>
+    <string name="error_email_taken">E-mel ini sudah didaftarkan</string>
+    <string name="msg_register_success">Akaun berjaya dicipta. Sila log masuk.</string>
+
+    <!-- Security questions (same order as the English file) -->
+    <string-array name="security_questions">
+        <item>Apakah nama haiwan peliharaan pertama anda?</item>
+        <item>Di bandar manakah anda dilahirkan?</item>
+        <item>Apakah tumbuhan kegemaran anda?</item>
+        <item>Apakah nama sekolah rendah anda?</item>
+        <item>Apakah makanan kegemaran anda?</item>
+    </string-array>
+
+    <!-- Forgot Password screen -->
+    <string name="forgot_title">Tetapkan semula kata laluan</string>
+    <string name="forgot_subtitle_email">Masukkan e-mel yang anda gunakan untuk mencipta akaun</string>
+    <string name="forgot_subtitle_answer">Jawab soalan keselamatan anda dan pilih kata laluan baharu</string>
+    <string name="btn_continue">Teruskan</string>
+    <string name="label_your_question">Soalan keselamatan anda</string>
+    <string name="hint_new_password">Kata laluan baharu</string>
+    <string name="hint_confirm_new_password">Sahkan kata laluan baharu</string>
+    <string name="btn_reset_password">Tetapkan Semula</string>
+
+    <!-- Forgot Password messages -->
+    <string name="error_account_not_found">Tiada akaun ditemui dengan e-mel ini</string>
+    <string name="error_answer_wrong">Jawapan tidak betul</string>
+    <string name="msg_reset_success">Kata laluan dikemas kini. Sila log masuk.</string>
+
+    <!-- Language -->
+    <string name="label_language">Bahasa</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Utama</string>
+    <string name="nav_history">Sejarah</string>
+    <string name="nav_detect">Kesan</string>
+    <string name="nav_premium">Premium</string>
+    <string name="nav_settings">Tetapan</string>
+    <string name="cd_detect">Kesan penyakit daun</string>
+
+    <!-- Home: header -->
+    <string name="greeting_morning">Selamat pagi,</string>
+    <string name="greeting_afternoon">Selamat petang,</string>
+    <string name="greeting_evening">Selamat malam,</string>
+    <string name="cd_profile">Profil</string>
+
+    <!-- Home: scan card -->
+    <string name="home_scan_title">Periksa daun cili anda</string>
+    <string name="home_scan_subtitle">Halakan kamera ke arah sehelai daun</string>
+    <string name="btn_scan_now">Imbas sekarang</string>
+    <string name="btn_upload">Muat naik</string>
+
+    <!-- Home: tips slides -->
+    <string name="home_tips_title">Tip untuk anda</string>
+    <string name="tip_scan_title">Cara mengimbas</string>
+    <string name="tip_scan_body">Pegang telefon 15–20 cm dari sehelai daun, dalam cahaya siang.</string>
+    <string name="tip_chilli_title">Tip cili</string>
+    <string name="tip_chilli_body">Periksa bahagian bawah daun untuk lalat putih.</string>
+    <string name="tip_premium_title">Premium, akan datang</string>
+    <string name="tip_premium_body">Panduan rawatan terperinci dan laporan PDF.</string>
+
+    <!-- Home: recent scans -->
+    <string name="home_recent_title">Imbasan terkini</string>
+    <string name="home_see_all">Lihat semua</string>
+    <string name="home_empty_title">Belum ada imbasan</string>
+    <string name="home_empty_body">Tekan Kesan untuk memeriksa daun pertama anda.</string>
+
+    <!-- Home (temporary, will move to Settings) -->
+    <string name="home_placeholder">Skrin utama akan datang</string>
+    <string name="btn_logout">Log keluar</string>
+
+    <!-- Settings -->
+    <string name="settings_more_soon">Lebih banyak tetapan akan datang</string>
+    <string name="dialog_logout_title">Log keluar?</string>
+    <string name="dialog_logout_message">Anda perlu log masuk semula untuk menggunakan LeafLens.</string>
+    <string name="btn_cancel">Batal</string>
+
+    <!-- Placeholder pages -->
+    <string name="placeholder_coming_soon">Halaman ini akan datang</string>
+
+    <!-- Detect screen -->
+    <string name="detect_hint">Halakan pada sehelai daun cili</string>
+    <string name="cd_close">Tutup</string>
+    <string name="cd_help">Tip mengimbas</string>
+    <string name="cd_capture">Tangkap</string>
+    <string name="btn_gallery">Galeri</string>
+    <string name="btn_flash">Lampu</string>
+
+    <!-- Detect: live status -->
+    <string name="status_scanning">Mengimbas…</string>
+    <string name="status_scanning_hint">Pegang stabil di atas daun</string>
+    <string name="status_predicted">Diramal</string>
+    <string name="status_cannot_identify">Tidak dapat dikenal pasti</string>
+    <string name="status_cannot_identify_hint">Cuba cahaya lebih terang atau dekatkan kamera</string>
+    <string name="label_sample_result">Keputusan contoh</string>
+    <string name="format_prediction">%1$s · %2$d%%</string>
+    <string name="tag_disease">Penyakit</string>
+    <string name="tag_healthy">Sihat</string>
+
+    <!-- Detect: intro dialogs -->
+    <string name="dialog_camera_title">Gunakan kamera untuk mengimbas daun</string>
+    <string name="dialog_camera_message">LeafLens menggunakan kamera anda untuk memeriksa daun cili secara masa nyata.\n\n• Pegang telefon 15–20 cm dari sehelai daun\n• Gunakan cahaya siang atau hidupkan lampu\n• Foto hanya digunakan untuk pengesanan</string>
+    <string name="dialog_gallery_title">Pilih foto daun</string>
+    <string name="dialog_gallery_message">Pilih foto yang jelas bagi sehelai daun cili.\n\n• Daun patut memenuhi sebahagian besar foto\n• Elakkan foto yang kabur atau gelap</string>
+    <string name="checkbox_dont_show_again">Jangan tunjuk lagi</string>
+    <string name="btn_choose_photo">Pilih foto</string>
+
+    <!-- Detect: permission and errors -->
+    <string name="dialog_permission_title">Kebenaran kamera diperlukan</string>
+    <string name="dialog_permission_message">LeafLens memerlukan kamera untuk mengimbas daun. Anda boleh membenarkannya dalam Tetapan.</string>
+    <string name="btn_open_settings">Buka Tetapan</string>
+    <string name="error_no_camera">Peranti ini tiada kamera. Gunakan muat naik dari galeri.</string>
+    <string name="error_camera_failed">Kamera tidak dapat dimulakan.</string>
+
+    <!-- Detect: scanning tips (? button) -->
+    <string name="help_title">Tip mengimbas</string>
+    <string name="help_message">• Imbas sehelai daun pada satu masa\n• Pegang telefon 15–20 cm jauhnya\n• Gunakan cahaya yang baik, elakkan bayang yang kuat\n• Pastikan daun berada di dalam bingkai</string>
+
+    <!-- Leaf condition names (shown to users) -->
+    <string name="class_bacterial_spot">Bintik bakteria</string>
+    <string name="class_cercospora_leaf_spot">Bintik daun Cercospora</string>
+    <string name="class_curl_virus">Virus keriting daun</string>
+    <string name="class_healthy_leaf">Daun sihat</string>
+    <string name="class_powdery_mildew">Kulapuk serbuk</string>
+</resources>

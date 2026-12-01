@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.LeafLens" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/leaf_primary_light</item>
+        <item name="colorOnPrimary">@color/leaf_on_primary_light</item>
+        <item name="colorPrimaryContainer">@color/leaf_primary_container_light</item>
+        <item name="colorOnPrimaryContainer">@color/leaf_on_primary_container_light</item>
+
+        <item name="colorSecondary">@color/leaf_secondary_light</item>
+        <item name="colorOnSecondary">@color/leaf_on_secondary_light</item>
+        <item name="colorSecondaryContainer">@color/leaf_secondary_container_light</item>
+        <item name="colorOnSecondaryContainer">@color/leaf_on_secondary_container_light</item>
+
+        <item name="colorTertiary">@color/chilli_tertiary_light</item>
+        <item name="colorOnTertiary">@color/chilli_on_tertiary_light</item>
+        <item name="colorTertiaryContainer">@color/chilli_tertiary_container_light</item>
+        <item name="colorOnTertiaryContainer">@color/chilli_on_tertiary_container_light</item>
+
+        <item name="android:colorBackground">@color/leaf_background_light</item>
+        <item name="colorOnBackground">@color/leaf_on_background_light</item>
+        <item name="colorSurface">@color/leaf_background_light</item>
+        <item name="colorOnSurface">@color/leaf_on_background_light</item>
+        <item name="colorSurfaceVariant">@color/leaf_surface_variant_light</item>
+        <item name="colorOnSurfaceVariant">@color/leaf_on_surface_variant_light</item>
+        <item name="colorOutline">@color/leaf_outline_light</item>
+        <item name="colorOutlineVariant">@color/leaf_outline_variant_light</item>
+
+        <!-- Bottom bar background (Step 14d) -->
+        <item name="colorSurfaceContainerLowest">#FFFFFFFF</item>
+    </style>
+
+    <style name="Theme.LeafLens" parent="Base.Theme.LeafLens" />
+</resources>

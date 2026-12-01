@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- ===== LeafLens: LIGHT theme ===== -->
+    <color name="leaf_primary_light">#1F6B45</color>
+    <color name="leaf_on_primary_light">#FFFFFF</color>
+    <color name="leaf_primary_container_light">#B4F1C9</color>
+    <color name="leaf_on_primary_container_light">#00210F</color>
+
+    <color name="leaf_secondary_light">#4E6355</color>
+    <color name="leaf_on_secondary_light">#FFFFFF</color>
+    <color name="leaf_secondary_container_light">#D0E8D6</color>
+    <color name="leaf_on_secondary_container_light">#0B1F14</color>
+
+    <color name="chilli_tertiary_light">#C1121F</color>
+    <color name="chilli_on_tertiary_light">#FFFFFF</color>
+    <color name="chilli_tertiary_container_light">#FFDAD5</color>
+    <color name="chilli_on_tertiary_container_light">#410002</color>
+
+    <color name="leaf_background_light">#F6FBF4</color>
+    <color name="leaf_on_background_light">#171D19</color>
+    <color name="leaf_surface_variant_light">#DCE5DB</color>
+    <color name="leaf_on_surface_variant_light">#404943</color>
+    <color name="leaf_outline_light">#707971</color>
+    <color name="leaf_outline_variant_light">#C0C9C0</color>
+
+    <!-- ===== LeafLens: DARK theme ===== -->
+    <color name="leaf_primary_dark">#98D5AE</color>
+    <color name="leaf_on_primary_dark">#00391D</color>
+    <color name="leaf_primary_container_dark">#00522C</color>
+    <color name="leaf_on_primary_container_dark">#B4F1C9</color>
+
+    <color name="leaf_secondary_dark">#B4CCBA</color>
+    <color name="leaf_on_secondary_dark">#203529</color>
+    <color name="leaf_secondary_container_dark">#364B3E</color>
+    <color name="leaf_on_secondary_container_dark">#D0E8D6</color>
+
+    <color name="chilli_tertiary_dark">#FFB4A9</color>
+    <color name="chilli_on_tertiary_dark">#690003</color>
+    <color name="chilli_tertiary_container_dark">#930008</color>
+    <color name="chilli_on_tertiary_container_dark">#FFDAD5</color>
+
+    <color name="leaf_background_dark">#0F1511</color>
+    <color name="leaf_on_background_dark">#DFE4DD</color>
+    <color name="leaf_surface_variant_dark">#404943</color>
+    <color name="leaf_on_surface_variant_dark">#C0C9C0</color>
+    <color name="leaf_outline_dark">#8A938B</color>
+    <color name="leaf_outline_variant_dark">#404943</color>
+</resources>

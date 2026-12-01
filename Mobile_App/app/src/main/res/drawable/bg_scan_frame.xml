@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Four rounded corners of the scan frame (lines only, no fill) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M2,18 L2,8 Q2,2 8,2 L18,2
+                          M82,2 L92,2 Q98,2 98,8 L98,18
+                          M98,82 L98,92 Q98,98 92,98 L82,98
+                          M18,98 L8,98 Q2,98 2,92 L2,82" />
+</vector>
