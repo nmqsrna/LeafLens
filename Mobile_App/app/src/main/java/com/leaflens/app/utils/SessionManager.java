@@ -1,61 +1,80 @@
-//date: 24_11_2026
+//date: 07_12_2026
+//updated: Room session -> Firebase session (with role)
 
 package com.leaflens.app.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import androidx.annotation.Nullable;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 public class SessionManager {
+
+    //role values: must match "role" in firestore users collection
+    public static final String ROLE_STAFF = "staff";
+    public static final String ROLE_SUPERVISOR = "supervisor";
+
     private static final String PREF_NAME = "leaflens_session";
-    private static final String KEY_USER_ID = "user_id";
-    private static final String KEY_LONG_TIME = "login_time";
-
-    //session exp after 7days : user must login again
-    private static final long SESSION_DURATION_MS = 7L * 24 * 60 * 60 * 1000;
-
-    private static final int NO_USER = -1;
+    private static final String KEY_UID = "uid";
+    private static final String KEY_ROLE = "role";
+    private static final String KEY_NAME = "name";
 
     private final SharedPreferences prefs;
 
     public SessionManager(Context context){
         prefs = context.getApplicationContext()
                 .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-
     }
 
-    //called after success login
-    //saves who login in and when
-    public void createSession(int userId){
+    //called after success login AND role check
+    //saves firebase uid, role and name
+    public void createSession(String uid, String role, String name){
         prefs.edit()
-                .putInt(KEY_USER_ID, userId)
-                .putLong(KEY_LONG_TIME, System.currentTimeMillis())
+                .putString(KEY_UID, uid)
+                .putString(KEY_ROLE, role)
+                .putString(KEY_NAME, name)
                 .apply();
     }
 
-    //true if user logged in AND session has not exp
+    //true if firebase has a signed in user AND it matches the saved session
+    //(firebase handles the session token, no need for our own 7 days expiry)
     public boolean isLoggedIn(){
-        int userId = prefs.getInt(KEY_USER_ID, NO_USER);
-        long loginTime = prefs.getLong(KEY_LONG_TIME, 0);
-
-        if (userId == NO_USER){
-            return false;
-        }
-
-        boolean expired = System.currentTimeMillis() - loginTime > SESSION_DURATION_MS;
-        if(expired){
-            logout(); //clear the old session
-            return false;
-        }
-        return true;
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        String savedUid = prefs.getString(KEY_UID, null);
+        return user != null
+                && savedUid != null
+                && savedUid.equals(user.getUid())
+                && getRole() != null;
     }
 
-    //return logged in user's id or -1 if nobody is logged in
-    public int getUserId(){
-        return prefs.getInt(KEY_USER_ID,NO_USER);
+    //return firebase uid, or null if nobody is logged in
+    @Nullable
+    public String getUid(){
+        return prefs.getString(KEY_UID, null);
     }
 
-    //end session (logout button / session expired)
+    //return "staff" or "supervisor", or null if nobody is logged in
+    @Nullable
+    public String getRole(){
+        return prefs.getString(KEY_ROLE, null);
+    }
+
+    //return user's name (for home greeting)
+    public String getName(){
+        return prefs.getString(KEY_NAME, "");
+    }
+
+    //quick check to open the right home after app start
+    public boolean isSupervisor(){
+        return ROLE_SUPERVISOR.equals(getRole());
+    }
+
+    //end session (logout button): sign out of firebase AND clear saved data
     public void logout(){
+        FirebaseAuth.getInstance().signOut();
         prefs.edit().clear().apply();
     }
 }

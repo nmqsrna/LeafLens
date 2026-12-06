@@ -56,6 +56,12 @@
             android:name=".ui.detect.DetectActivity"
             android:exported="false" />
 
+
+        <!-- Supervisor Home -->
+        <activity
+            android:name=".ui.supervisor.SupervisorHomeActivity"
+            android:exported="false" />
+
         <!-- Saves the chosen language (EN/BM) on Android 12 and below -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

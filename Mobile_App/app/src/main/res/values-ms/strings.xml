@@ -35,8 +35,8 @@
     <string name="error_phone_required">Masukkan nombor telefon anda</string>
     <string name="error_phone_invalid">Masukkan nombor telefon yang sah</string>
     <string name="error_login_failed_phone">Nombor telefon atau kata laluan tidak betul</string>
-    <string name="error_not_supervisor">Akaun ini bukan akaun Penyelia Ladang</string>
-    <string name="error_not_staff">Akaun ini bukan akaun Staf</string>
+    <string name="error_not_staff">Ini akaun Penyelia Ladang. Tekan “Penyelia Ladang” di atas untuk log masuk.</string>
+    <string name="error_not_supervisor">Ini akaun Staf. Tekan “Staf” di atas untuk log masuk.</string>
     <string name="error_account_inactive">Akaun ini telah dinyahaktifkan. Sila hubungi Penyelia Ladang anda.</string>
     <string name="error_too_many_attempts">Terlalu banyak percubaan. Sila cuba sebentar lagi.</string>
     <string name="error_network">Tiada sambungan internet. Sila cuba lagi.</string>
@@ -138,6 +138,10 @@
     <string name="dialog_logout_title">Log keluar?</string>
     <string name="dialog_logout_message">Anda perlu log masuk semula untuk menggunakan LeafLens.</string>
     <string name="btn_cancel">Batal</string>
+
+
+    <!-- Supervisor Home -->
+    <string name="supervisor_greeting">Hai, Penyelia Ladang</string>
 
     <!-- Placeholder pages -->
     <string name="placeholder_coming_soon">Halaman ini akan datang</string>

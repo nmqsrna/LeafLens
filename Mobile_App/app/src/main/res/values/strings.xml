@@ -36,8 +36,8 @@
     <string name="error_phone_required">Enter your phone number</string>
     <string name="error_phone_invalid">Enter a valid phone number</string>
     <string name="error_login_failed_phone">Incorrect phone number or password</string>
-    <string name="error_not_supervisor">This account is not a Farm Supervisor account</string>
-    <string name="error_not_staff">This account is not a Staff account</string>
+    <string name="error_not_staff">This is a Farm Supervisor account. Tap “Farm Supervisor” above to log in.</string>
+    <string name="error_not_supervisor">This is a Staff account. Tap “Staff” above to log in.</string>
     <string name="error_account_inactive">This account has been deactivated. Please contact your Farm Supervisor.</string>
     <string name="error_too_many_attempts">Too many attempts. Please try again later.</string>
     <string name="error_network">No internet connection. Please try again.</string>
@@ -150,6 +150,10 @@
     <string name="dialog_logout_title">Log out?</string>
     <string name="dialog_logout_message">You will need to log in again to use LeafLens.</string>
     <string name="btn_cancel">Cancel</string>
+
+
+    <!-- Supervisor Home -->
+    <string name="supervisor_greeting">Hi, Farm Supervisor</string>
 
     <!-- Placeholder pages -->
     <string name="placeholder_coming_soon">This page is coming soon</string>
