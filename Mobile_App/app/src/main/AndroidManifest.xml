@@ -62,6 +62,11 @@
             android:name=".ui.supervisor.SupervisorHomeActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.auth.SetPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Saves the chosen language (EN/BM) on Android 12 and below -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

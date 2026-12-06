@@ -82,8 +82,6 @@
     <string name="forgot_subtitle_answer">Jawab soalan keselamatan anda dan pilih kata laluan baharu</string>
     <string name="btn_continue">Teruskan</string>
     <string name="label_your_question">Soalan keselamatan anda</string>
-    <string name="hint_new_password">Kata laluan baharu</string>
-    <string name="hint_confirm_new_password">Sahkan kata laluan baharu</string>
     <string name="btn_reset_password">Tetapkan Semula</string>
 
     <!-- Forgot Password messages -->
@@ -192,4 +190,19 @@
     <string name="class_curl_virus">Virus keriting daun</string>
     <string name="class_healthy_leaf">Daun sihat</string>
     <string name="class_powdery_mildew">Kulapuk serbuk</string>
+
+    <!-- set new password (first login) -->
+    <string name="set_password_title">Tetapkan kata laluan baharu</string>
+    <string name="set_password_subtitle">Demi keselamatan anda, sila tukar kata laluan sementara yang diberikan oleh Penyelia Ladang anda.</string>
+    <string name="hint_new_password">Kata laluan baharu</string>
+    <string name="hint_confirm_new_password">Sahkan kata laluan baharu</string>
+    <string name="set_password_rules">Sekurang-kurangnya 8 aksara, dengan huruf besar, huruf kecil, nombor dan simbol (cth. @ # $ %).</string>
+    <string name="btn_save_password">Simpan kata laluan</string>
+    <string name="set_password_logout">Bukan anda? Log keluar</string>
+    <string name="error_new_password_required">Masukkan kata laluan baharu</string>
+    <string name="error_confirm_new_password_required">Masukkan semula kata laluan baharu</string>
+    <string name="error_new_password_weak">Kata laluan tidak memenuhi syarat di bawah</string>
+    <string name="error_new_password_mismatch">Kata laluan tidak sepadan</string>
+    <string name="error_session_expired">Sesi anda telah tamat. Sila log masuk semula.</string>
+    <string name="msg_password_updated">Kata laluan dikemas kini</string>
 </resources>

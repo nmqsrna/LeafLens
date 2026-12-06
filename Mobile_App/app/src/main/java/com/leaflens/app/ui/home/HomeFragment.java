@@ -27,8 +27,10 @@ import com.leaflens.app.utils.SessionManager;
 
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public class HomeFragment extends Fragment {
 
@@ -76,11 +78,25 @@ public class HomeFragment extends Fragment {
         tvAvatarInitial.setText(firstName.substring(0, 1).toUpperCase(Locale.ROOT));
     }
 
-    // Nur Aliah binti Ahmad > Nur
+    //titles to skip so greeting shows real name (e.g. "Encik Ali Ahmad" > "Ali")
+    private static final Set<String> TITLES = new HashSet<>(Arrays.asList(
+            "encik", "en", "en.", "puan", "pn", "pn.", "cik", "tuan", "tn", "tn.",
+            "haji", "hj", "hj.", "hajah", "hjh", "hjh.",
+            "dr", "dr.", "mr", "mr.", "mrs", "mrs.", "ms", "ms.",
+            "dato", "dato'", "datuk", "datin"));
+
+    //first real name, skipping titles > "Encik Ali Ahmad" > "Ali", "Nur Aliah binti Ahmad" > "Nur"
     private String firstNameOf(String fullName){
         String trimmed = fullName.trim();
         if(trimmed.isEmpty()) return "?";
-        return trimmed.split("\\s+")[0];
+
+        String[] words = trimmed.split("\\s+");
+        for(String word : words){
+            if(!TITLES.contains(word.toLowerCase(Locale.ROOT))){
+                return word;
+            }
+        }
+        return words[0];   //name is only titles? just use first word
     }
 
     private void showComingSoon(){

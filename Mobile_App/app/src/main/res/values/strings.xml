@@ -205,4 +205,16 @@
     <string name="class_healthy_leaf">Healthy leaf</string>
     <string name="class_powdery_mildew">Powdery mildew</string>
 
+    <!-- set new password (first login) -->
+    <string name="set_password_title">Set a new password</string>
+    <string name="set_password_subtitle">For your security, please replace the temporary password given by your Farm Supervisor.</string>
+    <string name="set_password_rules">At least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol (e.g. @ # $ %).</string>
+    <string name="btn_save_password">Save password</string>
+    <string name="set_password_logout">Not you? Log out</string>
+    <string name="error_new_password_required">Enter a new password</string>
+    <string name="error_confirm_new_password_required">Re-enter your new password</string>
+    <string name="error_new_password_weak">Password does not meet the rules below</string>
+    <string name="error_new_password_mismatch">Passwords do not match</string>
+    <string name="error_session_expired">Your session has expired. Please log in again.</string>
+    <string name="msg_password_updated">Password updated</string>
 </resources>

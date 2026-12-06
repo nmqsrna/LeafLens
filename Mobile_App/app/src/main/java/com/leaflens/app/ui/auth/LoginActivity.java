@@ -256,8 +256,18 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        //d. success: save session and open the right home
-        //(first login password change for staff comes in the next step)
+        //d. staff still using temp password > must set new password first
+        //(session not saved yet, so closing the app cannot skip this)
+        Boolean mustChange = doc.getBoolean("mustChangePassword");
+        if(SessionManager.ROLE_STAFF.equals(role) && Boolean.TRUE.equals(mustChange)){
+            Intent intent = new Intent(this, SetPasswordActivity.class);
+            intent.putExtra(SetPasswordActivity.EXTRA_NAME, name != null ? name : "");
+            startActivity(intent);
+            finish();
+            return;
+        }
+
+        //e. success: save session and open the right home
         session.createSession(uid, role, name != null ? name : "");
         Toast.makeText(this, R.string.msg_login_success, Toast.LENGTH_SHORT).show();
         goToHome(role);
