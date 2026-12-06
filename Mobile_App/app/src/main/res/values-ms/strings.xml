@@ -25,6 +25,26 @@
     <string name="error_generic">Ralat berlaku. Sila cuba lagi.</string>
     <string name="msg_login_success">Log masuk berjaya</string>
 
+    <!-- Login: role toggle and phone number -->
+    <string name="login_as_staff">Staf</string>
+    <string name="login_as_supervisor">Penyelia Ladang</string>
+    <string name="hint_phone">Nombor telefon</string>
+    <string name="placeholder_phone">cth. 012-345 6789</string>
+
+    <!-- Login: new messages (Firebase) -->
+    <string name="error_phone_required">Masukkan nombor telefon anda</string>
+    <string name="error_phone_invalid">Masukkan nombor telefon yang sah</string>
+    <string name="error_login_failed_phone">Nombor telefon atau kata laluan tidak betul</string>
+    <string name="error_not_supervisor">Akaun ini bukan akaun Penyelia Ladang</string>
+    <string name="error_not_staff">Akaun ini bukan akaun Staf</string>
+    <string name="error_account_inactive">Akaun ini telah dinyahaktifkan. Sila hubungi Penyelia Ladang anda.</string>
+    <string name="error_too_many_attempts">Terlalu banyak percubaan. Sila cuba sebentar lagi.</string>
+    <string name="error_network">Tiada sambungan internet. Sila cuba lagi.</string>
+
+    <!-- Login: forgot password -->
+    <string name="dialog_forgot_title">Lupa kata laluan?</string>
+    <string name="dialog_forgot_message">Sila hubungi Penyelia Ladang anda. Mereka boleh menetapkan semula kata laluan dan menghantar kata laluan sementara yang baharu kepada anda.</string>
+
     <!-- Create Account screen -->
     <string name="register_title">Cipta akaun anda</string>
     <string name="register_subtitle">Isi maklumat anda untuk bermula</string>
@@ -140,6 +160,8 @@
     <string name="format_prediction">%1$s · %2$d%%</string>
     <string name="tag_disease">Penyakit</string>
     <string name="tag_healthy">Sihat</string>
+    <string name="status_no_connection">Tidak dapat menghubungi pelayan</string>
+    <string name="status_no_connection_hint">Semak Wi-Fi dan pastikan pelayan sedang berjalan</string>
 
     <!-- Detect: intro dialogs -->
     <string name="dialog_camera_title">Gunakan kamera untuk mengimbas daun</string>

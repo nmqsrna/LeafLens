@@ -26,6 +26,26 @@
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="msg_login_success">Login successful</string>
 
+    <!-- Login: role toggle and phone number -->
+    <string name="login_as_staff">Staff</string>
+    <string name="login_as_supervisor">Farm Supervisor</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="placeholder_phone">e.g. 012-345 6789</string>
+
+    <!-- Login: new messages (Firebase) -->
+    <string name="error_phone_required">Enter your phone number</string>
+    <string name="error_phone_invalid">Enter a valid phone number</string>
+    <string name="error_login_failed_phone">Incorrect phone number or password</string>
+    <string name="error_not_supervisor">This account is not a Farm Supervisor account</string>
+    <string name="error_not_staff">This account is not a Staff account</string>
+    <string name="error_account_inactive">This account has been deactivated. Please contact your Farm Supervisor.</string>
+    <string name="error_too_many_attempts">Too many attempts. Please try again later.</string>
+    <string name="error_network">No internet connection. Please try again.</string>
+
+    <!-- Login: forgot password -->
+    <string name="dialog_forgot_title">Forgot your password?</string>
+    <string name="dialog_forgot_message">Please contact your Farm Supervisor. They can reset it and send you a new temporary password.</string>
+
     <!-- Create Account screen -->
     <string name="register_title">Create your account</string>
     <string name="register_subtitle">Fill in your details to get started</string>
@@ -152,6 +172,8 @@
     <string name="format_prediction">%1$s · %2$d%%</string>
     <string name="tag_disease">Disease</string>
     <string name="tag_healthy">Healthy</string>
+    <string name="status_no_connection">Can\'t reach the server</string>
+    <string name="status_no_connection_hint">Check Wi-Fi and that the server is running</string>
 
     <!-- Detect: intro dialogs -->
     <string name="dialog_camera_title">Use your camera to scan leaves</string>

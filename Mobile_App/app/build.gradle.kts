@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -49,6 +50,18 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$cameraxVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
     implementation("androidx.camera:camera-view:$cameraxVersion")
+
+    // OkHttp: sends images to the Flask server
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
+
+    // Firebase (Authentication + Firestore)
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+
+    // Guava: provides ListenableFuture for CameraX (needed after adding Firebase)
+    implementation("com.google.guava:guava:33.3.1-android")
 
     //date:23_11_2026
     // Room (local SQLite database)

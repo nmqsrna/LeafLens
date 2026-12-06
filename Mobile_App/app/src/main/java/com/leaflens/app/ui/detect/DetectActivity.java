@@ -13,6 +13,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.graphics.Matrix;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -83,6 +84,10 @@ public class DetectActivity extends AppCompatActivity {
     // Stability (avoid flickering): a class must appear twice in a row to be shown
     private LeafClass pendingClass = null;
     private int lowConfidenceCount = 0;
+
+    // Connection problems
+    private int failureCount = 0;              // used on the analysis thread
+    private boolean showingNoConnection = false; // used on the UI thread
 
     private final ActivityResultLauncher<String> cameraPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -222,16 +227,33 @@ public class DetectActivity extends AppCompatActivity {
             }
             lastAnalysisTime = now;
 
-            Bitmap input = prepareInput(image.toBitmap());
+            // Turn the frame upright (same orientation the model was trained on)
+            Bitmap frame = rotate(image.toBitmap(), image.getImageInfo().getRotationDegrees());
+            Bitmap input = prepareInput(frame);
+
             Prediction prediction = classifier.classify(input);
+            failureCount = 0;
 
             runOnUiThread(() -> handlePrediction(prediction));
 
         } catch (Exception e) {
             Log.w(TAG, "Frame analysis failed", e);
+            failureCount++;
+            if (failureCount >= 2) {
+                runOnUiThread(this::showNoConnection);
+            }
         } finally {
             image.close(); // always release the frame so CameraX can send the next one
         }
+    }
+
+    /** Rotates the camera frame so the leaf is upright. */
+    private Bitmap rotate(Bitmap bitmap, int degrees) {
+        if (degrees == 0) return bitmap;
+        Matrix matrix = new Matrix();
+        matrix.postRotate(degrees);
+        return Bitmap.createBitmap(bitmap, 0, 0,
+                bitmap.getWidth(), bitmap.getHeight(), matrix, true);
     }
 
     /** Crops the centre square (scan frame area) and resizes it to 224 x 224. */
@@ -250,6 +272,12 @@ public class DetectActivity extends AppCompatActivity {
     /** Decides what to show, with simple smoothing so the card doesn't flicker. */
     private void handlePrediction(Prediction p) {
         if (isFinishing() || isDestroyed()) return;
+
+        // Connection is back -> clear the "No connection" message
+        if (showingNoConnection) {
+            showingNoConnection = false;
+            showScanning();
+        }
 
         if (p.isIdentified()) {
             lowConfidenceCount = 0;
@@ -277,6 +305,7 @@ public class DetectActivity extends AppCompatActivity {
     }
 
     private void showPredicted(Prediction p) {
+        if (p.leafClass == null) return;   // safety: nothing to show
         boolean disease = p.leafClass.isDisease;
         int bgAttr = disease
                 ? com.google.android.material.R.attr.colorTertiaryContainer
@@ -311,6 +340,19 @@ public class DetectActivity extends AppCompatActivity {
                 com.google.android.material.R.attr.colorOnSecondaryContainer);
         tvStatusTitle.setText(R.string.status_cannot_identify);
         tvStatusSubtitle.setText(R.string.status_cannot_identify_hint);
+        cardStatusTag.setVisibility(View.GONE);
+    }
+
+    private void showNoConnection() {
+        if (isFinishing() || isDestroyed()) return;
+        showingNoConnection = true;
+        pendingClass = null;
+
+        setStatusIcon(R.drawable.ic_wifi_off,
+                com.google.android.material.R.attr.colorErrorContainer,
+                com.google.android.material.R.attr.colorOnErrorContainer);
+        tvStatusTitle.setText(R.string.status_no_connection);
+        tvStatusSubtitle.setText(R.string.status_no_connection_hint);
         cardStatusTag.setVisibility(View.GONE);
     }
 
