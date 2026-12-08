@@ -1,48 +1,112 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--date: 09_12_2026-->
+<!--updated: cards layout > swipe tabs (viewpager2) + floating pill nav with sliding highlight-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:layout_width="wrap_content"
-    android:minWidth="180dp"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp"
-    tools:context=".ui.supervisor.SupervisorHomeActivity">
+    android:background="@color/sv_bg">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/supervisor_greeting"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/tvSupervisorName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textAppearance="?attr/textAppearanceBodyLarge"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        tools:text="Puan Hajar" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="@string/placeholder_coming_soon"
-        android:textAppearance="?attr/textAppearanceBodyMedium"
-        android:textColor="?attr/colorOnSurfaceVariant" />
-
-    <Button
-        android:id="@+id/btnLogout"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+    <!--swipe area: one page per tab (home, staff, alerts, results, profile)-->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pagerSv"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="32dp"
-        android:text="@string/btn_logout"
-        android:textColor="?attr/colorError"
-        app:strokeColor="?attr/colorError" />
+        android:layout_height="match_parent" />
 
-</LinearLayout>
+    <!--floating dark pill nav-->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardSvNav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="22dp"
+        app:cardBackgroundColor="@color/sv_dark"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="12dp"
+        app:strokeWidth="0dp">
+
+        <FrameLayout
+            android:id="@+id/layoutSvNav"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
+
+            <!--white highlight that slides to the selected icon (moved by code)-->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/viewNavIndicator"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_gravity="center_vertical"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="15dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp" />
+
+            <!--5 icons, equal width-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/navSvHome"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/sv_tab_home"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_sv_home"
+                    app:tint="@color/sv_nav_icon" />
+
+                <ImageView
+                    android:id="@+id/navSvStaff"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/sv_tab_staff"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_sv_staff"
+                    app:tint="@color/sv_nav_icon" />
+
+                <ImageView
+                    android:id="@+id/navSvAlerts"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/sv_tab_alerts"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_sv_alerts"
+                    app:tint="@color/sv_nav_icon" />
+
+                <ImageView
+                    android:id="@+id/navSvResults"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/sv_tab_results"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_sv_results"
+                    app:tint="@color/sv_nav_icon" />
+
+                <ImageView
+                    android:id="@+id/navSvProfile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/sv_tab_profile"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_sv_profile"
+                    app:tint="@color/sv_nav_icon" />
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

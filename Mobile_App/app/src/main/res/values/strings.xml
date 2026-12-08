@@ -217,4 +217,36 @@
     <string name="error_new_password_mismatch">Passwords do not match</string>
     <string name="error_session_expired">Your session has expired. Please log in again.</string>
     <string name="msg_password_updated">Password updated</string>
+
+    <!-- supervisor (sv) home -->
+    <string name="sv_card_detections_title">Detection Results</string>
+    <string name="sv_card_detections_desc">See leaf scans from your staff and send alerts.</string>
+    <string name="sv_label_total_scans">Total scans</string>
+    <string name="sv_label_diseased">Diseased</string>
+    <string name="sv_btn_by_staff">By staff</string>
+    <string name="sv_btn_by_row">By row</string>
+    <string name="sv_btn_send_alert">Send alert</string>
+    <string name="sv_card_staff_title">Staff Accounts</string>
+    <string name="sv_card_staff_desc">Add, edit or delete staff accounts.</string>
+    <string name="sv_label_active_staff">Active staff</string>
+    <string name="sv_btn_view_staff">View staff</string>
+    <string name="sv_btn_add_staff">Add staff</string>
+    <string name="sv_section_settings">Settings</string>
+    <string name="sv_label_language">Language</string>
+    <string name="sv_btn_logout">Log out</string>
+    <string name="sv_count_empty" translatable="false">–</string>
+    <string name="sv_lang_en" translatable="false">EN</string>
+    <string name="sv_lang_bm" translatable="false">BM</string>
+
+    <!-- supervisor home: chart -->
+    <string name="sv_chart_period">Last 7 days</string>
+    <string name="sv_chart_summary">%1$d scans · %2$d diseased (%3$d%%)</string>
+    <string name="sv_chart_empty">No scans in the last 7 days</string>
+
+    <!-- supervisor (sv) tabs -->
+    <string name="sv_tab_home">Home</string>
+    <string name="sv_tab_staff">Staff</string>
+    <string name="sv_tab_alerts">Alerts</string>
+    <string name="sv_tab_results">Detection results</string>
+    <string name="sv_tab_profile">Profile</string>
 </resources>

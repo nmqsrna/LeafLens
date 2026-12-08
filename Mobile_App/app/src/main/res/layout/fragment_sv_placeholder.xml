@@ -1,0 +1,29 @@
+<!--date: 09_12_2026-->
+<!--simple page for supervisor tabs not built yet-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="28dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="120dp">
+
+    <!--tab title (set by code)-->
+    <TextView
+        android:id="@+id/tvSvPageTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="@color/sv_dark"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/placeholder_coming_soon"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="@color/sv_text_muted" />
+
+</LinearLayout>

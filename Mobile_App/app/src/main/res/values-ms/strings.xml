@@ -205,4 +205,33 @@
     <string name="error_new_password_mismatch">Kata laluan tidak sepadan</string>
     <string name="error_session_expired">Sesi anda telah tamat. Sila log masuk semula.</string>
     <string name="msg_password_updated">Kata laluan dikemas kini</string>
+
+    <!-- supervisor (sv) home -->
+    <string name="sv_card_detections_title">Keputusan Pengesanan</string>
+    <string name="sv_card_detections_desc">Lihat imbasan daun oleh staf anda dan hantar amaran.</string>
+    <string name="sv_label_total_scans">Jumlah imbasan</string>
+    <string name="sv_label_diseased">Berpenyakit</string>
+    <string name="sv_btn_by_staff">Ikut staf</string>
+    <string name="sv_btn_by_row">Ikut baris</string>
+    <string name="sv_btn_send_alert">Hantar amaran</string>
+    <string name="sv_card_staff_title">Akaun Staf</string>
+    <string name="sv_card_staff_desc">Tambah, sunting atau padam akaun staf.</string>
+    <string name="sv_label_active_staff">Staf aktif</string>
+    <string name="sv_btn_view_staff">Lihat staf</string>
+    <string name="sv_btn_add_staff">Tambah staf</string>
+    <string name="sv_section_settings">Tetapan</string>
+    <string name="sv_label_language">Bahasa</string>
+    <string name="sv_btn_logout">Log keluar</string>
+
+    <!-- supervisor home: chart -->
+    <string name="sv_chart_period">7 hari lepas</string>
+    <string name="sv_chart_summary">%1$d imbasan · %2$d berpenyakit (%3$d%%)</string>
+    <string name="sv_chart_empty">Tiada imbasan dalam 7 hari lepas</string>
+
+    <!-- supervisor (sv) tabs -->
+    <string name="sv_tab_home">Utama</string>
+    <string name="sv_tab_staff">Staf</string>
+    <string name="sv_tab_alerts">Amaran</string>
+    <string name="sv_tab_results">Keputusan pengesanan</string>
+    <string name="sv_tab_profile">Profil</string>
 </resources>
