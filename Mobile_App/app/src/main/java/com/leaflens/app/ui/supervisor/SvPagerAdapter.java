@@ -31,7 +31,7 @@ public class SvPagerAdapter extends FragmentStateAdapter {
     public Fragment createFragment(int position){
         switch(position){
             case TAB_STAFF:
-                return SvPlaceholderFragment.newInstance(R.string.sv_tab_staff);
+                return new SvStaffFragment();
             case TAB_ALERTS:
                 return SvPlaceholderFragment.newInstance(R.string.sv_tab_alerts);
             case TAB_RESULTS:

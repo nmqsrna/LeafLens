@@ -249,4 +249,18 @@
     <string name="sv_tab_alerts">Alerts</string>
     <string name="sv_tab_results">Detection results</string>
     <string name="sv_tab_profile">Profile</string>
+
+    <!-- supervisor (sv) staff tab -->
+    <string name="sv_staff_title">Staff accounts</string>
+    <plurals name="sv_staff_count">
+        <item quantity="one">%d staff account</item>
+        <item quantity="other">%d staff accounts</item>
+    </plurals>
+    <string name="sv_staff_search_hint">Search name or phone</string>
+    <string name="sv_staff_status_active">Active</string>
+    <string name="sv_staff_status_new_password">New password needed</string>
+    <string name="sv_staff_empty_title">No staff accounts yet</string>
+    <string name="sv_staff_empty_body">Tap Add staff to create the first account.</string>
+    <string name="sv_staff_no_match">No staff match your search</string>
+    <string name="sv_staff_load_error">Couldn\'t load staff. Check your internet and try again.</string>
 </resources>
