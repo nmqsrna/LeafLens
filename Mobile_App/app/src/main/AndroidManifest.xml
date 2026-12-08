@@ -63,6 +63,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.supervisor.SvAddStaffActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.auth.SetPasswordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

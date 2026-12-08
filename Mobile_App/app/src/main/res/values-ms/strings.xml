@@ -247,4 +247,27 @@
     <string name="sv_staff_empty_body">Tekan Tambah staf untuk cipta akaun pertama.</string>
     <string name="sv_staff_no_match">Tiada staf sepadan dengan carian anda</string>
     <string name="sv_staff_load_error">Tidak dapat memuatkan staf. Semak internet anda dan cuba lagi.</string>
+
+    <!-- supervisor (sv) add staff -->
+    <string name="sv_add_section_details">Butiran staf</string>
+    <string name="sv_add_hint_name">Nama penuh</string>
+    <string name="sv_add_hint_phone">Nombor telefon</string>
+    <string name="sv_add_helper_phone">Bermula dengan 01, 10 hingga 11 digit. Staf log masuk dengan nombor ini.</string>
+    <string name="sv_add_section_password">Kata laluan sementara</string>
+    <string name="sv_add_password_auto">Dijana automatik</string>
+    <string name="sv_add_password_rules">8 aksara dengan huruf besar, huruf kecil, nombor dan simbol. Staf perlu menetapkan kata laluan sendiri semasa log masuk kali pertama.</string>
+    <string name="sv_cd_back">Kembali</string>
+    <string name="sv_cd_generate_password">Jana kata laluan baharu</string>
+    <string name="sv_cd_copy_password">Salin kata laluan</string>
+    <string name="sv_btn_create_account">Cipta akaun</string>
+    <string name="sv_add_created_title">Akaun dicipta · kongsi butiran log masuk</string>
+    <string name="sv_share_message">Hai %1$s, akaun LeafLens anda sudah sedia.\nTelefon: %2$s\nKata laluan sementara: %3$s\nAnda akan menetapkan kata laluan baharu semasa log masuk kali pertama.</string>
+    <string name="sv_btn_share_whatsapp">Kongsi di WhatsApp</string>
+    <string name="sv_btn_copy">Salin</string>
+    <string name="sv_btn_done">Selesai</string>
+    <string name="sv_msg_copied">Disalin</string>
+    <string name="sv_err_name_required">Masukkan nama staf</string>
+    <string name="sv_err_phone_taken">Nombor telefon ini sudah didaftarkan</string>
+    <string name="sv_err_no_connection">Tidak dapat menghubungi pelayan. Semak Wi-Fi dan pastikan pelayan sedang berjalan.</string>
+    <string name="sv_err_whatsapp_missing">WhatsApp tidak dipasang. Butiran telah disalin.</string>
 </resources>

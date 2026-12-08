@@ -263,4 +263,27 @@
     <string name="sv_staff_empty_body">Tap Add staff to create the first account.</string>
     <string name="sv_staff_no_match">No staff match your search</string>
     <string name="sv_staff_load_error">Couldn\'t load staff. Check your internet and try again.</string>
+
+    <!-- supervisor (sv) add staff -->
+    <string name="sv_add_section_details">Staff details</string>
+    <string name="sv_add_hint_name">Full name</string>
+    <string name="sv_add_hint_phone">Phone number</string>
+    <string name="sv_add_helper_phone">Starts with 01, 10 to 11 digits. Staff log in with this number.</string>
+    <string name="sv_add_section_password">Temporary password</string>
+    <string name="sv_add_password_auto">Auto-generated</string>
+    <string name="sv_add_password_rules">8 characters with uppercase, lowercase, a number and a symbol. Staff must set their own password at first login.</string>
+    <string name="sv_cd_back">Back</string>
+    <string name="sv_cd_generate_password">Generate new password</string>
+    <string name="sv_cd_copy_password">Copy password</string>
+    <string name="sv_btn_create_account">Create account</string>
+    <string name="sv_add_created_title">Account created · share the login details</string>
+    <string name="sv_share_message">Hi %1$s, your LeafLens account is ready.\nPhone: %2$s\nTemporary password: %3$s\nYou\'ll set a new password when you first log in.</string>
+    <string name="sv_btn_share_whatsapp">Share on WhatsApp</string>
+    <string name="sv_btn_copy">Copy</string>
+    <string name="sv_btn_done">Done</string>
+    <string name="sv_msg_copied">Copied</string>
+    <string name="sv_err_name_required">Enter the staff name</string>
+    <string name="sv_err_phone_taken">This phone number is already registered</string>
+    <string name="sv_err_no_connection">Can\'t reach the server. Check Wi-Fi and that the server is running.</string>
+    <string name="sv_err_whatsapp_missing">WhatsApp is not installed. The details were copied instead.</string>
 </resources>

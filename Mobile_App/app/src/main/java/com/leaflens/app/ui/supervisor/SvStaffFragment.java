@@ -3,6 +3,7 @@
 
 package com.leaflens.app.ui.supervisor;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -60,9 +61,9 @@ public class SvStaffFragment extends Fragment {
         setupList();
         setupSearch();
 
-        //add staff screen comes in F7
+        //add staff > open add staff screen (list updates by itself after creating)
         view.findViewById(R.id.btnSvAddStaff).setOnClickListener(v ->
-                Toast.makeText(requireContext(), R.string.placeholder_coming_soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(requireContext(), SvAddStaffActivity.class)));
 
         listenForStaff();
     }

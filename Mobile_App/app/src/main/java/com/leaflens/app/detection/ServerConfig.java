@@ -7,7 +7,7 @@ package com.leaflens.app.detection;
  */
 public final class ServerConfig {
 
-    public static final String BASE_URL = "http://192.168.100.187:5000";
+    public static final String BASE_URL = "http://172.20.10.9:5000";
 
     public static final String PREDICT_URL = BASE_URL + "/predict";
 
