@@ -3,6 +3,7 @@
 
 package com.leaflens.app.ui.history;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -22,6 +23,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.MetadataChanges;
 import com.leaflens.app.R;
+import com.leaflens.app.ui.detect.ScanResultActivity;
 import com.leaflens.app.utils.ScanStorage;
 import com.leaflens.app.utils.SessionManager;
 
@@ -57,7 +59,16 @@ public class HistoryFragment extends Fragment {
         adapter = new HistoryAdapter(new HistoryAdapter.Listener() {
             @Override
             public void onOpen(HistoryItem item){
-                //view saved result again comes in F11c
+                //view saved result again (photo, prediction, row, date, disease info)
+                Intent intent = new Intent(requireContext(), ScanResultActivity.class);
+                intent.putExtra(ScanResultActivity.EXTRA_CLASS_KEY, item.diseaseKey);
+                intent.putExtra(ScanResultActivity.EXTRA_CONFIDENCE, (float) item.confidence);
+                intent.putExtra(ScanResultActivity.EXTRA_VIEW_ID, item.id);
+                intent.putExtra(ScanResultActivity.EXTRA_ROW, item.row);
+                if(item.createdAt != null){
+                    intent.putExtra(ScanResultActivity.EXTRA_SAVED_AT, item.createdAt.getTime());
+                }
+                startActivity(intent);
             }
 
             @Override

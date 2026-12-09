@@ -106,6 +106,11 @@ public class MainActivity extends AppCompatActivity {
                 .commit();
     }
 
+    //switch tab from inside a page (e.g. home "see all" > history)
+    public void openTab(int itemId){
+        bottomNav.setSelectedItemId(itemId);
+    }
+
     //keep page content below status bar (clock, batt)
     private void applyWindowInsets(){
         View container = findViewById(R.id.fragmentContainer);

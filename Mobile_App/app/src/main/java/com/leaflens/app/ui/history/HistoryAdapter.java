@@ -38,9 +38,15 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
 
     private final List<HistoryItem> items = new ArrayList<>();
     private final Listener listener;
+    private final boolean showDelete;   //false on home (recent scans), true in history
 
     public HistoryAdapter(Listener listener){
+        this(listener, true);
+    }
+
+    public HistoryAdapter(Listener listener, boolean showDelete){
         this.listener = listener;
+        this.showDelete = showDelete;
     }
 
     public void submit(List<HistoryItem> newItems){
@@ -60,7 +66,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
     @Override
     public void onBindViewHolder(@NonNull HistoryViewHolder holder, int position){
         holder.bind(items.get(position), listener);
-    }
+        holder.btnDelete.setVisibility(showDelete ? View.VISIBLE : View.GONE);    }
 
     @Override
     public int getItemCount(){
@@ -72,7 +78,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
     static class HistoryViewHolder extends RecyclerView.ViewHolder {
         private final ImageView ivPhoto;
         private final TextView tvName, tvRowTime, tvTag, tvConfidence;
-        private final View btnDelete;
+        final View btnDelete;   //adapter hides it on home
 
         HistoryViewHolder(@NonNull View itemView){
             super(itemView);

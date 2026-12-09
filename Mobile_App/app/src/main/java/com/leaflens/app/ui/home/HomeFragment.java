@@ -1,5 +1,5 @@
 //date: 07_12_2026
-//updated: user name now comes from SessionManager (firebase) instead of room db
+//updated 09_12_2026: recent scans shows newest 3 saved results (tap > view, see all > history)
 
 package com.leaflens.app.ui.home;
 
@@ -15,18 +15,33 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.MarginPageTransformer;
 import androidx.viewpager2.widget.ViewPager2;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import com.leaflens.app.ui.detect.GalleryFlow;
 
 import com.google.android.material.color.MaterialColors;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.MetadataChanges;
+import com.leaflens.app.MainActivity;
 import com.leaflens.app.R;
 import com.leaflens.app.ui.detect.DetectActivity;
+import com.leaflens.app.ui.detect.ScanResultActivity;
+import com.leaflens.app.ui.history.HistoryAdapter;
+import com.leaflens.app.ui.history.HistoryItem;
 import com.leaflens.app.utils.IntroDialogs;
 import com.leaflens.app.utils.SessionManager;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -34,10 +49,26 @@ import java.util.Set;
 
 public class HomeFragment extends Fragment {
 
+
+    //how many results to show on home
+    private static final int RECENT_LIMIT = 3;
+
+    //photo picker (android's own picker: no storage permission needed)
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickPhoto =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if(uri != null) GalleryFlow.check(requireContext(), uri, this::launchPicker);
+            });
+
     private TextView tvGreeting, tvUserName, tvAvatarInitial;
 
     private ViewPager2 pagerTips;
     private LinearLayout layoutDots;
+
+    //recent scans
+    private RecyclerView recyclerRecent;
+    private View cardEmptyRecent, btnSeeAll;
+    private HistoryAdapter recentAdapter;
+    private ListenerRegistration recentListener;
 
     public HomeFragment(){
         super(R.layout.fragment_home);
@@ -58,9 +89,19 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.btnScanNow).setOnClickListener(v ->
                 IntroDialogs.showCameraIntro(requireContext(), this::openCamera));
         view.findViewById(R.id.btnUpload).setOnClickListener(v ->
-                IntroDialogs.showGalleryIntro(requireContext(), this::showComingSoon));
+                IntroDialogs.showGalleryIntro(requireContext(), this::launchPicker));
 
         setupTips(view);
+        setupRecentScans(view);
+    }
+
+    @Override
+    public void onDestroyView(){
+        super.onDestroyView();
+        if(recentListener != null){
+            recentListener.remove();
+            recentListener = null;
+        }
     }
 
     //picks good morning, afternoon, evening > from the phone clock
@@ -103,8 +144,92 @@ public class HomeFragment extends Fragment {
         Toast.makeText(requireContext(), R.string.placeholder_coming_soon, Toast.LENGTH_SHORT).show();
     }
 
+    //open the photo picker (images only)
+    private void launchPicker(){
+        pickPhoto.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build());
+    }
+
     private void openCamera(){
         startActivity(new Intent(requireContext(), DetectActivity.class));
+    }
+
+    //--------Recent scans--------
+
+    private void setupRecentScans(View view){
+        recyclerRecent = view.findViewById(R.id.recyclerRecent);
+        cardEmptyRecent = view.findViewById(R.id.cardEmptyRecent);
+        btnSeeAll = view.findViewById(R.id.btnSeeAll);
+
+        //same cards as history, without delete button
+        recentAdapter = new HistoryAdapter(new HistoryAdapter.Listener() {
+            @Override
+            public void onOpen(HistoryItem item){
+                openSavedResult(item);
+            }
+
+            @Override
+            public void onDelete(HistoryItem item){ }   //no delete on home
+        }, false);
+
+        recyclerRecent.setLayoutManager(new LinearLayoutManager(requireContext()));
+        recyclerRecent.setAdapter(recentAdapter);
+
+        //see all > history tab
+        btnSeeAll.setOnClickListener(v -> {
+            if(getActivity() instanceof MainActivity){
+                ((MainActivity) getActivity()).openTab(R.id.nav_history);
+            }
+        });
+
+        listenForRecent();
+    }
+
+    //my saved results, live (updates after saving or deleting)
+    private void listenForRecent(){
+        String uid = new SessionManager(requireContext()).getUid();
+        if(uid == null) return;
+
+        recentListener = FirebaseFirestore.getInstance()
+                .collection("detections")
+                .whereEqualTo("userId", uid)
+                .addSnapshotListener(MetadataChanges.INCLUDE, (snapshot, error) -> {
+                    if(!isAdded() || error != null || snapshot == null) return;
+
+                    List<HistoryItem> items = new ArrayList<>();
+                    for(DocumentSnapshot doc : snapshot.getDocuments()){
+                        items.add(HistoryItem.fromDoc(doc));
+                    }
+
+                    //newest first, keep only the top 3
+                    Collections.sort(items, (a, b) -> {
+                        if(a.createdAt == null || b.createdAt == null) return 0;
+                        return b.createdAt.compareTo(a.createdAt);
+                    });
+                    showRecent(items.size() > RECENT_LIMIT ? items.subList(0, RECENT_LIMIT) : items);
+                });
+    }
+
+    private void showRecent(List<HistoryItem> items){
+        boolean empty = items.isEmpty();
+        cardEmptyRecent.setVisibility(empty ? View.VISIBLE : View.GONE);
+        recyclerRecent.setVisibility(empty ? View.GONE : View.VISIBLE);
+        btnSeeAll.setVisibility(empty ? View.GONE : View.VISIBLE);
+        recentAdapter.submit(new ArrayList<>(items));
+    }
+
+    //open a saved result in view mode (same as history)
+    private void openSavedResult(HistoryItem item){
+        Intent intent = new Intent(requireContext(), ScanResultActivity.class);
+        intent.putExtra(ScanResultActivity.EXTRA_CLASS_KEY, item.diseaseKey);
+        intent.putExtra(ScanResultActivity.EXTRA_CONFIDENCE, (float) item.confidence);
+        intent.putExtra(ScanResultActivity.EXTRA_VIEW_ID, item.id);
+        intent.putExtra(ScanResultActivity.EXTRA_ROW, item.row);
+        if(item.createdAt != null){
+            intent.putExtra(ScanResultActivity.EXTRA_SAVED_AT, item.createdAt.getTime());
+        }
+        startActivity(intent);
     }
 
     //--------Tips Slides--------

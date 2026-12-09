@@ -389,4 +389,11 @@
     <string name="dialog_delete_result_message">The result and its photo will be removed from your history.</string>
     <string name="btn_delete_result">Delete</string>
     <string name="msg_result_deleted">Result deleted</string>
+
+    <!-- gallery upload -->
+    <string name="gallery_checking">Checking your photo…</string>
+    <string name="gallery_cannot_identify_title">Cannot identify this photo</string>
+    <string name="gallery_cannot_identify_message">Use a clear, close-up photo of one chilli leaf in good light.</string>
+    <string name="btn_choose_another">Choose another photo</string>
+    <string name="gallery_error_read">This photo could not be opened. Try another one.</string>
 </resources>

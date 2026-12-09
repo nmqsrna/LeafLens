@@ -20,6 +20,8 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.activity.result.PickVisualMediaRequest;
+
 import androidx.annotation.AttrRes;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -38,6 +40,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.widget.ImageViewCompat;
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
@@ -99,6 +102,12 @@ public class DetectActivity extends AppCompatActivity {
     private Prediction shownPrediction = null;
     private Bitmap shownPhoto = null;
 
+    // Photo picker for the Gallery button (no storage permission needed)
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickPhoto =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) GalleryFlow.check(this, uri, this::launchPicker);
+            });
+
     private final ActivityResultLauncher<String> cameraPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
                 if (granted) {
@@ -126,6 +135,9 @@ public class DetectActivity extends AppCompatActivity {
         findViewById(R.id.btnHelp).setOnClickListener(v -> showHelp());
         btnFlash.setOnClickListener(v -> toggleFlash());
         btnCapture.setOnClickListener(v -> openResult());
+
+        findViewById(R.id.btnGallery).setOnClickListener(v ->
+                com.leaflens.app.utils.IntroDialogs.showGalleryIntro(this, this::launchPicker));
 
         analysisExecutor = Executors.newSingleThreadExecutor();
         showScanning();
@@ -407,6 +419,13 @@ public class DetectActivity extends AppCompatActivity {
     private void setCaptureEnabled(boolean enabled) {
         btnCapture.setEnabled(enabled);
         btnCapture.setAlpha(enabled ? 1f : 0.4f);
+    }
+
+    /** Opens the photo picker (images only). */
+    private void launchPicker() {
+        pickPhoto.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build());
     }
 
     /** Saves the shown photo to a temporary file and opens the result screen. */

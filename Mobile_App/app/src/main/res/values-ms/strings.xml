@@ -372,4 +372,11 @@
     <string name="dialog_delete_result_message">Keputusan dan gambarnya akan dibuang daripada sejarah anda.</string>
     <string name="btn_delete_result">Padam</string>
     <string name="msg_result_deleted">Keputusan dipadam</string>
+
+    <!-- gallery upload -->
+    <string name="gallery_checking">Menyemak gambar anda…</string>
+    <string name="gallery_cannot_identify_title">Gambar ini tidak dapat dikenal pasti</string>
+    <string name="gallery_cannot_identify_message">Gunakan gambar dekat yang jelas bagi sehelai daun cili dalam cahaya yang baik.</string>
+    <string name="btn_choose_another">Pilih gambar lain</string>
+    <string name="gallery_error_read">Gambar ini tidak dapat dibuka. Cuba gambar lain.</string>
 </resources>

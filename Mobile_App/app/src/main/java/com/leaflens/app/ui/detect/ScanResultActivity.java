@@ -1,5 +1,5 @@
 //date: 09_12_2026
-//updated: save > photo on this phone + record in firestore with farm row (UC-03)
+//updated: view mode (open a saved result from history: no saving, row is read-only)
 
 package com.leaflens.app.ui.detect;
 
@@ -35,15 +35,24 @@ import com.leaflens.app.detection.LeafInfo;
 import com.leaflens.app.utils.ScanStorage;
 import com.leaflens.app.utils.SessionManager;
 
+import java.io.File;
+import java.text.DateFormat;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class ScanResultActivity extends AppCompatActivity {
 
-    //sent from detect screen
+    //sent from detect screen (new scan)
     public static final String EXTRA_CLASS_KEY = "extra_class_key";     //e.g. "Curl_Virus"
     public static final String EXTRA_CONFIDENCE = "extra_confidence";   //0.0 to 1.0
     public static final String EXTRA_IMAGE_PATH = "extra_image_path";   //captured frame (jpg)
+
+    //sent from history (view a saved result)
+    public static final String EXTRA_VIEW_ID = "extra_view_id";         //detection id
+    public static final String EXTRA_ROW = "extra_row";                 //e.g. "B3"
+    public static final String EXTRA_SAVED_AT = "extra_saved_at";       //time in millis
 
     //farm rows: block letter + row number (e.g. "B3"), must match firestore rules
     private static final String[] BLOCKS = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J"};
@@ -60,6 +69,7 @@ public class ScanResultActivity extends AppCompatActivity {
     private LeafInfo info;
     private float confidence;
     private String imagePath;
+    private boolean viewOnly;
 
     private TextInputLayout tilBlock, tilRowNo;
     private MaterialAutoCompleteTextView actvBlock, actvRowNo;
@@ -72,10 +82,14 @@ public class ScanResultActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
 
-        //1. read what the detect screen sent
+        //1. read what was sent (new scan or saved result)
         info = LeafInfo.fromKey(getIntent().getStringExtra(EXTRA_CLASS_KEY));
         confidence = getIntent().getFloatExtra(EXTRA_CONFIDENCE, 0f);
-        imagePath = getIntent().getStringExtra(EXTRA_IMAGE_PATH);
+        String viewId = getIntent().getStringExtra(EXTRA_VIEW_ID);
+        viewOnly = (viewId != null);
+        imagePath = viewOnly
+                ? ScanStorage.photoFile(this, viewId).getAbsolutePath()   //saved photo on this phone
+                : getIntent().getStringExtra(EXTRA_IMAGE_PATH);
         if(info == null){
             finish();   //unknown class: nothing to show
             return;
@@ -97,6 +111,11 @@ public class ScanResultActivity extends AppCompatActivity {
         findViewById(R.id.btnResultBack).setOnClickListener(v -> finish());
         btnScanAgain.setOnClickListener(v -> finish());   //back to live camera
         btnSave.setOnClickListener(v -> attemptSave());
+
+        if(viewOnly){
+            applyViewMode(getIntent().getStringExtra(EXTRA_ROW),
+                    getIntent().getLongExtra(EXTRA_SAVED_AT, 0));
+        }
     }
 
     @Override
@@ -117,10 +136,18 @@ public class ScanResultActivity extends AppCompatActivity {
     }
 
     private void showPhoto(){
-        if(imagePath == null) return;
-        Bitmap bitmap = BitmapFactory.decodeFile(imagePath);
+        ImageView iv = findViewById(R.id.ivResultPhoto);
+        Bitmap bitmap = null;
+        if(imagePath != null && new File(imagePath).exists()){
+            bitmap = BitmapFactory.decodeFile(imagePath);
+        }
         if(bitmap != null){
-            ((ImageView) findViewById(R.id.ivResultPhoto)).setImageBitmap(bitmap);
+            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            iv.setImageBitmap(bitmap);
+        }else{
+            //photo not on this phone (e.g. saved from another phone)
+            iv.setScaleType(ImageView.ScaleType.CENTER);
+            iv.setImageResource(R.drawable.ic_chilli);
         }
     }
 
@@ -150,6 +177,27 @@ public class ScanResultActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvInfoCauses)).setText(info.causesRes);
         ((TextView) findViewById(R.id.tvInfoTreatment)).setText(info.treatmentRes);
         ((TextView) findViewById(R.id.tvInfoPrevention)).setText(info.preventionRes);
+    }
+
+    //saved result: row is read-only, no save button, date shown with confidence
+    private void applyViewMode(String row, long savedAtMillis){
+        if(row != null && row.length() >= 2){
+            actvBlock.setText(row.substring(0, 1), false);   //"B3" > "B"
+            actvRowNo.setText(row.substring(1), false);      //"B3" > "3"
+        }
+        tilBlock.setEnabled(false);
+        tilRowNo.setEnabled(false);
+
+        btnSave.setVisibility(View.GONE);
+        btnScanAgain.setVisibility(View.GONE);
+
+        if(savedAtMillis > 0){
+            Locale locale = getResources().getConfiguration().getLocales().get(0);
+            String date = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
+                    .format(new Date(savedAtMillis));
+            TextView tvConf = findViewById(R.id.tvResultConfidence);
+            tvConf.setText(tvConf.getText() + " · " + date);
+        }
     }
 
     //--------farm row--------
@@ -199,6 +247,7 @@ public class ScanResultActivity extends AppCompatActivity {
     //--------save (UC-03)--------
 
     private void attemptSave(){
+        if(viewOnly) return;
         String row = selectedRow();
         if(row == null) return;
 
