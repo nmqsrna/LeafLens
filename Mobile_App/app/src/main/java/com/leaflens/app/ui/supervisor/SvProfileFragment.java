@@ -1,0 +1,72 @@
+//date: 09_12_2026
+//supervisor profile tab: shows name, switch language EN/BM, log out
+
+package com.leaflens.app.ui.supervisor;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.leaflens.app.R;
+import com.leaflens.app.utils.NameUtils;
+import com.leaflens.app.utils.SessionManager;
+
+import java.util.Locale;
+
+public class SvProfileFragment extends Fragment {
+
+    private static final String LANG_ENGLISH = "en";
+    private static final String LANG_MALAY = "ms";
+
+    public SvProfileFragment(){
+        super(R.layout.fragment_sv_profile);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState){
+        super.onViewCreated(view, savedInstanceState);
+
+        //1. name + initials (saved at login)
+        String name = new SessionManager(requireContext()).getName();
+        ((TextView) view.findViewById(R.id.tvSvProfileName)).setText(name);
+        ((TextView) view.findViewById(R.id.tvSvProfileInitials)).setText(NameUtils.initials(name));
+
+        //2. language toggle
+        setupLanguageToggle(view.findViewById(R.id.toggleSvLanguage));
+
+        //3. log out (asks "log out?" first)
+        view.findViewById(R.id.btnSvLogout).setOnClickListener(v -> {
+            if(getActivity() instanceof SupervisorHomeActivity){
+                ((SupervisorHomeActivity) getActivity()).confirmLogout();
+            }
+        });
+    }
+
+    //en or bm (same as login screen; choice is remembered)
+    private void setupLanguageToggle(MaterialButtonToggleGroup toggle){
+        toggle.check(LANG_MALAY.equals(currentLanguage()) ? R.id.btnSvLangBm : R.id.btnSvLangEn);
+
+        toggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if(!isChecked) return;
+            String chosen = (checkedId == R.id.btnSvLangBm) ? LANG_MALAY : LANG_ENGLISH;
+            if(!chosen.equals(currentLanguage())){
+                //app reloads in the new language (stays on this tab)
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(chosen));
+            }
+        });
+    }
+
+    //"en" or "ms"
+    private String currentLanguage(){
+        LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
+        Locale locale = appLocales.isEmpty() ? Locale.getDefault() : appLocales.get(0);
+        return (locale != null) ? locale.getLanguage() : LANG_ENGLISH;
+    }
+}

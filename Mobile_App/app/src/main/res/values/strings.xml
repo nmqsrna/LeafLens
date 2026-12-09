@@ -286,4 +286,107 @@
     <string name="sv_err_phone_taken">This phone number is already registered</string>
     <string name="sv_err_no_connection">Can\'t reach the server. Check Wi-Fi and that the server is running.</string>
     <string name="sv_err_whatsapp_missing">WhatsApp is not installed. The details were copied instead.</string>
+
+    <!-- supervisor (sv) staff details -->
+    <string name="sv_detail_title">Staff details</string>
+    <string name="sv_detail_phone">Phone</string>
+    <string name="sv_detail_role">Role</string>
+    <string name="sv_detail_role_value">Staff (chilli grower)</string>
+    <string name="sv_detail_status">Status</string>
+    <string name="sv_action_edit">Edit details</string>
+    <string name="sv_action_edit_desc">Change name or phone number</string>
+    <string name="sv_action_reset">Reset password</string>
+    <string name="sv_action_reset_desc">New temporary password, share on WhatsApp</string>
+    <string name="sv_action_delete">Delete account</string>
+    <string name="sv_action_delete_desc">Asks you to confirm first</string>
+    <string name="sv_dialog_edit_title">Edit staff details</string>
+    <string name="sv_btn_save">Save</string>
+    <string name="sv_msg_saved">Staff details updated</string>
+    <string name="sv_dialog_reset_title">Reset %1$s\'s password?</string>
+    <string name="sv_dialog_reset_message">%1$s will be logged out and must set a new password at the next login.</string>
+    <string name="sv_btn_reset">Reset</string>
+    <string name="sv_reset_done_title">New temporary password</string>
+    <string name="sv_reset_share_message">Hi %1$s, your LeafLens password was reset.\nPhone: %2$s\nTemporary password: %3$s\nYou\'ll set a new password when you log in.</string>
+    <string name="sv_dialog_delete_title">Delete %1$s\'s account?</string>
+    <string name="sv_dialog_delete_message">%1$s won\'t be able to log in to LeafLens any more. Past scan results stay in your reports.</string>
+    <string name="sv_btn_delete">Delete</string>
+    <string name="sv_msg_deleted">Staff account deleted</string>
+    <string name="sv_err_not_found">This staff account no longer exists</string>
+
+    <!-- result screen: section labels -->
+    <string name="info_label_description">About</string>
+    <string name="info_label_symptoms">Common symptoms</string>
+    <string name="info_label_causes">Possible causes</string>
+    <string name="info_label_treatment">Treatment suggestions</string>
+    <string name="info_label_prevention">Prevention</string>
+    <string name="info_disclaimer">This is an AI prediction, not a final diagnosis. For serious or spreading cases, ask an agriculture officer.</string>
+
+    <!-- disease info: bacterial spot -->
+    <string name="info_bacterial_spot_desc">A bacterial disease that causes dark spots on chilli leaves. It spreads quickly in wet weather.</string>
+    <string name="info_bacterial_spot_symptoms">• Small, wet-looking spots that turn brown or black\n• Yellow ring around the spots\n• Spots join into larger dead patches\n• Leaves turn yellow and fall early</string>
+    <string name="info_bacterial_spot_causes">• Bacteria (Xanthomonas)\n• Rain splash and overhead watering\n• Infected seeds, seedlings or tools\n• Warm, wet and humid weather</string>
+    <string name="info_bacterial_spot_treatment">• Remove and destroy infected leaves\n• Stop watering from above the plant\n• Use a copper-based spray, as advised by an agriculture officer</string>
+    <string name="info_bacterial_spot_prevention">• Use clean, certified seeds and seedlings\n• Keep space between plants for air flow\n• Clean tools after use\n• Avoid handling plants when they are wet</string>
+
+    <!-- disease info: cercospora leaf spot -->
+    <string name="info_cercospora_desc">A fungal disease, also called frog-eye leaf spot, common in warm and humid weather.</string>
+    <string name="info_cercospora_symptoms">• Round spots with a grey or white centre\n• Dark brown edge around each spot (like a frog\'s eye)\n• Yellowing around the spots\n• Badly affected leaves fall off</string>
+    <string name="info_cercospora_causes">• Fungus (Cercospora)\n• Warm, humid weather and long leaf wetness\n• Spores spread by wind and rain splash\n• Old infected plant debris</string>
+    <string name="info_cercospora_treatment">• Remove infected leaves and fallen debris\n• Improve air flow around plants\n• Use a suitable fungicide, as advised by an agriculture officer</string>
+    <string name="info_cercospora_prevention">• Rotate crops and keep the area clean\n• Water at the base, not on the leaves\n• Do not crowd plants\n• Check leaves regularly in humid weather</string>
+
+    <!-- disease info: leaf curl virus -->
+    <string name="info_curl_virus_desc">A virus that makes chilli leaves curl and stops the plant from growing well. It is spread by whiteflies.</string>
+    <string name="info_curl_virus_symptoms">• Leaves curl upwards or downwards\n• Leaves are small, thick and crinkled\n• Plant growth is stunted\n• Fewer flowers and fruits</string>
+    <string name="info_curl_virus_causes">• Chilli leaf curl virus\n• Spread by whiteflies feeding on leaves\n• Infected seedlings\n• Weeds that carry the virus</string>
+    <string name="info_curl_virus_treatment">• There is no cure for infected plants\n• Remove and destroy infected plants early\n• Control whiteflies with yellow sticky traps or an approved insecticide</string>
+    <string name="info_curl_virus_prevention">• Use healthy, virus-free seedlings\n• Use insect netting in the nursery\n• Remove weeds around the plants\n• Check the underside of leaves for whiteflies</string>
+
+    <!-- disease info: healthy leaf -->
+    <string name="info_healthy_desc">No disease signs were found on this leaf. Keep up the good care.</string>
+    <string name="info_healthy_symptoms">• Even green colour\n• Smooth leaf with no spots, powder or curling</string>
+    <string name="info_healthy_causes">• Good watering, light and nutrition\n• Clean growing area</string>
+    <string name="info_healthy_treatment">• No treatment needed</string>
+    <string name="info_healthy_prevention">• Water at the base of the plant\n• Check leaves every week\n• Remove weeds and fallen leaves</string>
+
+    <!-- disease info: powdery mildew -->
+    <string name="info_powdery_mildew_desc">A fungal disease that leaves a white powder, mostly on the underside of chilli leaves.</string>
+    <string name="info_powdery_mildew_symptoms">• White, powder-like patches, mostly under the leaf\n• Yellow patches on the top of the leaf\n• Leaves curl, dry and fall early</string>
+    <string name="info_powdery_mildew_causes">• Fungus (Leveillula taurica)\n• Warm days with humid nights\n• Poor air flow between plants\n• Too much nitrogen fertiliser</string>
+    <string name="info_powdery_mildew_treatment">• Remove badly affected leaves\n• Use a sulphur-based or suitable fungicide, as advised by an agriculture officer</string>
+    <string name="info_powdery_mildew_prevention">• Give plants enough space and sunlight\n• Avoid too much nitrogen fertiliser\n• Check the underside of leaves often</string>
+
+    <!-- result screen -->
+    <string name="result_title">Scan result</string>
+    <string name="result_confidence">Confidence: %1$d%%</string>
+    <string name="result_info_title">About this condition</string>
+    <string name="result_row_title">Farm row</string>
+    <string name="result_row_hint">Where was this leaf scanned?</string>
+    <string name="result_block">Block</string>
+    <string name="result_row_no">Row</string>
+    <string name="btn_save_result">Save result</string>
+    <string name="btn_scan_again">Scan again</string>
+    <string name="error_row_required">Choose the block and row</string>
+    <string name="msg_result_saved">Result saved</string>
+    <string name="error_save_failed">Couldn\'t save. Please try again.</string>
+
+    <string name="msg_saved_offline">Saved. It will upload when you\'re back online.</string>
+    <string name="msg_saving">Saving…</string>
+
+    <!-- history tab (staff) -->
+    <string name="history_title">Scan history</string>
+    <plurals name="history_count">
+        <item quantity="one">%d saved result</item>
+        <item quantity="other">%d saved results</item>
+    </plurals>
+    <string name="history_empty_title">No saved results yet</string>
+    <string name="history_empty_body">Scan a chilli leaf and tap Save to keep the result here.</string>
+    <string name="history_load_error">Couldn\'t load your history. Check your internet and try again.</string>
+    <string name="history_row_time">Row %1$s · %2$s</string>
+    <string name="history_pending">Waiting to upload</string>
+    <string name="cd_delete_result">Delete result</string>
+    <string name="dialog_delete_result_title">Delete this result?</string>
+    <string name="dialog_delete_result_message">The result and its photo will be removed from your history.</string>
+    <string name="btn_delete_result">Delete</string>
+    <string name="msg_result_deleted">Result deleted</string>
 </resources>

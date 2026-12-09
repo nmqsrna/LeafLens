@@ -1,6 +1,7 @@
 package com.leaflens.app;
 import com.leaflens.app.ui.detect.DetectActivity;
 import com.leaflens.app.ui.home.HomeFragment;
+import com.leaflens.app.ui.history.HistoryFragment;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -35,6 +36,15 @@ public class MainActivity extends AppCompatActivity {
         SessionManager session = new SessionManager(this);
         if(!session.isLoggedIn()){
             goToLogin();
+            return;
+        }
+
+        //supervisor does not use staff screens > supervisor home
+        if(session.isSupervisor()){
+            Intent intent = new Intent(this, com.leaflens.app.ui.supervisor.SupervisorHomeActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
             return;
         }
 
@@ -80,7 +90,7 @@ public class MainActivity extends AppCompatActivity {
         Fragment page;
 
         if(itemId == R.id.nav_history){
-            page = PlaceholderFragment.newInstance(R.string.nav_history, R.drawable.ic_nav_history);
+            page = new HistoryFragment();
         }else if(itemId == R.id.nav_premium){
             page = PlaceholderFragment.newInstance(R.string.nav_premium, R.drawable.ic_nav_premium);
         }else if(itemId == R.id.nav_settings){

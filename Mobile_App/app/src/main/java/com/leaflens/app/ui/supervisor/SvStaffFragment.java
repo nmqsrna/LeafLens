@@ -91,9 +91,12 @@ public class SvStaffFragment extends Fragment {
     }
 
     private void setupList(){
-        //tap a card > staff details (comes in F8)
-        adapter = new SvStaffAdapter(staff ->
-                Toast.makeText(requireContext(), staff.name, Toast.LENGTH_SHORT).show());
+        //tap a card > staff details (edit, reset password, delete)
+        adapter = new SvStaffAdapter(staff -> {
+            Intent intent = new Intent(requireContext(), SvStaffDetailActivity.class);
+            intent.putExtra(SvStaffDetailActivity.EXTRA_UID, staff.uid);
+            startActivity(intent);
+        });
 
         recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
         recycler.setAdapter(adapter);

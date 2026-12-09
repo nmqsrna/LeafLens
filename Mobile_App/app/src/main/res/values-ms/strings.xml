@@ -270,4 +270,106 @@
     <string name="sv_err_phone_taken">Nombor telefon ini sudah didaftarkan</string>
     <string name="sv_err_no_connection">Tidak dapat menghubungi pelayan. Semak Wi-Fi dan pastikan pelayan sedang berjalan.</string>
     <string name="sv_err_whatsapp_missing">WhatsApp tidak dipasang. Butiran telah disalin.</string>
+
+    <!-- supervisor (sv) staff details -->
+    <string name="sv_detail_title">Butiran staf</string>
+    <string name="sv_detail_phone">Telefon</string>
+    <string name="sv_detail_role">Peranan</string>
+    <string name="sv_detail_role_value">Staf (penanam cili)</string>
+    <string name="sv_detail_status">Status</string>
+    <string name="sv_action_edit">Sunting butiran</string>
+    <string name="sv_action_edit_desc">Tukar nama atau nombor telefon</string>
+    <string name="sv_action_reset">Set semula kata laluan</string>
+    <string name="sv_action_reset_desc">Kata laluan sementara baharu, kongsi di WhatsApp</string>
+    <string name="sv_action_delete">Padam akaun</string>
+    <string name="sv_action_delete_desc">Minta pengesahan dahulu</string>
+    <string name="sv_dialog_edit_title">Sunting butiran staf</string>
+    <string name="sv_btn_save">Simpan</string>
+    <string name="sv_msg_saved">Butiran staf dikemas kini</string>
+    <string name="sv_dialog_reset_title">Set semula kata laluan %1$s?</string>
+    <string name="sv_dialog_reset_message">%1$s akan dilog keluar dan perlu menetapkan kata laluan baharu semasa log masuk seterusnya.</string>
+    <string name="sv_btn_reset">Set semula</string>
+    <string name="sv_reset_done_title">Kata laluan sementara baharu</string>
+    <string name="sv_reset_share_message">Hai %1$s, kata laluan LeafLens anda telah ditetapkan semula.\nTelefon: %2$s\nKata laluan sementara: %3$s\nAnda akan menetapkan kata laluan baharu semasa log masuk.</string>
+    <string name="sv_dialog_delete_title">Padam akaun %1$s?</string>
+    <string name="sv_dialog_delete_message">%1$s tidak akan dapat log masuk ke LeafLens lagi. Keputusan imbasan lepas kekal dalam laporan anda.</string>
+    <string name="sv_btn_delete">Padam</string>
+    <string name="sv_msg_deleted">Akaun staf dipadam</string>
+    <string name="sv_err_not_found">Akaun staf ini tidak wujud lagi</string>
+
+    <!-- result screen: section labels -->
+    <string name="info_label_description">Tentang</string>
+    <string name="info_label_symptoms">Simptom biasa</string>
+    <string name="info_label_causes">Kemungkinan punca</string>
+    <string name="info_label_treatment">Cadangan rawatan</string>
+    <string name="info_label_prevention">Pencegahan</string>
+    <string name="info_disclaimer">Ini ialah ramalan AI, bukan diagnosis muktamad. Untuk kes yang serius atau merebak, rujuk pegawai pertanian.</string>
+
+    <!-- disease info: bacterial spot -->
+    <string name="info_bacterial_spot_desc">Penyakit bakteria yang menyebabkan bintik gelap pada daun cili. Ia merebak dengan cepat dalam cuaca basah.</string>
+    <string name="info_bacterial_spot_symptoms">• Bintik kecil seperti basah yang bertukar perang atau hitam\n• Gelang kuning di sekeliling bintik\n• Bintik bercantum menjadi tompok mati yang besar\n• Daun menguning dan gugur awal</string>
+    <string name="info_bacterial_spot_causes">• Bakteria (Xanthomonas)\n• Percikan hujan dan siraman dari atas\n• Benih, anak benih atau alatan yang dijangkiti\n• Cuaca panas, basah dan lembap</string>
+    <string name="info_bacterial_spot_treatment">• Buang dan musnahkan daun yang dijangkiti\n• Elakkan menyiram dari atas pokok\n• Gunakan semburan berasaskan kuprum, seperti yang dinasihatkan oleh pegawai pertanian</string>
+    <string name="info_bacterial_spot_prevention">• Gunakan benih dan anak benih yang bersih dan disahkan\n• Beri jarak antara pokok untuk pengudaraan\n• Bersihkan alatan selepas digunakan\n• Elakkan menyentuh pokok ketika basah</string>
+
+    <!-- disease info: cercospora leaf spot -->
+    <string name="info_cercospora_desc">Penyakit kulat, juga dikenali sebagai bintik mata katak, biasa berlaku dalam cuaca panas dan lembap.</string>
+    <string name="info_cercospora_symptoms">• Bintik bulat dengan bahagian tengah kelabu atau putih\n• Pinggir perang gelap di sekeliling bintik (seperti mata katak)\n• Kekuningan di sekeliling bintik\n• Daun yang teruk dijangkiti akan gugur</string>
+    <string name="info_cercospora_causes">• Kulat (Cercospora)\n• Cuaca panas, lembap dan daun basah terlalu lama\n• Spora disebarkan oleh angin dan percikan hujan\n• Sisa tanaman lama yang dijangkiti</string>
+    <string name="info_cercospora_treatment">• Buang daun yang dijangkiti dan sisa yang gugur\n• Tingkatkan pengudaraan di sekeliling pokok\n• Gunakan racun kulat yang sesuai, seperti yang dinasihatkan oleh pegawai pertanian</string>
+    <string name="info_cercospora_prevention">• Lakukan giliran tanaman dan pastikan kawasan bersih\n• Siram di pangkal pokok, bukan pada daun\n• Jangan tanam pokok terlalu rapat\n• Periksa daun selalu ketika cuaca lembap</string>
+
+    <!-- disease info: leaf curl virus -->
+    <string name="info_curl_virus_desc">Virus yang menyebabkan daun cili berkerinting dan membantutkan pertumbuhan pokok. Ia disebarkan oleh lalat putih.</string>
+    <string name="info_curl_virus_symptoms">• Daun berkerinting ke atas atau ke bawah\n• Daun kecil, tebal dan berkedut\n• Pertumbuhan pokok terbantut\n• Kurang bunga dan buah</string>
+    <string name="info_curl_virus_causes">• Virus kerinting daun cili\n• Disebarkan oleh lalat putih yang menghisap daun\n• Anak benih yang dijangkiti\n• Rumpai yang membawa virus</string>
+    <string name="info_curl_virus_treatment">• Tiada penawar untuk pokok yang dijangkiti\n• Cabut dan musnahkan pokok yang dijangkiti seawal mungkin\n• Kawal lalat putih dengan perangkap kuning melekit atau racun serangga yang diluluskan</string>
+    <string name="info_curl_virus_prevention">• Gunakan anak benih yang sihat dan bebas virus\n• Gunakan jaring serangga di tapak semaian\n• Buang rumpai di sekeliling pokok\n• Periksa bahagian bawah daun untuk lalat putih</string>
+
+    <!-- disease info: healthy leaf -->
+    <string name="info_healthy_desc">Tiada tanda penyakit ditemui pada daun ini. Teruskan penjagaan yang baik.</string>
+    <string name="info_healthy_symptoms">• Warna hijau yang sekata\n• Daun licin tanpa bintik, serbuk atau kerinting</string>
+    <string name="info_healthy_causes">• Siraman, cahaya dan nutrien yang mencukupi\n• Kawasan tanaman yang bersih</string>
+    <string name="info_healthy_treatment">• Tiada rawatan diperlukan</string>
+    <string name="info_healthy_prevention">• Siram di pangkal pokok\n• Periksa daun setiap minggu\n• Buang rumpai dan daun yang gugur</string>
+
+    <!-- disease info: powdery mildew -->
+    <string name="info_powdery_mildew_desc">Penyakit kulat yang meninggalkan serbuk putih, kebanyakannya di bahagian bawah daun cili.</string>
+    <string name="info_powdery_mildew_symptoms">• Tompok putih seperti serbuk, kebanyakannya di bawah daun\n• Tompok kuning di bahagian atas daun\n• Daun berkerinting, kering dan gugur awal</string>
+    <string name="info_powdery_mildew_causes">• Kulat (Leveillula taurica)\n• Siang yang panas dan malam yang lembap\n• Pengudaraan yang lemah antara pokok\n• Baja nitrogen yang berlebihan</string>
+    <string name="info_powdery_mildew_treatment">• Buang daun yang teruk dijangkiti\n• Gunakan racun kulat berasaskan sulfur atau yang sesuai, seperti yang dinasihatkan oleh pegawai pertanian</string>
+    <string name="info_powdery_mildew_prevention">• Beri pokok ruang dan cahaya matahari yang cukup\n• Elakkan baja nitrogen berlebihan\n• Periksa bahagian bawah daun dengan kerap</string>
+
+    <!-- result screen -->
+    <string name="result_title">Keputusan imbasan</string>
+    <string name="result_confidence">Keyakinan: %1$d%%</string>
+    <string name="result_info_title">Tentang keadaan ini</string>
+    <string name="result_row_title">Baris ladang</string>
+    <string name="result_row_hint">Di manakah daun ini diimbas?</string>
+    <string name="result_block">Blok</string>
+    <string name="result_row_no">Baris</string>
+    <string name="btn_save_result">Simpan keputusan</string>
+    <string name="btn_scan_again">Imbas semula</string>
+    <string name="error_row_required">Pilih blok dan baris</string>
+    <string name="msg_result_saved">Keputusan disimpan</string>
+    <string name="error_save_failed">Tidak dapat menyimpan. Sila cuba lagi.</string>
+
+    <string name="msg_saved_offline">Disimpan. Ia akan dimuat naik apabila anda kembali dalam talian.</string>
+    <string name="msg_saving">Menyimpan…</string>
+
+    <!-- history tab (staff) -->
+    <string name="history_title">Sejarah imbasan</string>
+    <plurals name="history_count">
+        <item quantity="other">%d keputusan disimpan</item>
+    </plurals>
+    <string name="history_empty_title">Belum ada keputusan disimpan</string>
+    <string name="history_empty_body">Imbas daun cili dan tekan Simpan untuk menyimpan keputusan di sini.</string>
+    <string name="history_load_error">Tidak dapat memuatkan sejarah. Semak internet anda dan cuba lagi.</string>
+    <string name="history_row_time">Baris %1$s · %2$s</string>
+    <string name="history_pending">Menunggu dimuat naik</string>
+    <string name="cd_delete_result">Padam keputusan</string>
+    <string name="dialog_delete_result_title">Padam keputusan ini?</string>
+    <string name="dialog_delete_result_message">Keputusan dan gambarnya akan dibuang daripada sejarah anda.</string>
+    <string name="btn_delete_result">Padam</string>
+    <string name="msg_result_deleted">Keputusan dipadam</string>
 </resources>

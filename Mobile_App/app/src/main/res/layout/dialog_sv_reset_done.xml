@@ -1,0 +1,36 @@
+<!--date: 09_12_2026-->
+<!--shown after reset password: new temp password + message preview-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
+
+    <TextView
+        android:id="@+id/tvSvResetPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_sv_pill"
+        android:backgroundTint="@color/sv_bg"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:letterSpacing="0.12"
+        android:padding="14dp"
+        android:textColor="@color/sv_dark"
+        android:textIsSelectable="true"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvSvResetMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:lineSpacingMultiplier="1.2"
+        android:textColor="@color/sv_text_muted"
+        android:textIsSelectable="true"
+        android:textSize="13sp" />
+
+</LinearLayout>

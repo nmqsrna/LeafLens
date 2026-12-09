@@ -1,3 +1,5 @@
+//updated: 09_12_2026 - capture button: keeps last clear prediction + photo, opens scan result
+
 package com.leaflens.app.ui.detect;
 
 import android.Manifest;
@@ -5,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
+import android.graphics.Matrix;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -13,7 +16,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.graphics.Matrix;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -48,6 +50,8 @@ import com.leaflens.app.detection.LeafClass;
 import com.leaflens.app.detection.LeafClassifier;
 import com.leaflens.app.detection.Prediction;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -55,6 +59,7 @@ import java.util.concurrent.Executors;
  * Full-screen camera page with REAL-TIME leaf analysis.
  * The live card shows: Scanning / Predicted / Cannot identify,
  * without the user having to capture a photo.
+ * Capture is enabled only while a clear prediction is shown, and opens the result screen.
  */
 public class DetectActivity extends AppCompatActivity {
 
@@ -63,10 +68,11 @@ public class DetectActivity extends AppCompatActivity {
     private static final long MIN_INTERVAL_MS = 1000;   // at most ~1 analysis per second
     private static final int MODEL_INPUT_SIZE = 224;    // MobileNetV2 input: 224 x 224
     private static final float CROP_FRACTION = 0.7f;    // analyse the centre 70% (scan frame area)
+    private static final int PHOTO_MAX_SIZE = 720;      // saved photo size (px), keeps files small
 
     // Views
     private PreviewView previewView;
-    private View topBar, bottomBar;
+    private View topBar, bottomBar, btnCapture;
     private MaterialButton btnFlash;
     private MaterialCardView cardStatusIcon, cardStatusTag;
     private ImageView imgStatusIcon;
@@ -88,6 +94,10 @@ public class DetectActivity extends AppCompatActivity {
     // Connection problems
     private int failureCount = 0;              // used on the analysis thread
     private boolean showingNoConnection = false; // used on the UI thread
+
+    // What is shown on the card right now (used by Capture)
+    private Prediction shownPrediction = null;
+    private Bitmap shownPhoto = null;
 
     private final ActivityResultLauncher<String> cameraPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -115,6 +125,7 @@ public class DetectActivity extends AppCompatActivity {
         findViewById(R.id.btnClose).setOnClickListener(v -> finish());
         findViewById(R.id.btnHelp).setOnClickListener(v -> showHelp());
         btnFlash.setOnClickListener(v -> toggleFlash());
+        btnCapture.setOnClickListener(v -> openResult());
 
         analysisExecutor = Executors.newSingleThreadExecutor();
         showScanning();
@@ -153,6 +164,7 @@ public class DetectActivity extends AppCompatActivity {
         topBar = findViewById(R.id.topBar);
         bottomBar = findViewById(R.id.bottomBar);
         btnFlash = findViewById(R.id.btnFlash);
+        btnCapture = findViewById(R.id.btnCapture);   // change if your capture button id is different
         cardStatusIcon = findViewById(R.id.cardStatusIcon);
         cardStatusTag = findViewById(R.id.cardStatusTag);
         imgStatusIcon = findViewById(R.id.imgStatusIcon);
@@ -229,12 +241,14 @@ public class DetectActivity extends AppCompatActivity {
 
             // Turn the frame upright (same orientation the model was trained on)
             Bitmap frame = rotate(image.toBitmap(), image.getImageInfo().getRotationDegrees());
-            Bitmap input = prepareInput(frame);
+            Bitmap square = cropCentre(frame);   // scan frame area (also the saved photo)
+            Bitmap input = Bitmap.createScaledBitmap(square, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE, true);
 
             Prediction prediction = classifier.classify(input);
             failureCount = 0;
 
-            runOnUiThread(() -> handlePrediction(prediction));
+            Bitmap photo = shrink(square);
+            runOnUiThread(() -> handlePrediction(prediction, photo));
 
         } catch (Exception e) {
             Log.w(TAG, "Frame analysis failed", e);
@@ -256,13 +270,18 @@ public class DetectActivity extends AppCompatActivity {
                 bitmap.getWidth(), bitmap.getHeight(), matrix, true);
     }
 
-    /** Crops the centre square (scan frame area) and resizes it to 224 x 224. */
-    private Bitmap prepareInput(Bitmap frame) {
+    /** Crops the centre square (scan frame area). */
+    private Bitmap cropCentre(Bitmap frame) {
         int size = Math.round(Math.min(frame.getWidth(), frame.getHeight()) * CROP_FRACTION);
         int x = (frame.getWidth() - size) / 2;
         int y = (frame.getHeight() - size) / 2;
-        Bitmap square = Bitmap.createBitmap(frame, x, y, size, size);
-        return Bitmap.createScaledBitmap(square, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE, true);
+        return Bitmap.createBitmap(frame, x, y, size, size);
+    }
+
+    /** Makes the saved photo at most PHOTO_MAX_SIZE px (smaller file, still clear). */
+    private Bitmap shrink(Bitmap square) {
+        if (square.getWidth() <= PHOTO_MAX_SIZE) return square;
+        return Bitmap.createScaledBitmap(square, PHOTO_MAX_SIZE, PHOTO_MAX_SIZE, true);
     }
 
     // ---------------------------------------------------------------
@@ -270,7 +289,7 @@ public class DetectActivity extends AppCompatActivity {
     // ---------------------------------------------------------------
 
     /** Decides what to show, with simple smoothing so the card doesn't flicker. */
-    private void handlePrediction(Prediction p) {
+    private void handlePrediction(Prediction p, Bitmap photo) {
         if (isFinishing() || isDestroyed()) return;
 
         // Connection is back -> clear the "No connection" message
@@ -282,7 +301,7 @@ public class DetectActivity extends AppCompatActivity {
         if (p.isIdentified()) {
             lowConfidenceCount = 0;
             if (p.leafClass == pendingClass) {
-                showPredicted(p);            // same class twice in a row -> show it
+                showPredicted(p, photo);     // same class twice in a row -> show it
             } else {
                 pendingClass = p.leafClass;  // new class -> wait for one confirmation
             }
@@ -302,9 +321,10 @@ public class DetectActivity extends AppCompatActivity {
         tvStatusTitle.setText(R.string.status_scanning);
         tvStatusSubtitle.setText(R.string.status_scanning_hint);
         cardStatusTag.setVisibility(View.GONE);
+        clearCapture();
     }
 
-    private void showPredicted(Prediction p) {
+    private void showPredicted(Prediction p, Bitmap photo) {
         if (p.leafClass == null) return;   // safety: nothing to show
         boolean disease = p.leafClass.isDisease;
         int bgAttr = disease
@@ -332,6 +352,11 @@ public class DetectActivity extends AppCompatActivity {
         tvStatusTag.setTextColor(themeColor(fgAttr));
         tvStatusTag.setText(disease ? R.string.tag_disease : R.string.tag_healthy);
         cardStatusTag.setVisibility(View.VISIBLE);
+
+        // remember for Capture
+        shownPrediction = p;
+        shownPhoto = photo;
+        setCaptureEnabled(true);
     }
 
     private void showCannotIdentify() {
@@ -341,6 +366,7 @@ public class DetectActivity extends AppCompatActivity {
         tvStatusTitle.setText(R.string.status_cannot_identify);
         tvStatusSubtitle.setText(R.string.status_cannot_identify_hint);
         cardStatusTag.setVisibility(View.GONE);
+        clearCapture();   // unclear results cannot be saved
     }
 
     private void showNoConnection() {
@@ -354,6 +380,7 @@ public class DetectActivity extends AppCompatActivity {
         tvStatusTitle.setText(R.string.status_no_connection);
         tvStatusSubtitle.setText(R.string.status_no_connection_hint);
         cardStatusTag.setVisibility(View.GONE);
+        clearCapture();
     }
 
     private void setStatusIcon(@DrawableRes int iconRes, @AttrRes int bgAttr, @AttrRes int fgAttr) {
@@ -364,6 +391,42 @@ public class DetectActivity extends AppCompatActivity {
 
     private int themeColor(@AttrRes int attr) {
         return MaterialColors.getColor(cardStatusIcon, attr);
+    }
+
+    // ---------------------------------------------------------------
+    // Capture -> scan result
+    // ---------------------------------------------------------------
+
+    private void clearCapture() {
+        shownPrediction = null;
+        shownPhoto = null;
+        setCaptureEnabled(false);
+    }
+
+    /** Capture works only while a clear prediction is on the card (dimmed otherwise). */
+    private void setCaptureEnabled(boolean enabled) {
+        btnCapture.setEnabled(enabled);
+        btnCapture.setAlpha(enabled ? 1f : 0.4f);
+    }
+
+    /** Saves the shown photo to a temporary file and opens the result screen. */
+    private void openResult() {
+        if (shownPrediction == null || shownPhoto == null) return;
+
+        File photoFile = new File(getCacheDir(), "capture.jpg");
+        try (FileOutputStream out = new FileOutputStream(photoFile)) {
+            shownPhoto.compress(Bitmap.CompressFormat.JPEG, 90, out);
+        } catch (Exception e) {
+            Log.w(TAG, "Could not save captured photo", e);
+            Toast.makeText(this, R.string.error_generic, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Intent intent = new Intent(this, ScanResultActivity.class);
+        intent.putExtra(ScanResultActivity.EXTRA_CLASS_KEY, shownPrediction.leafClass.name());
+        intent.putExtra(ScanResultActivity.EXTRA_CONFIDENCE, shownPrediction.confidencePercent() / 100f);
+        intent.putExtra(ScanResultActivity.EXTRA_IMAGE_PATH, photoFile.getAbsolutePath());
+        startActivity(intent);
     }
 
     // ---------------------------------------------------------------
