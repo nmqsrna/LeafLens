@@ -96,7 +96,6 @@
     <string name="nav_home">Utama</string>
     <string name="nav_history">Sejarah</string>
     <string name="nav_detect">Kesan</string>
-    <string name="nav_premium">Premium</string>
     <string name="nav_settings">Tetapan</string>
     <string name="cd_detect">Kesan penyakit daun</string>
 
@@ -118,8 +117,8 @@
     <string name="tip_scan_body">Pegang telefon 15–20 cm dari sehelai daun, dalam cahaya siang.</string>
     <string name="tip_chilli_title">Tip cili</string>
     <string name="tip_chilli_body">Periksa bahagian bawah daun untuk lalat putih.</string>
-    <string name="tip_premium_title">Premium, akan datang</string>
-    <string name="tip_premium_body">Panduan rawatan terperinci dan laporan PDF.</string>
+    <string name="tip_row_title">Simpan dengan baris ladang</string>
+    <string name="tip_row_body">Pilih blok dan baris sebelum menyimpan, supaya Penyelia Ladang tahu di mana untuk diperiksa.</string>
 
     <!-- Home: recent scans -->
     <string name="home_recent_title">Imbasan terkini</string>
@@ -132,7 +131,8 @@
     <string name="btn_logout">Log keluar</string>
 
     <!-- Settings -->
-    <string name="settings_more_soon">Lebih banyak tetapan akan datang</string>
+    <string name="settings_about">Tentang LeafLens</string>
+    <string name="settings_version">Versi %1$s</string>
     <string name="dialog_logout_title">Log keluar?</string>
     <string name="dialog_logout_message">Anda perlu log masuk semula untuk menggunakan LeafLens.</string>
     <string name="btn_cancel">Batal</string>
@@ -435,4 +435,12 @@
     <string name="home_alert_new">Baharu</string>
     <string name="home_alert_more">+%1$d lagi</string>
     <string name="btn_got_it">Faham</string>
+
+
+    <!-- staff notifications pop-up (FR-021) -->
+    <string name="notif_title">Notifikasi</string>
+    <string name="notif_mark_all_read">Tandakan semua dibaca</string>
+    <string name="notif_empty">Belum ada notifikasi</string>
+    <string name="notif_from">Daripada Penyelia Ladang anda</string>
+    <string name="cd_notifications">Notifikasi</string>
 </resources>

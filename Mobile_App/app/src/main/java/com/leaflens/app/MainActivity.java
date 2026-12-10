@@ -1,32 +1,47 @@
+//date: 11_12_2026
+//staff main screen: pages (home, history, settings) + floating pill bar
+//detect tab opens the camera (action, not a page)
+
 package com.leaflens.app;
-import com.leaflens.app.ui.detect.DetectActivity;
-import com.leaflens.app.ui.home.HomeFragment;
-import com.leaflens.app.ui.history.HistoryFragment;
+
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
-
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.ImageViewCompat;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.leaflens.app.ui.auth.LoginActivity;
-import com.leaflens.app.ui.common.PlaceholderFragment;
+import com.leaflens.app.ui.detect.DetectActivity;
+import com.leaflens.app.ui.history.HistoryFragment;
+import com.leaflens.app.ui.home.HomeFragment;
 import com.leaflens.app.ui.settings.SettingsFragment;
 import com.leaflens.app.utils.IntroDialogs;
 import com.leaflens.app.utils.SessionManager;
 
 public class MainActivity extends AppCompatActivity {
 
-    private BottomNavigationView bottomNav;
+    //remember the selected tab after rotation or language change
+    private static final String KEY_TAB = "selected_tab";
+
+    //tabs that open a page (detect is an action, not a page)
+    private static final int[] PAGE_TABS = {R.id.nav_home, R.id.nav_history, R.id.nav_settings};
+    private static final int[] PAGE_ICONS = {R.id.icNavHome, R.id.icNavHistory, R.id.icNavSettings};
+
+    private View navIndicator;
+    private int selectedTab = R.id.nav_home;
 
     @Override
     protected void onCreate(Bundle savedInstanceState){
@@ -52,87 +67,132 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         applyWindowInsets();
 
-        bottomNav = findViewById(R.id.bottomNav);
+        navIndicator = findViewById(R.id.navIndicator);
 
+        //page tabs: tap > show page
+        for(int tabId : PAGE_TABS){
+            findViewById(tabId).setOnClickListener(v -> selectTab(tabId));
+        }
 
-        // The bar already leaves room for the phone's navigation buttons,
-        // so stop the tabs inside it from adding the same space again
-        ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, insets) -> insets);
-
-        FloatingActionButton btnDetect = findViewById(R.id.btnDetect);
-
-        //tab tapped > show page
-        bottomNav.setOnItemSelectedListener(item -> {
-            showTab(item.getItemId());
-            return true;
-        });
-
-        //same tab tapped again > do nothing = no reload
-        bottomNav.setOnItemReselectedListener(item -> { });
-
-        //detect button > camera screen comes in a later step
-        btnDetect.setOnClickListener(v ->
+        //detect tab > camera (intro dialog first time)
+        findViewById(R.id.nav_detect).setOnClickListener(v ->
                 IntroDialogs.showCameraIntro(this, () ->
                         startActivity(new Intent(this, DetectActivity.class))));
 
-        //back button  got to home first then exit
+        //back: any tab > home, on home > exit
         setupBackButton();
 
-        //finish launch > open home
-        //after rotation or lang change > android store the last tab by itself
-        if (savedInstanceState == null) {
-            showTab(R.id.nav_home);
+        if(savedInstanceState == null){
+            showPage(R.id.nav_home, false);   //first launch > home
+        }else{
+            selectedTab = savedInstanceState.getInt(KEY_TAB, R.id.nav_home);   //page restored by android
         }
+
+        updateIcons();
+        //place the highlight once the bar has its size
+        navIndicator.post(() -> moveIndicator(false));
     }
 
-    //put right page into page area
-    private  void showTab(int itemId){
-        Fragment page;
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState){
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_TAB, selectedTab);
+    }
 
-        if(itemId == R.id.nav_history){
+    //--------tabs--------
+
+    private void selectTab(int tabId){
+        if(tabId == selectedTab) return;   //same tab again > no reload
+        selectedTab = tabId;
+        showPage(tabId, true);
+        moveIndicator(true);
+        updateIcons();
+    }
+
+    //put the right page into the page area (fade when switching)
+    private void showPage(int tabId, boolean fade){
+        Fragment page;
+        if(tabId == R.id.nav_history){
             page = new HistoryFragment();
-        }else if(itemId == R.id.nav_premium){
-            page = PlaceholderFragment.newInstance(R.string.nav_premium, R.drawable.ic_nav_premium);
-        }else if(itemId == R.id.nav_settings){
+        }else if(tabId == R.id.nav_settings){
             page = new SettingsFragment();
-        } else {
+        }else{
             page = new HomeFragment();
         }
 
-        getSupportFragmentManager()
+        androidx.fragment.app.FragmentTransaction tx = getSupportFragmentManager()
                 .beginTransaction()
-                .setReorderingAllowed(true)
-                .replace(R.id.fragmentContainer, page)
-                .commit();
+                .setReorderingAllowed(true);
+        if(fade){
+            tx.setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out);
+        }
+        tx.replace(R.id.fragmentContainer, page).commit();
+    }
+
+    //only the white square slides (centred on the selected icon), the page itself fades
+    private void moveIndicator(boolean animate){
+        View tab = findViewById(selectedTab);
+        if(tab == null || tab.getWidth() == 0) return;
+
+        float x = tab.getLeft() + (tab.getWidth() - navIndicator.getWidth()) / 2f;
+
+        if(animate){
+            navIndicator.animate()
+                    .translationX(x)
+                    .setDuration(280)   //same speed as the supervisor bar
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        }else{
+            navIndicator.setTranslationX(x);
+        }
+    }
+
+    //selected icon > dark (on white square), others > soft grey (same as supervisor bar)
+    private void updateIcons(){
+        int dark = ContextCompat.getColor(this, R.color.sv_dark);
+        int grey = ContextCompat.getColor(this, R.color.sv_nav_icon);
+        for(int i = 0; i < PAGE_TABS.length; i++){
+            ImageView icon = findViewById(PAGE_ICONS[i]);
+            boolean selected = (PAGE_TABS[i] == selectedTab);
+            ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(selected ? dark : grey));
+        }
     }
 
     //switch tab from inside a page (e.g. home "see all" > history)
-    public void openTab(int itemId){
-        bottomNav.setSelectedItemId(itemId);
+    public void openTab(int tabId){
+        selectTab(tabId);
     }
 
-    //keep page content below status bar (clock, batt)
+    //--------layout helpers--------
+
+    //page below the status bar, pill above the phone's navigation buttons
     private void applyWindowInsets(){
         View container = findViewById(R.id.fragmentContainer);
-        ViewCompat.setOnApplyWindowInsetsListener(container, (v,insets) -> {
+        View pill = findViewById(R.id.cardNavPill);
+        int baseMargin = Math.round(6 * getResources().getDisplayMetrics().density);   //small gap above the phone's buttons
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, bars.top, bars.right, 0);
+            container.setPadding(bars.left, bars.top, bars.right, 0);
+
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) pill.getLayoutParams();
+            params.bottomMargin = baseMargin + bars.bottom;
+            pill.setLayoutParams(params);
             return insets;
         });
     }
 
-    //from any tab, back return to home, on home back exits the app
+    //from any tab, back returns to home, on home back exits the app
     private void setupBackButton(){
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
-            public void handleOnBackPressed() {
-                if(bottomNav.getSelectedItemId() != R.id.nav_home){
-                    bottomNav.setSelectedItemId(R.id.nav_home);
+            public void handleOnBackPressed(){
+                if(selectedTab != R.id.nav_home){
+                    selectTab(R.id.nav_home);
                 }else{
                     setEnabled(false);
                     getOnBackPressedDispatcher().onBackPressed();
                 }
-
             }
         });
     }

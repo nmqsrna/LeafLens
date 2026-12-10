@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--date: 11_12_2026-->
+<!--staff main screen: page area + floating dark pill bar (home, history, detect, settings)-->
+<!--same style as the supervisor bar: 24dp corners, 46dp white square highlight, grey icons-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -7,50 +10,123 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <!-- ===== Page area: Home, History, Premium, Settings appear here ===== -->
+    <!-- ===== Page area: Home, History, Settings appear here ===== -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- ===== Bottom bar with a curved cradle in the middle ===== -->
-    <com.google.android.material.bottomappbar.BottomAppBar
-        android:id="@+id/bottomAppBar"
+    <!-- ===== Floating dark pill bar ===== -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardNavPill"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="64dp"
         android:layout_gravity="bottom"
-        app:backgroundTint="?attr/colorSurfaceContainerLowest"
-        app:contentInsetEnd="0dp"
-        app:contentInsetStart="0dp"
-        app:contentInsetStartWithNavigation="0dp"
-        app:fabAlignmentMode="center"
-        app:fabAnchorMode="cradle"
-        app:fabCradleMargin="8dp"
-        app:fabCradleRoundedCornerRadius="20dp"
-        app:fabCradleVerticalOffset="0dp"
-        app:hideOnScroll="false">
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="6dp"
+        app:cardBackgroundColor="@color/sv_dark"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="12dp"
+        app:strokeWidth="0dp">
 
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNav"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            app:elevation="0dp"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_nav_menu"
-            app:paddingBottomSystemWindowInsets="false" />
-    </com.google.android.material.bottomappbar.BottomAppBar>
+            android:layout_height="match_parent"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
 
-    <!-- ===== Round Detect button sitting in the cradle ===== -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/btnDetect"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="@string/cd_detect"
-        android:src="@drawable/ic_nav_detect"
-        app:backgroundTint="?attr/colorPrimary"
-        app:layout_anchor="@id/bottomAppBar"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-        app:tint="?attr/colorOnPrimary" />
+            <!--white square that slides to the selected icon (moved by code)-->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/navIndicator"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_gravity="center_vertical"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="15dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp" />
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+            <!--4 icons, equal width-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/nav_home"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/nav_home">
+
+                    <ImageView
+                        android:id="@+id/icNavHome"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_home"
+                        app:tint="@color/sv_nav_icon" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_history"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/nav_history">
+
+                    <ImageView
+                        android:id="@+id/icNavHistory"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_history"
+                        app:tint="@color/sv_nav_icon" />
+                </FrameLayout>
+
+                <!--detect = action (opens camera), never stays highlighted-->
+                <FrameLayout
+                    android:id="@+id/nav_detect"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_detect">
+
+                    <ImageView
+                        android:id="@+id/icNavDetect"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_detect"
+                        app:tint="@color/sv_nav_icon" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_settings"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/nav_settings">
+
+                    <ImageView
+                        android:id="@+id/icNavSettings"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_settings"
+                        app:tint="@color/sv_nav_icon" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

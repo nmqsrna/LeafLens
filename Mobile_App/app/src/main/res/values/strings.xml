@@ -110,7 +110,6 @@
     <string name="nav_home">Home</string>
     <string name="nav_history">History</string>
     <string name="nav_detect">Detect</string>
-    <string name="nav_premium">Premium</string>
     <string name="nav_settings">Settings</string>
     <string name="cd_detect">Detect leaf disease</string>
 
@@ -132,8 +131,8 @@
     <string name="tip_scan_body">Hold the phone 15–20 cm from one leaf, in daylight.</string>
     <string name="tip_chilli_title">Chilli tip</string>
     <string name="tip_chilli_body">Check the underside of leaves for whiteflies.</string>
-    <string name="tip_premium_title">Premium, coming soon</string>
-    <string name="tip_premium_body">Detailed treatment guides and PDF reports.</string>
+    <string name="tip_row_title">Save with the farm row</string>
+    <string name="tip_row_body">Pick the block and row before saving, so your Farm Supervisor knows where to check.</string>
 
     <!-- Home: recent scans -->
     <string name="home_recent_title">Recent scans</string>
@@ -146,7 +145,8 @@
     <string name="btn_logout">Log out</string>
 
     <!-- Settings -->
-    <string name="settings_more_soon">More settings coming soon</string>
+    <string name="settings_about">About LeafLens</string>
+    <string name="settings_version">Version %1$s</string>
     <string name="dialog_logout_title">Log out?</string>
     <string name="dialog_logout_message">You will need to log in again to use LeafLens.</string>
     <string name="btn_cancel">Cancel</string>
@@ -452,4 +452,12 @@
     <string name="home_alert_new">New</string>
     <string name="home_alert_more">+%1$d more</string>
     <string name="btn_got_it">Got it</string>
+
+
+    <!-- staff notifications pop-up (FR-021) -->
+    <string name="notif_title">Notifications</string>
+    <string name="notif_mark_all_read">Mark all read</string>
+    <string name="notif_empty">No notifications yet</string>
+    <string name="notif_from">From your Farm Supervisor</string>
+    <string name="cd_notifications">Notifications</string>
 </resources>

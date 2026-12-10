@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--date: 11_12_2026-->
+<!--staff home: header (avatar + unread dot), greeting, scan card, tips, recent scans-->
+<!--updated: alert card removed, alerts now open from the avatar (notifications pop-up, FR-021)-->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -53,27 +56,49 @@
                 android:textColor="?attr/colorPrimary"
                 android:textStyle="bold" />
 
-            <!-- Avatar circle with the user's first letter -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardAvatar"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:contentDescription="@string/cd_profile"
-                app:cardBackgroundColor="?attr/colorPrimaryContainer"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+            <!-- Avatar with the user's first letter + red dot for unread alerts (tap > notifications) -->
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp">
 
-                <TextView
-                    android:id="@+id/tvAvatarInitial"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="?attr/colorOnPrimaryContainer"
-                    android:textStyle="bold"
-                    tools:text="A" />
-            </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAvatar"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="bottom|start"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_notifications"
+                    android:focusable="true"
+                    app:cardBackgroundColor="?attr/colorPrimaryContainer"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <TextView
+                        android:id="@+id/tvAvatarInitial"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="?attr/colorOnPrimaryContainer"
+                        android:textStyle="bold"
+                        tools:text="A" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- red dot: shown only when there are unread alerts -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/viewAvatarBadge"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="top|end"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/sv_red"
+                    app:cardCornerRadius="7dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="?attr/colorSurface"
+                    app:strokeWidth="2dp"
+                    tools:visibility="visible" />
+            </FrameLayout>
         </LinearLayout>
 
         <!-- ===== Greeting ===== -->
@@ -93,101 +118,6 @@
             android:textAppearance="?attr/textAppearanceHeadlineSmall"
             android:textStyle="bold"
             tools:text="Aliah" />
-
-
-        <!-- ===== Alert from supervisor (only when there is an unread alert) ===== -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardHomeAlert"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:visibility="gone"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="3dp"
-            app:strokeColor="#FFF2B8B5"
-            app:strokeWidth="1.5dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_sv_pill"
-                        android:backgroundTint="@color/sv_red_soft"
-                        android:importantForAccessibility="no"
-                        android:padding="9dp"
-                        android:src="@drawable/ic_sv_alerts"
-                        app:tint="@color/sv_red" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/home_alert_from"
-                            android:textAppearance="?attr/textAppearanceTitleSmall"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvHomeAlertTime"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textAppearance="?attr/textAppearanceBodySmall"
-                            android:textColor="?attr/colorOnSurfaceVariant" />
-                    </LinearLayout>
-
-                    <!--"New" or "+2 more"-->
-                    <TextView
-                        android:id="@+id/tvHomeAlertBadge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_sv_pill"
-                        android:backgroundTint="@color/sv_red"
-                        android:paddingStart="8dp"
-                        android:paddingTop="3dp"
-                        android:paddingEnd="8dp"
-                        android:paddingBottom="3dp"
-                        android:textColor="@android:color/white"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvHomeAlertMessage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:lineSpacingMultiplier="1.2"
-                    android:textAppearance="?attr/textAppearanceBodyMedium" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnHomeAlertGotIt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_gravity="end"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/btn_got_it"
-                    android:textColor="@android:color/white"
-                    app:backgroundTint="@color/sv_dark"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
 
         <!-- ===== Scan card ===== -->
         <com.google.android.material.card.MaterialCardView
@@ -304,7 +234,6 @@
             android:gravity="center_vertical"
             android:orientation="horizontal" />
 
-
         <!-- ===== Recent scans ===== -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -321,7 +250,7 @@
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textStyle="bold" />
 
-            <!-- Hidden until there are saved scans (History module) -->
+            <!-- Hidden until there are saved scans -->
             <Button
                 android:id="@+id/btnSeeAll"
                 style="@style/Widget.Material3.Button.TextButton"

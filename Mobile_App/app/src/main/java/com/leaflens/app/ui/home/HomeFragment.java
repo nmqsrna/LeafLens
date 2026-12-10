@@ -1,49 +1,58 @@
 //date: 07_12_2026
 //updated 09_12_2026: recent scans shows newest 3 saved results (tap > view, see all > history)
+//updated 11_12_2026: alerts from supervisor open in a notifications pop-up from the avatar (FR-021)
 
 package com.leaflens.app.ui.home;
-import com.google.firebase.Timestamp;
-import java.text.DateFormat;
 
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.MarginPageTransformer;
 import androidx.viewpager2.widget.ViewPager2;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.PickVisualMediaRequest;
-import androidx.activity.result.contract.ActivityResultContracts;
-import com.leaflens.app.ui.detect.GalleryFlow;
 
 import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.MetadataChanges;
+import com.google.firebase.firestore.WriteBatch;
 import com.leaflens.app.MainActivity;
 import com.leaflens.app.R;
 import com.leaflens.app.ui.detect.DetectActivity;
+import com.leaflens.app.ui.detect.GalleryFlow;
 import com.leaflens.app.ui.detect.ScanResultActivity;
 import com.leaflens.app.ui.history.HistoryAdapter;
 import com.leaflens.app.ui.history.HistoryItem;
 import com.leaflens.app.utils.IntroDialogs;
 import com.leaflens.app.utils.SessionManager;
 
+import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -51,9 +60,14 @@ import java.util.Set;
 
 public class HomeFragment extends Fragment {
 
-
     //how many results to show on home
     private static final int RECENT_LIMIT = 3;
+
+    //how many alerts to show in the pop-up
+    private static final int NOTIF_LIMIT = 20;
+
+    //pop-up opens by itself once per app launch (per user), only if there are unread alerts
+    private static String autoOpenedFor = null;
 
     //photo picker (android's own picker: no storage permission needed)
     private final ActivityResultLauncher<PickVisualMediaRequest> pickPhoto =
@@ -72,12 +86,14 @@ public class HomeFragment extends Fragment {
     private HistoryAdapter recentAdapter;
     private ListenerRegistration recentListener;
 
-
-    //alert from supervisor (FR-MON-03)
-    private View cardAlert;
-    private TextView tvAlertTime, tvAlertMessage, tvAlertBadge;
+    //notifications: alerts from supervisor (FR-021)
+    private View viewAvatarBadge;
     private ListenerRegistration alertListener;
-    private String shownAlertId;
+    private final List<DocumentSnapshot> alerts = new ArrayList<>();
+    private AlertDialog notifDialog;
+    private LinearLayout notifList;
+    private View notifEmpty;
+    private Button btnMarkAll;
 
     public HomeFragment(){
         super(R.layout.fragment_home);
@@ -94,7 +110,7 @@ public class HomeFragment extends Fragment {
         tvGreeting.setText(greetingForNow());
         loadUserName();
 
-        //scan card buttons: scan now > camera, upload > gallery (coming soon)
+        //scan card buttons: scan now > camera, upload > gallery
         view.findViewById(R.id.btnScanNow).setOnClickListener(v ->
                 IntroDialogs.showCameraIntro(requireContext(), this::openCamera));
         view.findViewById(R.id.btnUpload).setOnClickListener(v ->
@@ -102,7 +118,7 @@ public class HomeFragment extends Fragment {
 
         setupTips(view);
         setupRecentScans(view);
-        setupAlertCard(view);
+        setupNotifications(view);
     }
 
     @Override
@@ -112,10 +128,13 @@ public class HomeFragment extends Fragment {
             recentListener.remove();
             recentListener = null;
         }
-
         if(alertListener != null){
             alertListener.remove();
             alertListener = null;
+        }
+        if(notifDialog != null){
+            notifDialog.dismiss();
+            notifDialog = null;
         }
     }
 
@@ -155,10 +174,6 @@ public class HomeFragment extends Fragment {
         return words[0];   //name is only titles? just use first word
     }
 
-    private void showComingSoon(){
-        Toast.makeText(requireContext(), R.string.placeholder_coming_soon, Toast.LENGTH_SHORT).show();
-    }
-
     //open the photo picker (images only)
     private void launchPicker(){
         pickPhoto.launch(new PickVisualMediaRequest.Builder()
@@ -170,70 +185,136 @@ public class HomeFragment extends Fragment {
         startActivity(new Intent(requireContext(), DetectActivity.class));
     }
 
-    //--------Alert from supervisor (FR-MON-03)--------
+    //--------Notifications: alerts from supervisor (FR-021)--------
 
-    private void setupAlertCard(View view){
-        cardAlert = view.findViewById(R.id.cardHomeAlert);
-        tvAlertTime = view.findViewById(R.id.tvHomeAlertTime);
-        tvAlertMessage = view.findViewById(R.id.tvHomeAlertMessage);
-        tvAlertBadge = view.findViewById(R.id.tvHomeAlertBadge);
-
-        //got it > mark as read (supervisor sees "read")
-        view.findViewById(R.id.btnHomeAlertGotIt).setOnClickListener(v -> {
-            if(shownAlertId == null) return;
-            FirebaseFirestore.getInstance().collection("alerts")
-                    .document(shownAlertId).update("read", true);
-            //card updates by itself: next unread alert, or hidden
-        });
+    private void setupNotifications(View view){
+        viewAvatarBadge = view.findViewById(R.id.viewAvatarBadge);
+        view.findViewById(R.id.cardAvatar).setOnClickListener(v -> showNotifications());
 
         String uid = new SessionManager(requireContext()).getUid();
         if(uid == null) return;
 
-        //my unread alerts (rules: staff can only read alerts sent to them)
+        //all my alerts, live (rules: staff can only read alerts sent to them)
         alertListener = FirebaseFirestore.getInstance()
                 .collection("alerts")
                 .whereEqualTo("toUserId", uid)
-                .whereEqualTo("read", false)
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded() || error != null || snapshot == null) return;
 
-                    //newest unread first
-                    DocumentSnapshot newest = null;
-                    for(DocumentSnapshot doc : snapshot.getDocuments()){
-                        if(newest == null || timeOf(doc) > timeOf(newest)) newest = doc;
+                    alerts.clear();
+                    alerts.addAll(snapshot.getDocuments());
+                    Collections.sort(alerts, (a, b) -> Long.compare(timeOf(b), timeOf(a)));   //newest first
+
+                    //red dot on the avatar while something is unread
+                    int unread = unreadCount();
+                    viewAvatarBadge.setVisibility(unread > 0 ? View.VISIBLE : View.GONE);
+
+                    if(notifDialog != null && notifDialog.isShowing()){
+                        fillNotifications();   //pop-up is open: update it live
+                    }else if(unread > 0 && !uid.equals(autoOpenedFor)){
+                        autoOpenedFor = uid;   //open by itself only once per app launch
+                        showNotifications();
                     }
-                    showAlert(newest, snapshot.size());
                 });
     }
 
-    private void showAlert(@Nullable DocumentSnapshot doc, int unreadCount){
-        if(doc == null){
-            shownAlertId = null;
-            cardAlert.setVisibility(View.GONE);
-            return;
+    //small pop-up near the top (under the avatar), not a full screen
+    private void showNotifications(){
+        if(!isAdded()) return;
+        if(notifDialog != null && notifDialog.isShowing()) return;
+
+        View content = LayoutInflater.from(requireContext()).inflate(R.layout.popup_notifications, null);
+        notifList = content.findViewById(R.id.layoutNotifList);
+        notifEmpty = content.findViewById(R.id.tvNotifEmpty);
+        btnMarkAll = content.findViewById(R.id.btnNotifMarkAll);
+        btnMarkAll.setOnClickListener(v -> markAllRead());
+
+        notifDialog = new MaterialAlertDialogBuilder(requireContext())
+                .setView(content)
+                .create();
+
+        Window window = notifDialog.getWindow();
+        if(window != null){
+            window.setGravity(Gravity.TOP);
+            WindowManager.LayoutParams params = window.getAttributes();
+            params.y = dp(56);   //just below the header
+            window.setAttributes(params);
         }
-        shownAlertId = doc.getId();
 
-        String message = doc.getString("message");
-        tvAlertMessage.setText(message != null ? message : "");
+        fillNotifications();
+        notifDialog.show();
+    }
 
-        long millis = timeOf(doc);
-        Locale locale = getResources().getConfiguration().getLocales().get(0);
-        tvAlertTime.setText(millis == 0 ? "" :
-                DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
-                        .format(new java.util.Date(millis)));
+    //one row per alert: red dot if unread, message, time
+    private void fillNotifications(){
+        if(notifList == null) return;
+        notifList.removeAllViews();
+        notifEmpty.setVisibility(alerts.isEmpty() ? View.VISIBLE : View.GONE);
+        btnMarkAll.setEnabled(unreadCount() > 0);
 
-        //"New" for one alert, "+2 more" when there are others waiting
-        tvAlertBadge.setText(unreadCount > 1
-                ? getString(R.string.home_alert_more, unreadCount - 1)
-                : getString(R.string.home_alert_new));
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        int shown = Math.min(alerts.size(), NOTIF_LIMIT);
+        for(int i = 0; i < shown; i++){
+            DocumentSnapshot doc = alerts.get(i);
+            boolean read = isRead(doc);
 
-        cardAlert.setVisibility(View.VISIBLE);
+            View row = inflater.inflate(R.layout.item_notification, notifList, false);
+            String message = doc.getString("message");
+            TextView tvMessage = row.findViewById(R.id.tvNotifMessage);
+            tvMessage.setText(message != null ? message : "");
+            tvMessage.setAlpha(read ? 0.6f : 1f);
+            ((TextView) row.findViewById(R.id.tvNotifTime)).setText(formatTime(timeOf(doc)));
+            row.findViewById(R.id.viewNotifDot).setVisibility(read ? View.INVISIBLE : View.VISIBLE);
+
+            //tap an unread alert > mark as read (supervisor sees "read")
+            if(!read) row.setOnClickListener(v -> markRead(doc.getId()));
+
+            notifList.addView(row);
+        }
+    }
+
+    private void markRead(String alertId){
+        //rules: staff can only change "read" to true on their own alerts
+        FirebaseFirestore.getInstance().collection("alerts")
+                .document(alertId).update("read", true);
+        //the live listener refreshes the pop-up and the red dot
+    }
+
+    private void markAllRead(){
+        WriteBatch batch = FirebaseFirestore.getInstance().batch();
+        int count = 0;
+        for(DocumentSnapshot doc : alerts){
+            if(!isRead(doc)){
+                batch.update(doc.getReference(), "read", true);
+                count++;
+            }
+        }
+        if(count > 0) batch.commit();
+    }
+
+    private int unreadCount(){
+        int count = 0;
+        for(DocumentSnapshot doc : alerts){
+            if(!isRead(doc)) count++;
+        }
+        return count;
+    }
+
+    private boolean isRead(DocumentSnapshot doc){
+        Boolean read = doc.getBoolean("read");
+        return read != null && read;
     }
 
     private long timeOf(DocumentSnapshot doc){
         Timestamp ts = doc.getTimestamp("createdAt", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
         return ts != null ? ts.toDate().getTime() : 0;
+    }
+
+    private String formatTime(long millis){
+        if(millis == 0) return "";
+        Locale locale = getResources().getConfiguration().getLocales().get(0);
+        return DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
+                .format(new Date(millis));
     }
 
     //--------Recent scans--------
@@ -330,9 +411,9 @@ public class HomeFragment extends Fragment {
                         R.string.tip_chilli_title, R.string.tip_chilli_body,
                         com.google.android.material.R.attr.colorTertiaryContainer,
                         com.google.android.material.R.attr.colorOnTertiaryContainer),
-                //premium > soft neutral
-                new Tip(R.drawable.ic_nav_premium,
-                        R.string.tip_premium_title, R.string.tip_premium_body,
+                //save with farm row > soft neutral
+                new Tip(R.drawable.ic_nav_history,
+                        R.string.tip_row_title, R.string.tip_row_body,
                         com.google.android.material.R.attr.colorSurfaceVariant,
                         com.google.android.material.R.attr.colorOnSurfaceVariant)
         );

@@ -92,7 +92,7 @@ public class SupervisorHomeActivity extends AppCompatActivity {
         View root = findViewById(R.id.main);
         ViewGroup.MarginLayoutParams navParams =
                 (ViewGroup.MarginLayoutParams) cardSvNav.getLayoutParams();
-        int baseBottomMargin = navParams.bottomMargin;   //22dp from layout
+        int baseBottomMargin = navParams.bottomMargin;   //6dp from layout (same as staff bar)
 
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -172,7 +172,6 @@ public class SupervisorHomeActivity extends AppCompatActivity {
         selectTab(tab);
     }
 
-
     //staff to preselect in alerts tab (from results "send alert")
     private String pendingAlertUid;
 
@@ -187,6 +186,7 @@ public class SupervisorHomeActivity extends AppCompatActivity {
         pendingAlertUid = null;
         return uid;
     }
+
     //ask "log out?" before logging out (profile tab will call this)
     public void confirmLogout(){
         new MaterialAlertDialogBuilder(this)

@@ -1,5 +1,6 @@
 <!--date: 09_12_2026-->
 <!--updated: cards layout > swipe tabs (viewpager2) + floating pill nav with sliding highlight-->
+<!--updated 11_12_2026: 6dp gap above the phone's buttons (same as staff bar)-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -7,7 +8,7 @@
     android:layout_height="match_parent"
     android:background="@color/sv_bg">
 
-    <!--swipe area: one page per tab (home, staff, alerts, results, profile)-->
+    <!--page area: one page per tab (home, staff, alerts, results, profile)-->
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/pagerSv"
         android:layout_width="match_parent"
@@ -21,7 +22,7 @@
         android:layout_gravity="bottom"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
-        android:layout_marginBottom="22dp"
+        android:layout_marginBottom="6dp"
         app:cardBackgroundColor="@color/sv_dark"
         app:cardCornerRadius="24dp"
         app:cardElevation="12dp"
