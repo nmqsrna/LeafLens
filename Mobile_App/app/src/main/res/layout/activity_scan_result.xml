@@ -1,5 +1,6 @@
-<!--date: 09_12_2026-->
+<!--date: 11_12_2026-->
 <!--scan result: photo, prediction, farm row, disease info, save (UC-03)-->
+<!--updated: ids for healthy layout (FR-009) + farm row as text in view mode-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -134,7 +135,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!--farm row card: block letter + row number-->
+            <!--farm row card: pickers for a new scan, plain text for a saved result-->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -158,6 +159,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvResultRowHint"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -165,7 +167,18 @@
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
+                    <!--saved result only: "Block B · Row 3"-->
+                    <TextView
+                        android:id="@+id/tvResultRowValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
+                        android:visibility="gone" />
+
+                    <!--new scan only: block letter + row number pickers-->
                     <LinearLayout
+                        android:id="@+id/layoutResultRowPicker"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
@@ -208,7 +221,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!--disease information: 5 sections-->
+            <!--condition information: 5 sections for a disease, about + care tips for a healthy leaf-->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -231,6 +244,7 @@
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textStyle="bold" />
 
+                    <!--about-->
                     <TextView
                         style="@style/TextAppearance.Material3.LabelLarge"
                         android:layout_width="wrap_content"
@@ -247,7 +261,9 @@
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
 
+                    <!--common symptoms (hidden for healthy)-->
                     <TextView
+                        android:id="@+id/tvLabelSymptoms"
                         style="@style/TextAppearance.Material3.LabelLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -263,7 +279,9 @@
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
 
+                    <!--possible causes (hidden for healthy)-->
                     <TextView
+                        android:id="@+id/tvLabelCauses"
                         style="@style/TextAppearance.Material3.LabelLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -279,7 +297,9 @@
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
 
+                    <!--treatment suggestions (hidden for healthy)-->
                     <TextView
+                        android:id="@+id/tvLabelTreatment"
                         style="@style/TextAppearance.Material3.LabelLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -295,7 +315,9 @@
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
 
+                    <!--prevention (shown as "care tips" for healthy)-->
                     <TextView
+                        android:id="@+id/tvLabelPrevention"
                         style="@style/TextAppearance.Material3.LabelLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

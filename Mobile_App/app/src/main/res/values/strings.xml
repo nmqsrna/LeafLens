@@ -162,7 +162,7 @@
     <string name="detect_hint">Point at one chilli leaf</string>
     <string name="cd_close">Close</string>
     <string name="cd_help">Scanning tips</string>
-    <string name="cd_capture">Capture</string>
+    <string name="cd_capture">Snap</string>
     <string name="btn_gallery">Gallery</string>
     <string name="btn_flash">Flash</string>
 
@@ -176,8 +176,10 @@
     <string name="format_prediction">%1$s · %2$d%%</string>
     <string name="tag_disease">Disease</string>
     <string name="tag_healthy">Healthy</string>
-    <string name="status_no_connection">Can\'t reach the server</string>
-    <string name="status_no_connection_hint">Check Wi-Fi and that the server is running</string>
+    <string name="status_no_connection">Cannot analyse</string>
+    <string name="status_no_connection_hint">Hold steady, LeafLens is trying again</string>
+    <string name="gallery_cannot_analyse_message">This photo could not be analysed in time. Please try again.</string>
+    <string name="btn_try_again">Try again</string>
 
     <!-- Detect: intro dialogs -->
     <string name="dialog_camera_title">Use your camera to scan leaves</string>
@@ -319,6 +321,7 @@
     <string name="info_label_causes">Possible causes</string>
     <string name="info_label_treatment">Treatment suggestions</string>
     <string name="info_label_prevention">Prevention</string>
+    <string name="info_label_care">Care tips</string>
     <string name="info_disclaimer">This is an AI prediction, not a final diagnosis. For serious or spreading cases, ask an agriculture officer.</string>
 
     <!-- disease info: bacterial spot -->
@@ -364,6 +367,7 @@
     <string name="result_row_hint">Where was this leaf scanned?</string>
     <string name="result_block">Block</string>
     <string name="result_row_no">Row</string>
+    <string name="result_row_value">Block %1$s · Row %2$s</string>
     <string name="btn_save_result">Save result</string>
     <string name="btn_scan_again">Scan again</string>
     <string name="error_row_required">Choose the block and row</string>
@@ -396,7 +400,7 @@
     <string name="gallery_cannot_identify_message">Use a clear, close-up photo of one chilli leaf in good light.</string>
     <string name="btn_choose_another">Choose another photo</string>
     <string name="gallery_error_read">This photo could not be opened. Try another one.</string>
-
+    <string name="gallery_wrong_type">Choose a JPG or PNG photo</string>
     <!-- supervisor (sv) detection results -->
     <string name="sv_results_title">Detection results</string>
     <string name="sv_results_subtitle">Saved by staff · all time</string>

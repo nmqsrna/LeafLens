@@ -1,5 +1,7 @@
-//date: 09_12_2026
-//updated: view mode (open a saved result from history: no saving, row is read-only)
+//date: 11_12_2026
+//scan result: photo, prediction, farm row, condition info, save (UC-03)
+//view mode: open a saved result from history (no saving, farm row shown as text)
+//healthy leaf: only about + care tips (FR-009)
 
 package com.leaflens.app.ui.detect;
 
@@ -105,16 +107,17 @@ public class ScanResultActivity extends AppCompatActivity {
 
         showPhoto();
         showPrediction();
-        showDiseaseInfo();
-        setupRowPicker();
+        showConditionInfo();
 
         findViewById(R.id.btnResultBack).setOnClickListener(v -> finish());
-        btnScanAgain.setOnClickListener(v -> finish());   //back to live camera
-        btnSave.setOnClickListener(v -> attemptSave());
 
         if(viewOnly){
             applyViewMode(getIntent().getStringExtra(EXTRA_ROW),
                     getIntent().getLongExtra(EXTRA_SAVED_AT, 0));
+        }else{
+            setupRowPicker();
+            btnScanAgain.setOnClickListener(v -> finish());   //back to live camera
+            btnSave.setOnClickListener(v -> attemptSave());
         }
     }
 
@@ -171,22 +174,40 @@ public class ScanResultActivity extends AppCompatActivity {
         bar.setIndicatorColor(textColor);
     }
 
-    private void showDiseaseInfo(){
+    //disease: about, symptoms, causes, treatment, prevention
+    //healthy: about + care tips only (FR-009)
+    private void showConditionInfo(){
         ((TextView) findViewById(R.id.tvInfoDescription)).setText(info.descRes);
-        ((TextView) findViewById(R.id.tvInfoSymptoms)).setText(info.symptomsRes);
-        ((TextView) findViewById(R.id.tvInfoCauses)).setText(info.causesRes);
-        ((TextView) findViewById(R.id.tvInfoTreatment)).setText(info.treatmentRes);
         ((TextView) findViewById(R.id.tvInfoPrevention)).setText(info.preventionRes);
+
+        if(info.healthy){
+            int[] hide = {
+                    R.id.tvLabelSymptoms, R.id.tvInfoSymptoms,
+                    R.id.tvLabelCauses, R.id.tvInfoCauses,
+                    R.id.tvLabelTreatment, R.id.tvInfoTreatment};
+            for(int id : hide){
+                findViewById(id).setVisibility(View.GONE);
+            }
+            ((TextView) findViewById(R.id.tvLabelPrevention)).setText(R.string.info_label_care);
+        }else{
+            ((TextView) findViewById(R.id.tvInfoSymptoms)).setText(info.symptomsRes);
+            ((TextView) findViewById(R.id.tvInfoCauses)).setText(info.causesRes);
+            ((TextView) findViewById(R.id.tvInfoTreatment)).setText(info.treatmentRes);
+        }
     }
 
-    //saved result: row is read-only, no save button, date shown with confidence
+    //saved result: farm row as text, no buttons, date shown with confidence
     private void applyViewMode(String row, long savedAtMillis){
+        //"B3" > "Block B · Row 3"
+        findViewById(R.id.tvResultRowHint).setVisibility(View.GONE);
+        findViewById(R.id.layoutResultRowPicker).setVisibility(View.GONE);
+        TextView tvRow = findViewById(R.id.tvResultRowValue);
         if(row != null && row.length() >= 2){
-            actvBlock.setText(row.substring(0, 1), false);   //"B3" > "B"
-            actvRowNo.setText(row.substring(1), false);      //"B3" > "3"
+            tvRow.setText(getString(R.string.result_row_value, row.substring(0, 1), row.substring(1)));
+        }else{
+            tvRow.setText(R.string.sv_count_empty);   //"–" if the row is missing
         }
-        tilBlock.setEnabled(false);
-        tilRowNo.setEnabled(false);
+        tvRow.setVisibility(View.VISIBLE);
 
         btnSave.setVisibility(View.GONE);
         btnScanAgain.setVisibility(View.GONE);
@@ -200,7 +221,7 @@ public class ScanResultActivity extends AppCompatActivity {
         }
     }
 
-    //--------farm row--------
+    //--------farm row (new scan only)--------
 
     private void setupRowPicker(){
         tilBlock = findViewById(R.id.tilResultBlock);

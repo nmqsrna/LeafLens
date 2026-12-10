@@ -148,7 +148,7 @@
     <string name="detect_hint">Halakan pada sehelai daun cili</string>
     <string name="cd_close">Tutup</string>
     <string name="cd_help">Tip mengimbas</string>
-    <string name="cd_capture">Tangkap</string>
+    <string name="cd_capture">Ambil Gambar</string>
     <string name="btn_gallery">Galeri</string>
     <string name="btn_flash">Lampu</string>
 
@@ -162,8 +162,8 @@
     <string name="format_prediction">%1$s · %2$d%%</string>
     <string name="tag_disease">Penyakit</string>
     <string name="tag_healthy">Sihat</string>
-    <string name="status_no_connection">Tidak dapat menghubungi pelayan</string>
-    <string name="status_no_connection_hint">Semak Wi-Fi dan pastikan pelayan sedang berjalan</string>
+    <string name="status_no_connection">Tidak dapat menganalisis</string>
+    <string name="status_no_connection_hint">Pegang dengan stabil, LeafLens sedang mencuba semula</string>
 
     <!-- Detect: intro dialogs -->
     <string name="dialog_camera_title">Gunakan kamera untuk mengimbas daun</string>
@@ -303,6 +303,7 @@
     <string name="info_label_causes">Kemungkinan punca</string>
     <string name="info_label_treatment">Cadangan rawatan</string>
     <string name="info_label_prevention">Pencegahan</string>
+    <string name="info_label_care">Tip penjagaan</string>
     <string name="info_disclaimer">Ini ialah ramalan AI, bukan diagnosis muktamad. Untuk kes yang serius atau merebak, rujuk pegawai pertanian.</string>
 
     <!-- disease info: bacterial spot -->
@@ -348,6 +349,7 @@
     <string name="result_row_hint">Di manakah daun ini diimbas?</string>
     <string name="result_block">Blok</string>
     <string name="result_row_no">Baris</string>
+    <string name="result_row_value">Blok %1$s · Baris %2$s</string>
     <string name="btn_save_result">Simpan keputusan</string>
     <string name="btn_scan_again">Imbas semula</string>
     <string name="error_row_required">Pilih blok dan baris</string>
@@ -379,6 +381,9 @@
     <string name="gallery_cannot_identify_message">Gunakan gambar dekat yang jelas bagi sehelai daun cili dalam cahaya yang baik.</string>
     <string name="btn_choose_another">Pilih gambar lain</string>
     <string name="gallery_error_read">Gambar ini tidak dapat dibuka. Cuba gambar lain.</string>
+    <string name="gallery_wrong_type">Pilih gambar JPG atau PNG</string>
+    <string name="gallery_cannot_analyse_message">Gambar ini tidak dapat dianalisis dalam masa. Sila cuba lagi.</string>
+    <string name="btn_try_again">Cuba lagi</string>
 
     <!-- supervisor (sv) detection results -->
     <string name="sv_results_title">Keputusan pengesanan</string>

@@ -1,6 +1,9 @@
-//updated: 09_12_2026 - capture button: keeps last clear prediction + photo, opens scan result
+//date: 11_12_2026
+//live camera scan: scanning / predicted / cannot identify / cannot analyse
+//updated: no leaf in view = "scanning", same class 3 times in a row before showing, cannot analyse (FR-007)
 
 package com.leaflens.app.ui.detect;
+
 
 import android.Manifest;
 import android.content.Intent;
@@ -60,18 +63,25 @@ import java.util.concurrent.Executors;
 
 /**
  * Full-screen camera page with REAL-TIME leaf analysis.
- * The live card shows: Scanning / Predicted / Cannot identify,
- * without the user having to capture a photo.
- * Capture is enabled only while a clear prediction is shown, and opens the result screen.
+ * The live card shows: Scanning / Predicted / Cannot identify / Cannot analyse,
+ * without the user having to take a photo.
+ * Snap is enabled only while a clear prediction is shown, and opens the result screen.
  */
 public class DetectActivity extends AppCompatActivity {
 
     private static final String TAG = "DetectActivity";
 
-    private static final long MIN_INTERVAL_MS = 1000;   // at most ~1 analysis per second
-    private static final int MODEL_INPUT_SIZE = 224;    // MobileNetV2 input: 224 x 224
+    private static final long MIN_INTERVAL_MS = 500;    // about 2 analyses per second (FR-002: at least 1 per second)
+    private static final String TIMING_TAG = "LeafLensTiming";   // logcat tag for FR-002 / NFR-001 timing
+    private static final int MODEL_INPUT_SIZE = 224;    // mobilenetv2 input size (224 x 224)
     private static final float CROP_FRACTION = 0.7f;    // analyse the centre 70% (scan frame area)
     private static final int PHOTO_MAX_SIZE = 720;      // saved photo size (px), keeps files small
+
+    // stability: how many results in a row before the card changes
+    private static final int CONFIRM_CLASS = 3;         // same class 3 times in a row (about 1.5 s) -> show it
+    private static final int CONFIRM_UNSURE = 2;        // below 80% twice in a row -> cannot identify
+    private static final int CONFIRM_NO_LEAF = 2;       // no leaf colour twice in a row -> scanning
+    private static final int CONFIRM_FAILED = 2;        // model failed twice in a row -> cannot analyse
 
     // Views
     private PreviewView previewView;
@@ -90,15 +100,17 @@ public class DetectActivity extends AppCompatActivity {
     private ExecutorService analysisExecutor;
     private long lastAnalysisTime = 0;
 
-    // Stability (avoid flickering): a class must appear twice in a row to be shown
+    // Stability counters (UI thread)
     private LeafClass pendingClass = null;
+    private int sameClassCount = 0;
     private int lowConfidenceCount = 0;
+    private int noLeafCount = 0;
 
-    // Connection problems
-    private int failureCount = 0;              // used on the analysis thread
-    private boolean showingNoConnection = false; // used on the UI thread
+    // Model failures
+    private int failureCount = 0;                 // used on the analysis thread
+    private boolean showingCannotAnalyse = false; // used on the UI thread
 
-    // What is shown on the card right now (used by Capture)
+    // What is shown on the card right now (used by Snap)
     private Prediction shownPrediction = null;
     private Bitmap shownPhoto = null;
 
@@ -178,7 +190,7 @@ public class DetectActivity extends AppCompatActivity {
         topBar = findViewById(R.id.topBar);
         bottomBar = findViewById(R.id.bottomBar);
         btnFlash = findViewById(R.id.btnFlash);
-        btnCapture = findViewById(R.id.btnCapture);   // change if your capture button id is different
+        btnCapture = findViewById(R.id.btnCapture);
         cardStatusIcon = findViewById(R.id.cardStatusIcon);
         cardStatusTag = findViewById(R.id.cardStatusTag);
         imgStatusIcon = findViewById(R.id.imgStatusIcon);
@@ -251,6 +263,7 @@ public class DetectActivity extends AppCompatActivity {
             if (now - lastAnalysisTime < MIN_INTERVAL_MS) {
                 return; // too soon: skip this frame
             }
+            long gap = (lastAnalysisTime == 0) ? 0 : now - lastAnalysisTime;   // time since previous analysis
             lastAnalysisTime = now;
 
             // Turn the frame upright (same orientation the model was trained on)
@@ -258,8 +271,13 @@ public class DetectActivity extends AppCompatActivity {
             Bitmap square = cropCentre(frame);   // scan frame area (also the saved photo)
             Bitmap input = Bitmap.createScaledBitmap(square, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE, true);
 
+            long modelStart = System.currentTimeMillis();
             Prediction prediction = classifier.classify(input);
+            long modelTime = System.currentTimeMillis() - modelStart;
             failureCount = 0;
+
+            // FR-002 / NFR-001 proof: gap between analyses + model time (see Logcat, tag LeafLensTiming)
+            Log.d(TIMING_TAG, "gap=" + gap + " ms, model=" + modelTime + " ms");
 
             Bitmap photo = shrink(square);
             runOnUiThread(() -> handlePrediction(prediction, photo));
@@ -267,8 +285,8 @@ public class DetectActivity extends AppCompatActivity {
         } catch (Exception e) {
             Log.w(TAG, "Frame analysis failed", e);
             failureCount++;
-            if (failureCount >= 2) {
-                runOnUiThread(this::showNoConnection);
+            if (failureCount >= CONFIRM_FAILED) {
+                runOnUiThread(this::showCannotAnalyse);
             }
         } finally {
             image.close(); // always release the frame so CameraX can send the next one
@@ -302,30 +320,61 @@ public class DetectActivity extends AppCompatActivity {
     // Live result card (runs on the UI thread)
     // ---------------------------------------------------------------
 
-    /** Decides what to show, with simple smoothing so the card doesn't flicker. */
+    /**
+     * Decides what to show. Three kinds of result:
+     * 1. no leaf in view (colour check, confidence 0) -> Scanning
+     * 2. leaf, but below 80%                          -> Cannot identify
+     * 3. leaf, 80% or more                            -> Predicted (after 3 in a row)
+     */
     private void handlePrediction(Prediction p, Bitmap photo) {
         if (isFinishing() || isDestroyed()) return;
 
-        // Connection is back -> clear the "No connection" message
-        if (showingNoConnection) {
-            showingNoConnection = false;
+        // model works again -> clear the "Cannot analyse" message
+        if (showingCannotAnalyse) {
+            showingCannotAnalyse = false;
             showScanning();
         }
 
+        // 1. no leaf in view
+        boolean noLeaf = (p.leafClass == null && p.confidence == 0f);
+        if (noLeaf) {
+            resetCounters();
+            noLeafCount++;
+            if (noLeafCount >= CONFIRM_NO_LEAF) {
+                showScanning();
+            }
+            return;
+        }
+        noLeafCount = 0;
+
+        // 3. leaf, 80% or more: same class must appear 3 times in a row
         if (p.isIdentified()) {
             lowConfidenceCount = 0;
             if (p.leafClass == pendingClass) {
-                showPredicted(p, photo);     // same class twice in a row -> show it
+                sameClassCount++;
             } else {
-                pendingClass = p.leafClass;  // new class -> wait for one confirmation
+                pendingClass = p.leafClass;   // new class -> start counting again
+                sameClassCount = 1;
             }
-        } else {
-            pendingClass = null;
-            lowConfidenceCount++;
-            if (lowConfidenceCount >= 2) {
-                showCannotIdentify();        // uncertain twice in a row
+            if (sameClassCount >= CONFIRM_CLASS) {
+                showPredicted(p, photo);
             }
+            return;
         }
+
+        // 2. leaf, but below 80%
+        pendingClass = null;
+        sameClassCount = 0;
+        lowConfidenceCount++;
+        if (lowConfidenceCount >= CONFIRM_UNSURE) {
+            showCannotIdentify();
+        }
+    }
+
+    private void resetCounters() {
+        pendingClass = null;
+        sameClassCount = 0;
+        lowConfidenceCount = 0;
     }
 
     private void showScanning() {
@@ -367,7 +416,7 @@ public class DetectActivity extends AppCompatActivity {
         tvStatusTag.setText(disease ? R.string.tag_disease : R.string.tag_healthy);
         cardStatusTag.setVisibility(View.VISIBLE);
 
-        // remember for Capture
+        // remember for Snap
         shownPrediction = p;
         shownPhoto = photo;
         setCaptureEnabled(true);
@@ -383,16 +432,17 @@ public class DetectActivity extends AppCompatActivity {
         clearCapture();   // unclear results cannot be saved
     }
 
-    private void showNoConnection() {
+    /** Model failed twice in a row (FR-007). The camera keeps trying by itself. */
+    private void showCannotAnalyse() {
         if (isFinishing() || isDestroyed()) return;
-        showingNoConnection = true;
-        pendingClass = null;
+        showingCannotAnalyse = true;
+        resetCounters();
 
-        setStatusIcon(R.drawable.ic_wifi_off,
+        setStatusIcon(R.drawable.ic_help,
                 com.google.android.material.R.attr.colorErrorContainer,
                 com.google.android.material.R.attr.colorOnErrorContainer);
-        tvStatusTitle.setText(R.string.status_no_connection);
-        tvStatusSubtitle.setText(R.string.status_no_connection_hint);
+        tvStatusTitle.setText(R.string.status_no_connection);         // "Cannot analyse"
+        tvStatusSubtitle.setText(R.string.status_no_connection_hint); // "Hold steady, LeafLens is trying again"
         cardStatusTag.setVisibility(View.GONE);
         clearCapture();
     }
@@ -408,7 +458,7 @@ public class DetectActivity extends AppCompatActivity {
     }
 
     // ---------------------------------------------------------------
-    // Capture -> scan result
+    // Snap -> scan result
     // ---------------------------------------------------------------
 
     private void clearCapture() {
@@ -417,7 +467,7 @@ public class DetectActivity extends AppCompatActivity {
         setCaptureEnabled(false);
     }
 
-    /** Capture works only while a clear prediction is on the card (dimmed otherwise). */
+    /** Snap works only while a clear prediction is on the card (dimmed otherwise). */
     private void setCaptureEnabled(boolean enabled) {
         btnCapture.setEnabled(enabled);
         btnCapture.setAlpha(enabled ? 1f : 0.4f);

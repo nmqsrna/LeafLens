@@ -7,6 +7,7 @@ package com.leaflens.app.detection;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 
 import org.tensorflow.lite.Interpreter;
 
@@ -35,7 +36,7 @@ public class TfLiteClassifier implements LeafClassifier {
         ByteBuffer model = loadModel(context.getApplicationContext());
 
         Interpreter.Options options = new Interpreter.Options();
-        options.setNumThreads(2);   //use 2 cpu cores, fast enough for 1 frame per second
+        options.setNumThreads(2);   //use 2 cpu cores, fast enough for 2 frames per second
         interpreter = new Interpreter(model, options);
 
         input = ByteBuffer.allocateDirect(4 * INPUT_SIZE * INPUT_SIZE * 3);
@@ -45,6 +46,12 @@ public class TfLiteClassifier implements LeafClassifier {
     //synchronized: camera and gallery may ask at the same time, the interpreter does one at a time
     @Override
     public synchronized Prediction classify(Bitmap image) throws Exception {
+
+        //no leaf colour in the picture = skip the model, app keeps showing scanning
+        if (!looksLikeLeaf(image)) {
+            return new Prediction(null, 0f, false);
+        }
+
         //1. make sure the image is 224 x 224 (camera and gallery already send 224)
         Bitmap bitmap = (image.getWidth() == INPUT_SIZE && image.getHeight() == INPUT_SIZE)
                 ? image
@@ -96,5 +103,30 @@ public class TfLiteClassifier implements LeafClassifier {
             model.rewind();
             return model;
         }
+    }
+
+    //quick colour check: at least 25% of the picture must be leaf colour (yellow-green to green)
+    //no leaf = returns confidence 0, so the detect screen shows "scanning" (not "cannot identify")
+    private boolean looksLikeLeaf(Bitmap bitmap) {
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        int[] pixels = new int[width * height];
+        bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
+
+        float[] hsv = new float[3];
+        int leafPixels = 0;
+        int checked = 0;
+
+        //check every 4th pixel to stay fast
+        for (int i = 0; i < pixels.length; i += 4) {
+            Color.colorToHSV(pixels[i], hsv);
+            checked++;
+
+            //hue 45-165 = yellow-green to green (brown, beige, orange, grey, white and black are skipped)
+            if (hsv[0] >= 45f && hsv[0] <= 165f && hsv[1] >= 0.25f && hsv[2] >= 0.20f) {
+                leafPixels++;
+            }
+        }
+        return checked > 0 && (leafPixels / (float) checked) >= 0.25f;
     }
 }
