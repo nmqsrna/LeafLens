@@ -1,0 +1,198 @@
+<!--date: 09_12_2026-->
+<!--supervisor alerts: send a text alert to one staff (FR-MON-02) + sent alerts (read / not read)-->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="120dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sv_alerts_title"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textColor="@color/sv_dark"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/sv_alerts_subtitle"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/sv_text_muted" />
+
+        <!--==== new alert card ====-->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="3dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sv_alerts_new"
+                    android:textColor="@color/sv_dark"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/sv_alerts_send_to"
+                    android:textColor="@color/sv_text_muted"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!--one chip per active staff (added by code), choose one-->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupSvAlertStaff"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    app:singleSelection="true" />
+
+                <TextView
+                    android:id="@+id/tvSvAlertNoStaff"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/sv_alerts_no_staff"
+                    android:textColor="@color/sv_text_muted"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <!--message (max 300 characters)-->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilSvAlertMessage"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:hint="@string/sv_alerts_message_hint"
+                    app:boxStrokeColor="@color/sv_green"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="300"
+                    app:hintTextColor="@color/sv_green">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etSvAlertMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:maxLength="300"
+                        android:minLines="3" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!--quick messages-->
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSvTplInspect"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sv_tpl_inspect_label" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSvTplRemove"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sv_tpl_remove_label" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSvTplSpray"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sv_tpl_spray_label" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <!--cancel (3a) | send-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSvAlertCancel"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="50dp"
+                        android:text="@string/btn_cancel"
+                        android:textColor="@color/sv_dark"
+                        app:cornerRadius="14dp"
+                        app:strokeColor="#FFD9DED5" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSvAlertSend"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/sv_btn_send_alert"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/sv_red"
+                        app:cornerRadius="14dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!--==== sent alerts ====-->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/sv_alerts_sent_title"
+            android:textColor="@color/sv_dark"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerSvAlerts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:nestedScrollingEnabled="false"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp" />
+
+        <TextView
+            android:id="@+id/tvSvAlertsNone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/sv_alerts_none_sent"
+            android:textColor="@color/sv_text_muted"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

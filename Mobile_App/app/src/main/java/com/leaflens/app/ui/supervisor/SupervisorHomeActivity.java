@@ -172,6 +172,21 @@ public class SupervisorHomeActivity extends AppCompatActivity {
         selectTab(tab);
     }
 
+
+    //staff to preselect in alerts tab (from results "send alert")
+    private String pendingAlertUid;
+
+    public void openAlertsFor(String staffUid){
+        pendingAlertUid = staffUid;
+        selectTab(SvPagerAdapter.TAB_ALERTS);
+    }
+
+    //alerts tab takes it once
+    public String consumePendingAlertUid(){
+        String uid = pendingAlertUid;
+        pendingAlertUid = null;
+        return uid;
+    }
     //ask "log out?" before logging out (profile tab will call this)
     public void confirmLogout(){
         new MaterialAlertDialogBuilder(this)

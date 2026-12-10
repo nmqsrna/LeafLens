@@ -379,4 +379,55 @@
     <string name="gallery_cannot_identify_message">Gunakan gambar dekat yang jelas bagi sehelai daun cili dalam cahaya yang baik.</string>
     <string name="btn_choose_another">Pilih gambar lain</string>
     <string name="gallery_error_read">Gambar ini tidak dapat dibuka. Cuba gambar lain.</string>
+
+    <!-- supervisor (sv) detection results -->
+    <string name="sv_results_title">Keputusan pengesanan</string>
+    <string name="sv_results_subtitle">Disimpan oleh staf · sepanjang masa</string>
+    <string name="sv_results_by_staff">Ikut staf</string>
+    <string name="sv_results_by_row">Ikut baris ladang</string>
+    <plurals name="sv_results_count">
+        <item quantity="other">%d keputusan</item>
+    </plurals>
+    <string name="sv_results_total">%1$d keputusan · %2$d berpenyakit</string>
+    <string name="sv_results_all_staff">Semua staf</string>
+    <string name="sv_results_all_rows">Semua baris</string>
+    <string name="sv_results_row">Baris %1$s</string>
+    <string name="sv_results_no_scans_yet">Belum ada keputusan disimpan</string>
+    <string name="sv_results_empty_title">Belum ada keputusan pengesanan</string>
+    <string name="sv_results_empty_body">Apabila staf anda mengimbas daun cili dan menyimpan keputusan, bilangan bagi setiap staf dan baris ladang akan dipaparkan di sini.</string>
+    <string name="sv_results_load_error">Tidak dapat memuatkan keputusan. Semak internet anda dan cuba lagi.</string>
+    <string name="sv_legend_healthy">Sihat</string>
+    <string name="sv_legend_bacterial_spot">Bintik bakteria</string>
+    <string name="sv_legend_cercospora">Cercospora</string>
+    <string name="sv_legend_curl_virus">Virus kerinting</string>
+    <string name="sv_legend_powdery_mildew">Cendawan tepung</string>
+
+    <!-- supervisor (sv) alerts -->
+    <string name="sv_alerts_title">Amaran</string>
+    <string name="sv_alerts_subtitle">Hanya staf yang anda pilih akan menerima amaran ini</string>
+    <string name="sv_alerts_new">Amaran baharu</string>
+    <string name="sv_alerts_send_to">Hantar kepada</string>
+    <string name="sv_alerts_message_hint">Mesej</string>
+    <string name="sv_tpl_inspect_label">Periksa baris</string>
+    <string name="sv_tpl_inspect_text">Sila periksa baris anda hari ini dan semak daun dengan teliti.</string>
+    <string name="sv_tpl_remove_label">Buang daun dijangkiti</string>
+    <string name="sv_tpl_remove_text">Sila buang dan musnahkan daun yang dijangkiti hari ini.</string>
+    <string name="sv_tpl_spray_label">Rawatan semburan</string>
+    <string name="sv_tpl_spray_text">Sila sediakan rawatan semburan untuk pokok yang terjejas.</string>
+    <string name="sv_alerts_sent_title">Amaran dihantar</string>
+    <string name="sv_alerts_to">Kepada %1$s</string>
+    <string name="sv_alerts_read">Dibaca</string>
+    <string name="sv_alerts_not_read">Belum dibaca</string>
+    <string name="sv_alerts_none_sent">Belum ada amaran dihantar</string>
+    <string name="sv_alerts_no_staff">Tambah akaun staf dahulu untuk menghantar amaran.</string>
+    <string name="sv_alerts_err_choose_staff">Pilih seorang staf</string>
+    <string name="sv_alerts_err_message">Tulis mesej ringkas</string>
+    <string name="sv_alerts_sent_ok">Amaran dihantar kepada %1$s</string>
+    <string name="sv_alerts_err_send">Tidak dapat menghantar amaran. Sila cuba lagi.</string>
+
+    <!-- staff home: alert from supervisor (FR-MON-03) -->
+    <string name="home_alert_from">Amaran daripada Penyelia Ladang anda</string>
+    <string name="home_alert_new">Baharu</string>
+    <string name="home_alert_more">+%1$d lagi</string>
+    <string name="btn_got_it">Faham</string>
 </resources>

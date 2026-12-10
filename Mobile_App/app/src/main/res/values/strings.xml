@@ -396,4 +396,56 @@
     <string name="gallery_cannot_identify_message">Use a clear, close-up photo of one chilli leaf in good light.</string>
     <string name="btn_choose_another">Choose another photo</string>
     <string name="gallery_error_read">This photo could not be opened. Try another one.</string>
+
+    <!-- supervisor (sv) detection results -->
+    <string name="sv_results_title">Detection results</string>
+    <string name="sv_results_subtitle">Saved by staff · all time</string>
+    <string name="sv_results_by_staff">By staff</string>
+    <string name="sv_results_by_row">By farm row</string>
+    <plurals name="sv_results_count">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <string name="sv_results_total">%1$d results · %2$d diseased</string>
+    <string name="sv_results_all_staff">All staff</string>
+    <string name="sv_results_all_rows">All rows</string>
+    <string name="sv_results_row">Row %1$s</string>
+    <string name="sv_results_no_scans_yet">No results saved yet</string>
+    <string name="sv_results_empty_title">No detection results yet</string>
+    <string name="sv_results_empty_body">When your staff scan a chilli leaf and save the result, the counts for each staff member and farm row show up here.</string>
+    <string name="sv_results_load_error">Couldn\'t load results. Check your internet and try again.</string>
+    <string name="sv_legend_healthy">Healthy</string>
+    <string name="sv_legend_bacterial_spot">Bacterial spot</string>
+    <string name="sv_legend_cercospora">Cercospora</string>
+    <string name="sv_legend_curl_virus">Curl virus</string>
+    <string name="sv_legend_powdery_mildew">Powdery mildew</string>
+
+    <!-- supervisor (sv) alerts -->
+    <string name="sv_alerts_title">Alerts</string>
+    <string name="sv_alerts_subtitle">Only the staff member you choose receives the alert</string>
+    <string name="sv_alerts_new">New alert</string>
+    <string name="sv_alerts_send_to">Send to</string>
+    <string name="sv_alerts_message_hint">Message</string>
+    <string name="sv_tpl_inspect_label">Inspect row</string>
+    <string name="sv_tpl_inspect_text">Please inspect your row today and check the leaves carefully.</string>
+    <string name="sv_tpl_remove_label">Remove infected leaves</string>
+    <string name="sv_tpl_remove_text">Please remove and destroy the infected leaves today.</string>
+    <string name="sv_tpl_spray_label">Spray treatment</string>
+    <string name="sv_tpl_spray_text">Please prepare the spray treatment for the affected plants.</string>
+    <string name="sv_alerts_sent_title">Sent alerts</string>
+    <string name="sv_alerts_to">To %1$s</string>
+    <string name="sv_alerts_read">Read</string>
+    <string name="sv_alerts_not_read">Not read</string>
+    <string name="sv_alerts_none_sent">No alerts sent yet</string>
+    <string name="sv_alerts_no_staff">Add a staff account first to send alerts.</string>
+    <string name="sv_alerts_err_choose_staff">Choose a staff member</string>
+    <string name="sv_alerts_err_message">Write a short message</string>
+    <string name="sv_alerts_sent_ok">Alert sent to %1$s</string>
+    <string name="sv_alerts_err_send">Couldn\'t send the alert. Please try again.</string>
+
+    <!-- staff home: alert from supervisor (FR-MON-03) -->
+    <string name="home_alert_from">Alert from your Farm Supervisor</string>
+    <string name="home_alert_new">New</string>
+    <string name="home_alert_more">+%1$d more</string>
+    <string name="btn_got_it">Got it</string>
 </resources>

@@ -86,7 +86,7 @@ public class DetectActivity extends AppCompatActivity {
     private boolean torchOn = false;
 
     // Detection
-    private final LeafClassifier classifier = Classifiers.get();
+    private LeafClassifier classifier;   // set in onCreate (needs the app context for the phone model)
     private ExecutorService analysisExecutor;
     private long lastAnalysisTime = 0;
 
@@ -122,6 +122,8 @@ public class DetectActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_detect);
+
+        classifier = Classifiers.get(this);
 
         WindowInsetsControllerCompat bars =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());

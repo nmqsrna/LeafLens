@@ -2,6 +2,8 @@
 //updated 09_12_2026: recent scans shows newest 3 saved results (tap > view, see all > history)
 
 package com.leaflens.app.ui.home;
+import com.google.firebase.Timestamp;
+import java.text.DateFormat;
 
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
@@ -70,6 +72,13 @@ public class HomeFragment extends Fragment {
     private HistoryAdapter recentAdapter;
     private ListenerRegistration recentListener;
 
+
+    //alert from supervisor (FR-MON-03)
+    private View cardAlert;
+    private TextView tvAlertTime, tvAlertMessage, tvAlertBadge;
+    private ListenerRegistration alertListener;
+    private String shownAlertId;
+
     public HomeFragment(){
         super(R.layout.fragment_home);
     }
@@ -93,6 +102,7 @@ public class HomeFragment extends Fragment {
 
         setupTips(view);
         setupRecentScans(view);
+        setupAlertCard(view);
     }
 
     @Override
@@ -101,6 +111,11 @@ public class HomeFragment extends Fragment {
         if(recentListener != null){
             recentListener.remove();
             recentListener = null;
+        }
+
+        if(alertListener != null){
+            alertListener.remove();
+            alertListener = null;
         }
     }
 
@@ -153,6 +168,72 @@ public class HomeFragment extends Fragment {
 
     private void openCamera(){
         startActivity(new Intent(requireContext(), DetectActivity.class));
+    }
+
+    //--------Alert from supervisor (FR-MON-03)--------
+
+    private void setupAlertCard(View view){
+        cardAlert = view.findViewById(R.id.cardHomeAlert);
+        tvAlertTime = view.findViewById(R.id.tvHomeAlertTime);
+        tvAlertMessage = view.findViewById(R.id.tvHomeAlertMessage);
+        tvAlertBadge = view.findViewById(R.id.tvHomeAlertBadge);
+
+        //got it > mark as read (supervisor sees "read")
+        view.findViewById(R.id.btnHomeAlertGotIt).setOnClickListener(v -> {
+            if(shownAlertId == null) return;
+            FirebaseFirestore.getInstance().collection("alerts")
+                    .document(shownAlertId).update("read", true);
+            //card updates by itself: next unread alert, or hidden
+        });
+
+        String uid = new SessionManager(requireContext()).getUid();
+        if(uid == null) return;
+
+        //my unread alerts (rules: staff can only read alerts sent to them)
+        alertListener = FirebaseFirestore.getInstance()
+                .collection("alerts")
+                .whereEqualTo("toUserId", uid)
+                .whereEqualTo("read", false)
+                .addSnapshotListener((snapshot, error) -> {
+                    if(!isAdded() || error != null || snapshot == null) return;
+
+                    //newest unread first
+                    DocumentSnapshot newest = null;
+                    for(DocumentSnapshot doc : snapshot.getDocuments()){
+                        if(newest == null || timeOf(doc) > timeOf(newest)) newest = doc;
+                    }
+                    showAlert(newest, snapshot.size());
+                });
+    }
+
+    private void showAlert(@Nullable DocumentSnapshot doc, int unreadCount){
+        if(doc == null){
+            shownAlertId = null;
+            cardAlert.setVisibility(View.GONE);
+            return;
+        }
+        shownAlertId = doc.getId();
+
+        String message = doc.getString("message");
+        tvAlertMessage.setText(message != null ? message : "");
+
+        long millis = timeOf(doc);
+        Locale locale = getResources().getConfiguration().getLocales().get(0);
+        tvAlertTime.setText(millis == 0 ? "" :
+                DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
+                        .format(new java.util.Date(millis)));
+
+        //"New" for one alert, "+2 more" when there are others waiting
+        tvAlertBadge.setText(unreadCount > 1
+                ? getString(R.string.home_alert_more, unreadCount - 1)
+                : getString(R.string.home_alert_new));
+
+        cardAlert.setVisibility(View.VISIBLE);
+    }
+
+    private long timeOf(DocumentSnapshot doc){
+        Timestamp ts = doc.getTimestamp("createdAt", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
+        return ts != null ? ts.toDate().getTime() : 0;
     }
 
     //--------Recent scans--------

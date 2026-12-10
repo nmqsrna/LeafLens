@@ -59,7 +59,7 @@ public final class GalleryAnalyzer {
             //3. ask the model
             Prediction prediction;
             try{
-                prediction = Classifiers.get().classify(input);
+                prediction = Classifiers.get(app).classify(input);
             }catch(Exception e){
                 MAIN.post(cb::onNoConnection);
                 return;

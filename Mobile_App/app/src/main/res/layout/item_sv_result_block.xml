@@ -1,0 +1,110 @@
+<!--date: 09_12_2026-->
+<!--one block: title + count (+ send alert) | coloured bar | 5 counts under the legend-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="#FFEEF1EB" />
+
+    <!--initials | name + "14 results" | send alert-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvBlockInitials"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_sv_circle"
+            android:backgroundTint="@color/sv_green_soft"
+            android:gravity="center"
+            android:textColor="@color/sv_green"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvBlockTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sv_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBlockSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sv_text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBlockAlert"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:minWidth="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/sv_btn_send_alert"
+            android:textColor="@color/sv_red"
+            android:textSize="12sp"
+            app:backgroundTint="@color/sv_red_soft"
+            app:cornerRadius="10dp" />
+    </LinearLayout>
+
+    <!--coloured bar (5 parts, widths set by code)-->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardBlockBar"
+        android:layout_width="match_parent"
+        android:layout_height="10dp"
+        android:layout_marginTop="10dp"
+        app:cardBackgroundColor="#FFEEF1EB"
+        app:cardCornerRadius="5dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <View android:id="@+id/barHealthy" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/class_healthy" />
+            <View android:id="@+id/barBacterialSpot" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/class_bacterial_spot" />
+            <View android:id="@+id/barCercospora" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/class_cercospora" />
+            <View android:id="@+id/barCurlVirus" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/class_curl_virus" />
+            <View android:id="@+id/barPowderyMildew" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/class_powdery_mildew" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!--5 counts, lined up under the legend-->
+    <LinearLayout
+        android:id="@+id/layoutBlockCounts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/countHealthy" style="@style/SvCount" />
+        <TextView android:id="@+id/countBacterialSpot" style="@style/SvCount" />
+        <TextView android:id="@+id/countCercospora" style="@style/SvCount" />
+        <TextView android:id="@+id/countCurlVirus" style="@style/SvCount" />
+        <TextView android:id="@+id/countPowderyMildew" style="@style/SvCount" />
+    </LinearLayout>
+</LinearLayout>

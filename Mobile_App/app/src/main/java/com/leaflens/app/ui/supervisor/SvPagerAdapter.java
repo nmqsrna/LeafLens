@@ -33,9 +33,9 @@ public class SvPagerAdapter extends FragmentStateAdapter {
             case TAB_STAFF:
                 return new SvStaffFragment();
             case TAB_ALERTS:
-                return SvPlaceholderFragment.newInstance(R.string.sv_tab_alerts);
+                return new SvAlertsFragment();
             case TAB_RESULTS:
-                return SvPlaceholderFragment.newInstance(R.string.sv_tab_results);
+                return new SvResultsFragment();
             case TAB_PROFILE:
                 return new SvProfileFragment();
             default:

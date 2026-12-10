@@ -68,4 +68,7 @@ dependencies {
     val roomVersion = "2.6.1"   // stores Room version in one variable
     implementation("androidx.room:room-runtime:$roomVersion") // main Room library for database operations
     annotationProcessor("androidx.room:room-compiler:$roomVersion") //generates Room database code and checks SQL queries
+
+    // on-device ai model (tensorflow lite, now called LiteRT)
+    implementation("com.google.ai.edge.litert:litert:1.0.1")
 }
