@@ -2,7 +2,7 @@
 //add staff screen: suggest temp password, create account on server, share on whatsapp
 //(UC-05 steps 2, 2a, 3 / FR-STF-01)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -35,7 +35,7 @@ import com.leaflens.app.utils.SessionManager;
 
 import org.json.JSONObject;
 
-public class SvAddStaffActivity extends AppCompatActivity {
+public class ManagerAddStaffActivity extends AppCompatActivity {
 
     //keys to keep state when screen is rebuilt (rotate / language change)
     private static final String STATE_PASSWORD = "state_password";

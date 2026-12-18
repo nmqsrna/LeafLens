@@ -3,7 +3,7 @@
 //choose ONE active staff, write a short message, send; cancel = no alert
 //sent alerts show read / not read (staff tap "got it" on their home)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -35,7 +35,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SvAlertsFragment extends Fragment {
+public class ManagerAlertsFragment extends Fragment {
 
     //views
     private ChipGroup chipGroupStaff;
@@ -53,7 +53,7 @@ public class SvAlertsFragment extends Fragment {
     //staff to select after loading (from results "send alert")
     private String wantedUid = null;
 
-    public SvAlertsFragment(){
+    public ManagerAlertsFragment(){
         super(R.layout.fragment_sv_alerts);
     }
 
@@ -91,8 +91,8 @@ public class SvAlertsFragment extends Fragment {
     public void onResume(){
         super.onResume();
         //opened from results "send alert"? preselect that staff
-        if(getActivity() instanceof SupervisorHomeActivity){
-            String uid = ((SupervisorHomeActivity) getActivity()).consumePendingAlertUid();
+        if(getActivity() instanceof ManagerHomeActivity){
+            String uid = ((ManagerHomeActivity) getActivity()).consumePendingAlertUid();
             if(uid != null){
                 wantedUid = uid;
                 selectWanted();

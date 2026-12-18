@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //puts each staff member into an item_sv_staff card (staff tab list)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;

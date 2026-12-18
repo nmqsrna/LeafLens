@@ -27,6 +27,7 @@ import com.leaflens.app.ui.auth.LoginActivity;
 import com.leaflens.app.ui.detect.DetectActivity;
 import com.leaflens.app.ui.history.HistoryFragment;
 import com.leaflens.app.ui.home.HomeFragment;
+import com.leaflens.app.ui.manager.ManagerHomeActivity;
 import com.leaflens.app.ui.settings.SettingsFragment;
 import com.leaflens.app.utils.IntroDialogs;
 import com.leaflens.app.utils.SessionManager;
@@ -56,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
         //supervisor does not use staff screens > supervisor home
         if(session.isSupervisor()){
-            Intent intent = new Intent(this, com.leaflens.app.ui.supervisor.SupervisorHomeActivity.class);
+            Intent intent = new Intent(this, ManagerHomeActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();

@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //simple page for supervisor tabs not built yet (shows tab title + coming soon)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.os.Bundle;
 import android.view.View;

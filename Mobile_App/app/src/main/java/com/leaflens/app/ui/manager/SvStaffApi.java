@@ -2,7 +2,7 @@
 //talks to the flask server for staff accounts (create, edit, reset password, delete)
 //every call sends the supervisor's firebase id token so the server can check the role
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.os.Handler;
 import android.os.Looper;

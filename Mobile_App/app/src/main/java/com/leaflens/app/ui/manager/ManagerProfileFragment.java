@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //supervisor profile tab: shows name, switch language EN/BM, log out
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.os.Bundle;
 import android.view.View;
@@ -20,12 +20,12 @@ import com.leaflens.app.utils.SessionManager;
 
 import java.util.Locale;
 
-public class SvProfileFragment extends Fragment {
+public class ManagerProfileFragment extends Fragment {
 
     private static final String LANG_ENGLISH = "en";
     private static final String LANG_MALAY = "ms";
 
-    public SvProfileFragment(){
+    public ManagerProfileFragment(){
         super(R.layout.fragment_sv_profile);
     }
 
@@ -43,8 +43,8 @@ public class SvProfileFragment extends Fragment {
 
         //3. log out (asks "log out?" first)
         view.findViewById(R.id.btnSvLogout).setOnClickListener(v -> {
-            if(getActivity() instanceof SupervisorHomeActivity){
-                ((SupervisorHomeActivity) getActivity()).confirmLogout();
+            if(getActivity() instanceof ManagerHomeActivity){
+                ((ManagerHomeActivity) getActivity()).confirmLogout();
             }
         });
     }

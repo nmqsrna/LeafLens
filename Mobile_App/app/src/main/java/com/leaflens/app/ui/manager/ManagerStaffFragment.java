@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //supervisor staff tab: live list of staff accounts from firestore (UC-05 step 1, FR-STF-03)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,7 +11,6 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -32,7 +31,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-public class SvStaffFragment extends Fragment {
+public class ManagerStaffFragment extends Fragment {
 
     //views
     private TextView tvCount, tvEmptyTitle, tvEmptyBody;
@@ -49,7 +48,7 @@ public class SvStaffFragment extends Fragment {
     //live firestore listener (removed when page closes)
     private ListenerRegistration staffListener;
 
-    public SvStaffFragment(){
+    public ManagerStaffFragment(){
         super(R.layout.fragment_sv_staff);
     }
 
@@ -63,7 +62,7 @@ public class SvStaffFragment extends Fragment {
 
         //add staff > open add staff screen (list updates by itself after creating)
         view.findViewById(R.id.btnSvAddStaff).setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), SvAddStaffActivity.class)));
+                startActivity(new Intent(requireContext(), ManagerAddStaffActivity.class)));
 
         listenForStaff();
     }
@@ -93,8 +92,8 @@ public class SvStaffFragment extends Fragment {
     private void setupList(){
         //tap a card > staff details (edit, reset password, delete)
         adapter = new SvStaffAdapter(staff -> {
-            Intent intent = new Intent(requireContext(), SvStaffDetailActivity.class);
-            intent.putExtra(SvStaffDetailActivity.EXTRA_UID, staff.uid);
+            Intent intent = new Intent(requireContext(), ManagerStaffDetailActivity.class);
+            intent.putExtra(ManagerStaffDetailActivity.EXTRA_UID, staff.uid);
             startActivity(intent);
         });
 

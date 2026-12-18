@@ -50,16 +50,16 @@
 
         <!-- Supervisor Home -->
         <activity
-            android:name=".ui.supervisor.SupervisorHomeActivity"
+            android:name=".ui.manager.ManagerHomeActivity"
             android:exported="false" />
 
         <activity
-            android:name=".ui.supervisor.SvAddStaffActivity"
+            android:name=".ui.manager.ManagerAddStaffActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".ui.supervisor.SvStaffDetailActivity"
+            android:name=".ui.manager.ManagerStaffDetailActivity"
             android:exported="false" />
 
         <activity

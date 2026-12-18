@@ -32,7 +32,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.leaflens.app.MainActivity;
 import com.leaflens.app.R;
-import com.leaflens.app.ui.supervisor.SupervisorHomeActivity;
+import com.leaflens.app.ui.manager.ManagerHomeActivity;
 import com.leaflens.app.utils.PhoneUtils;
 import com.leaflens.app.utils.SessionManager;
 
@@ -311,7 +311,7 @@ public class LoginActivity extends AppCompatActivity {
     //supervisor > supervisor home, staff > normal home (bottom bar)
     private void goToHome(String role){
         Class<?> target = SessionManager.ROLE_SUPERVISOR.equals(role)
-                ? SupervisorHomeActivity.class
+                ? ManagerHomeActivity.class
                 : MainActivity.class;
 
         Intent intent = new Intent(this, target);

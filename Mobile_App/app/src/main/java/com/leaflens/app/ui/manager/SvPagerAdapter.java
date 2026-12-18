@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //gives viewpager2 the page for each supervisor tab (swipe order = nav icon order)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -31,13 +31,13 @@ public class SvPagerAdapter extends FragmentStateAdapter {
     public Fragment createFragment(int position){
         switch(position){
             case TAB_STAFF:
-                return new SvStaffFragment();
+                return new ManagerStaffFragment();
             case TAB_ALERTS:
-                return new SvAlertsFragment();
+                return new ManagerAlertsFragment();
             case TAB_RESULTS:
-                return new SvResultsFragment();
+                return new ManagerResultsFragment();
             case TAB_PROFILE:
-                return new SvProfileFragment();
+                return new ManagerProfileFragment();
             default:
                 return SvPlaceholderFragment.newInstance(R.string.sv_tab_home);
         }

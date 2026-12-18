@@ -4,7 +4,7 @@
 //by farm row: count per disease class for each row (FR-MON-04, step 2)
 //no saved results: message (1a)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -31,7 +31,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SvResultsFragment extends Fragment {
+public class ManagerResultsFragment extends Fragment {
 
     //class order = legend order (healthy first, then the 4 diseases)
     private static final String[] CLASS_KEYS = {
@@ -77,7 +77,7 @@ public class SvResultsFragment extends Fragment {
         }
     }
 
-    public SvResultsFragment(){
+    public ManagerResultsFragment(){
         super(R.layout.fragment_sv_results);
     }
 
@@ -255,8 +255,8 @@ public class SvResultsFragment extends Fragment {
         View btnAlert = block.findViewById(R.id.btnBlockAlert);
         btnAlert.setVisibility(g.canAlert ? View.VISIBLE : View.GONE);
         btnAlert.setOnClickListener(v -> {
-            if(getActivity() instanceof SupervisorHomeActivity){
-                ((SupervisorHomeActivity) getActivity()).openAlertsFor(g.key);
+            if(getActivity() instanceof ManagerHomeActivity){
+                ((ManagerHomeActivity) getActivity()).openAlertsFor(g.key);
             }
         });
 

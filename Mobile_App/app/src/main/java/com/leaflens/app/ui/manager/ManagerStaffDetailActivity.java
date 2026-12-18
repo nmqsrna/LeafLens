@@ -2,7 +2,7 @@
 //staff details: live info + edit, reset password, delete
 //(UC-05 1a, 1b / FR-STF-04, FR-STF-05)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -38,7 +38,7 @@ import com.leaflens.app.utils.SessionManager;
 
 import org.json.JSONObject;
 
-public class SvStaffDetailActivity extends AppCompatActivity {
+public class ManagerStaffDetailActivity extends AppCompatActivity {
 
     //which staff to show (sent from staff list)
     public static final String EXTRA_UID = "extra_uid";
@@ -193,7 +193,7 @@ public class SvStaffDetailActivity extends AppCompatActivity {
                 public void onSuccess(JSONObject body){
                     if(isFinishing()) return;
                     dialog.dismiss();
-                    Toast.makeText(SvStaffDetailActivity.this, R.string.sv_msg_saved, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ManagerStaffDetailActivity.this, R.string.sv_msg_saved, Toast.LENGTH_SHORT).show();
                 }
 
                 @Override
@@ -292,7 +292,7 @@ public class SvStaffDetailActivity extends AppCompatActivity {
             @Override
             public void onSuccess(JSONObject body){
                 if(isFinishing()) return;
-                Toast.makeText(SvStaffDetailActivity.this, R.string.sv_msg_deleted, Toast.LENGTH_SHORT).show();
+                Toast.makeText(ManagerStaffDetailActivity.this, R.string.sv_msg_deleted, Toast.LENGTH_SHORT).show();
                 finish();   //back to staff list (list updates by itself)
             }
 

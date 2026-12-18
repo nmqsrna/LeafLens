@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //updated: page no longer slides; only the nav highlight slides (page fades in)
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -27,7 +27,7 @@ import com.leaflens.app.R;
 import com.leaflens.app.ui.auth.LoginActivity;
 import com.leaflens.app.utils.SessionManager;
 
-public class SupervisorHomeActivity extends AppCompatActivity {
+public class ManagerHomeActivity extends AppCompatActivity {
 
     //animation speed (ms)
     private static final long INDICATOR_MS = 280;

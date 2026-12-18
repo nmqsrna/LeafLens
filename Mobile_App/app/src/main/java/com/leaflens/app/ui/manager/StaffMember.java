@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //one staff account read from firestore users/{uid}
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import androidx.annotation.NonNull;
 

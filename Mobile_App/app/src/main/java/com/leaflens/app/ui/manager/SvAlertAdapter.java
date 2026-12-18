@@ -1,7 +1,7 @@
 //date: 09_12_2026
 //sent alerts list: to whom, when, message, read / not read
 
-package com.leaflens.app.ui.supervisor;
+package com.leaflens.app.ui.manager;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
