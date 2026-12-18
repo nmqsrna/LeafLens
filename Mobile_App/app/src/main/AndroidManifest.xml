@@ -39,12 +39,6 @@
             android:name=".MainActivity"
             android:exported="false" />
 
-        <!-- Forgot Password screen -->
-        <activity
-            android:name=".ui.auth.ForgotPasswordActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
         <!-- Detect (full-screen camera) -->
         <activity
             android:name=".ui.detect.DetectActivity"
