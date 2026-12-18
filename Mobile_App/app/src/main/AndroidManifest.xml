@@ -34,12 +34,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Create Account screen -->
-        <activity
-            android:name=".ui.auth.RegisterActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
         <!-- Home screen (after login) -->
         <activity
             android:name=".MainActivity"

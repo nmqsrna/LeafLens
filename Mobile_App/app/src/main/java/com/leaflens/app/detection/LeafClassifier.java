@@ -5,9 +5,9 @@ import android.graphics.Bitmap;
 
 /**
  * Anything that can look at a leaf image and return a Prediction.
- * Implemented by SampleClassifier now, and by a Flask API classifier later.
+ * Implemented by TfLiteClassifier, which runs the MobileNetV2 model on the phone.
  *
- * Always called on a BACKGROUND thread (it may be slow, e.g. a network call).
+ * Always called on a BACKGROUND thread, so the screen does not freeze.
  */
 
 public interface LeafClassifier {

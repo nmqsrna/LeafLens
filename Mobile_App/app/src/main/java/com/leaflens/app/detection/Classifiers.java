@@ -4,9 +4,9 @@ import android.content.Context;
 import android.util.Log;
 
 /**
- * The ONE place that decides which classifier the app uses.
- * To switch between the phone model, the Flask server and sample results,
- * change only the marked line.
+ * The ONE place that creates the classifier the app uses.
+ * LeafLens runs the trained MobileNetV2 model on the phone (TensorFlow Lite),
+ * so detection works without an internet connection.
  */
 public final class Classifiers {
 
@@ -17,20 +17,17 @@ public final class Classifiers {
 
     public static synchronized LeafClassifier get(Context context) {
         if (instance == null) {
-            //instance = new FlaskApiClassifier();                    // real MobileNetV2 via Flask (laptop)
-             instance = createOnDevice(context);                  // real MobileNetV2 on the phone (TFLite)
-            // instance = new SampleClassifier();                   // sample results (no model needed)
+            try {
+                instance = new TfLiteClassifier(context);   // real MobileNetV2 on the phone (TFLite)
+            } catch (Exception e) {
+                //model file could not be loaded: every analysis fails,
+                //so the Detect screen shows "Cannot analyse" (FR-007)
+                Log.e("Classifiers", "Could not load the TFLite model", e);
+                return image -> {
+                    throw new Exception("TFLite model not loaded");
+                };
+            }
         }
         return instance;
-    }
-
-    // phone model; if it cannot load, fall back to the Flask server
-    private static LeafClassifier createOnDevice(Context context) {
-        try {
-            return new TfLiteClassifier(context);
-        } catch (Exception e) {
-            Log.e("Classifiers", "Could not load the TFLite model, using Flask instead", e);
-            return new FlaskApiClassifier();
-        }
     }
 }
