@@ -60,7 +60,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
         //1. only a logged in supervisor, and a staff uid is needed
         SessionManager session = new SessionManager(this);
         uid = getIntent().getStringExtra(EXTRA_UID);
-        if(!session.isLoggedIn() || !session.isSupervisor() || uid == null){
+        if(!session.isLoggedIn() || !session.isManager() || uid == null){
             finish();
             return;
         }
@@ -113,7 +113,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
         FirebaseFirestore.getInstance().collection("users").document(uid)
                 .addSnapshotListener(this, (doc, error) -> {
                     if(error != null || doc == null) return;
-                    if(!doc.exists() || !Boolean.TRUE.equals(doc.getBoolean("active"))){
+                    if(!doc.exists() || !Boolean.TRUE.equals(doc.getBoolean("isActive"))){
                         finish();   //deleted (here or elsewhere) > back to list
                         return;
                     }

@@ -2,6 +2,7 @@
 //scan result: photo, prediction, farm row, condition info, save (UC-03)
 //view mode: open a saved result from history (no saving, farm row shown as text)
 //healthy leaf: only about + care tips (FR-009)
+//updated 19_12_2026: saves to detectionRecords with the SDD field names, farm rows A1 to C10
 
 package com.leaflens.app.ui.detect;
 
@@ -40,6 +41,7 @@ import com.leaflens.app.utils.SessionManager;
 import java.io.File;
 import java.text.DateFormat;
 import java.util.Date;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -56,9 +58,10 @@ public class ScanResultActivity extends AppCompatActivity {
     public static final String EXTRA_ROW = "extra_row";                 //e.g. "B3"
     public static final String EXTRA_SAVED_AT = "extra_saved_at";       //time in millis
 
-    //farm rows: block letter + row number (e.g. "B3"), must match firestore rules
-    private static final String[] BLOCKS = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J"};
-    private static final int MAX_ROW = 30;
+    //farm rows (FARM_ROW in the SDD): block A-C + row 1-10, rowId e.g. "B3"
+    //must match the firestore security rules (A1 to C10)
+    private static final String[] BLOCKS = {"A", "B", "C"};
+    private static final int MAX_ROW = 10;
 
     //remember last row used
     private static final String PREFS = "leaflens_prefs";
@@ -236,9 +239,12 @@ public class ScanResultActivity extends AppCompatActivity {
         actvRowNo.setSimpleItems(rows);
 
         //prefill last row used (saves time when scanning the same row)
+        //only if it is still a valid choice (old values like "J" or "25" are ignored)
         SharedPreferences prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        actvBlock.setText(prefs.getString(KEY_LAST_BLOCK, ""), false);
-        actvRowNo.setText(prefs.getString(KEY_LAST_ROW, ""), false);
+        String lastBlock = prefs.getString(KEY_LAST_BLOCK, "");
+        String lastRow = prefs.getString(KEY_LAST_ROW, "");
+        actvBlock.setText(Arrays.asList(BLOCKS).contains(lastBlock) ? lastBlock : "", false);
+        actvRowNo.setText(Arrays.asList(rows).contains(lastRow) ? lastRow : "", false);
 
         //clear error once chosen
         actvBlock.setOnItemClickListener((p, v, pos, id) -> tilBlock.setError(null));
@@ -286,30 +292,32 @@ public class ScanResultActivity extends AppCompatActivity {
 
         setSaving(true);
 
-        //new firestore id = photo file name (links the two)
-        DocumentReference doc = FirebaseFirestore.getInstance().collection("detections").document();
-        String detectionId = doc.getId();
+        //new recordId = photo file name (links the record and the photo)
+        DocumentReference doc = FirebaseFirestore.getInstance().collection("detectionRecords").document();
+        String recordId = doc.getId();
 
-        //1. photo stays on this phone: files/scans/<id>.jpg
-        if(!ScanStorage.savePhoto(this, detectionId, imagePath)){
+        //1. photo stays on this phone: files/scans/<recordId>.jpg
+        if(!ScanStorage.savePhoto(this, recordId, imagePath)){
             setSaving(false);
             Toast.makeText(this, R.string.error_save_failed, Toast.LENGTH_LONG).show();
             return;
         }
 
-        //2. result record in firestore (checked by the security rules)
+        //2. detection record in firestore (fields follow the SDD data dictionary,
+        //   checked again by the firestore security rules)
         Map<String, Object> data = new HashMap<>();
-        data.put("userId", uid);
-        data.put("disease", info.key);                     //e.g. "Curl_Virus"
+        data.put("growerId", uid);
+        data.put("conditionId", info.key);                 //e.g. "Curl_Virus"
+        data.put("rowId", row);                            //e.g. "B3"
         data.put("confidence", Math.round(confidence * 100) / 100.0);   //e.g. 0.94
-        data.put("row", row);                              //e.g. "B3"
-        data.put("createdAt", FieldValue.serverTimestamp());
+        data.put("dateTime", FieldValue.serverTimestamp());
+        data.put("leafImage", recordId + ".jpg");          //photo file name on this phone
 
         doc.set(data)
                 .addOnSuccessListener(unused -> onSaved(false))
                 .addOnFailureListener(e -> {
                     saveDone = true;
-                    ScanStorage.deletePhoto(this, detectionId);   //undo: no record, no photo
+                    ScanStorage.deletePhoto(this, recordId);   //undo: no record, no photo
                     if(isFinishing() || isDestroyed()) return;
                     setSaving(false);
                     Toast.makeText(this, R.string.error_save_failed, Toast.LENGTH_LONG).show();

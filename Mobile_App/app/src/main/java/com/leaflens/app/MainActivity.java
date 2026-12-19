@@ -56,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         //supervisor does not use staff screens > supervisor home
-        if(session.isSupervisor()){
+        if(session.isManager()){
             Intent intent = new Intent(this, ManagerHomeActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);

@@ -1,5 +1,6 @@
 //date: 07_12_2026
 //updated: Room session -> Firebase session (with role)
+//updated 19_12_2026: role values follow the SDD data dictionary (grower / manager)
 
 package com.leaflens.app.utils;
 
@@ -14,8 +15,8 @@ import com.google.firebase.auth.FirebaseUser;
 public class SessionManager {
 
     //role values: must match "role" in firestore users collection
-    public static final String ROLE_STAFF = "staff";
-    public static final String ROLE_SUPERVISOR = "supervisor";
+    public static final String ROLE_GROWER = "grower";
+    public static final String ROLE_MANAGER = "manager";
 
     private static final String PREF_NAME = "leaflens_session";
     private static final String KEY_UID = "uid";
@@ -56,7 +57,7 @@ public class SessionManager {
         return prefs.getString(KEY_UID, null);
     }
 
-    //return "staff" or "supervisor", or null if nobody is logged in
+    //return "grower" or "manager", or null if nobody is logged in
     @Nullable
     public String getRole(){
         return prefs.getString(KEY_ROLE, null);
@@ -68,8 +69,8 @@ public class SessionManager {
     }
 
     //quick check to open the right home after app start
-    public boolean isSupervisor(){
-        return ROLE_SUPERVISOR.equals(getRole());
+    public boolean isManager(){
+        return ROLE_MANAGER.equals(getRole());
     }
 
     //end session (logout button): sign out of firebase AND clear saved data

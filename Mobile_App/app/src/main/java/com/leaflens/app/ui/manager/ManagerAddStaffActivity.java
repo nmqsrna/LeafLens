@@ -61,7 +61,7 @@ public class ManagerAddStaffActivity extends AppCompatActivity {
 
         //1. only a logged in supervisor can add staff
         SessionManager session = new SessionManager(this);
-        if(!session.isLoggedIn() || !session.isSupervisor()){
+        if(!session.isLoggedIn() || !session.isManager()){
             finish();
             return;
         }

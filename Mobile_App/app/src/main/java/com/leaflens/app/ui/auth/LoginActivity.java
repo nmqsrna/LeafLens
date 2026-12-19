@@ -197,8 +197,8 @@ public class LoginActivity extends AppCompatActivity {
     //which role the user chose in the toggle: "staff" or "supervisor"
     private String selectedRole(){
         return (toggleRole.getCheckedButtonId() == R.id.btnRoleSupervisor)
-                ? SessionManager.ROLE_SUPERVISOR
-                : SessionManager.ROLE_STAFF;
+                ? SessionManager.ROLE_MANAGER
+                : SessionManager.ROLE_GROWER;
     }
 
     //step 2: sign in with firebase (phone > hidden email)
@@ -250,7 +250,7 @@ public class LoginActivity extends AppCompatActivity {
         //c. toggle choice does not match the real role in firestore
         if(!chosenRole.equals(role)){
             auth.signOut();
-            showError(SessionManager.ROLE_SUPERVISOR.equals(chosenRole)
+            showError(SessionManager.ROLE_MANAGER.equals(chosenRole)
                     ? R.string.error_not_supervisor
                     : R.string.error_not_staff);
             return;
@@ -259,7 +259,7 @@ public class LoginActivity extends AppCompatActivity {
         //d. staff still using temp password > must set new password first
         //(session not saved yet, so closing the app cannot skip this)
         Boolean mustChange = doc.getBoolean("mustChangePassword");
-        if(SessionManager.ROLE_STAFF.equals(role) && Boolean.TRUE.equals(mustChange)){
+        if(SessionManager.ROLE_GROWER.equals(role) && Boolean.TRUE.equals(mustChange)){
             Intent intent = new Intent(this, SetPasswordActivity.class);
             intent.putExtra(SetPasswordActivity.EXTRA_NAME, name != null ? name : "");
             startActivity(intent);
@@ -310,7 +310,7 @@ public class LoginActivity extends AppCompatActivity {
 
     //supervisor > supervisor home, staff > normal home (bottom bar)
     private void goToHome(String role){
-        Class<?> target = SessionManager.ROLE_SUPERVISOR.equals(role)
+        Class<?> target = SessionManager.ROLE_MANAGER.equals(role)
                 ? ManagerHomeActivity.class
                 : MainActivity.class;
 

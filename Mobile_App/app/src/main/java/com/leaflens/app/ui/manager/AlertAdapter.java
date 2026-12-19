@@ -42,11 +42,11 @@ public class AlertAdapter extends RecyclerView.Adapter<AlertAdapter.AlertViewHol
         }
 
         public static SvAlert fromDoc(DocumentSnapshot doc){
-            Timestamp ts = doc.getTimestamp("createdAt", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
-            String to = doc.getString("toUserId");
+            Timestamp ts = doc.getTimestamp("dateTime", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
+            String to = doc.getString("growerId");
             String msg = doc.getString("message");
             return new SvAlert(doc.getId(), to != null ? to : "", msg != null ? msg : "",
-                    Boolean.TRUE.equals(doc.getBoolean("read")), ts != null ? ts.toDate() : null);
+                    Boolean.TRUE.equals(doc.getBoolean("isRead")), ts != null ? ts.toDate() : null);
         }
     }
 

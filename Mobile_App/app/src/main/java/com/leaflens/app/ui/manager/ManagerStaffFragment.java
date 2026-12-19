@@ -122,8 +122,8 @@ public class ManagerStaffFragment extends Fragment {
 
         staffListener = FirebaseFirestore.getInstance()
                 .collection("users")
-                .whereEqualTo("role", SessionManager.ROLE_STAFF)
-                .whereEqualTo("active", true)
+                .whereEqualTo("role", SessionManager.ROLE_GROWER)
+                .whereEqualTo("isActive", true)
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded()) return;   //page already closed
                     progress.setVisibility(View.GONE);

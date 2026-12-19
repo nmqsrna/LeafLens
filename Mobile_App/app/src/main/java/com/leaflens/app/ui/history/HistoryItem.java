@@ -32,10 +32,10 @@ public class HistoryItem {
 
     public static HistoryItem fromDoc(@NonNull DocumentSnapshot doc){
         //estimate = show phone time until the server time arrives (offline saves)
-        Timestamp ts = doc.getTimestamp("createdAt", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
+        Timestamp ts = doc.getTimestamp("dateTime", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
         Double conf = doc.getDouble("confidence");
-        String disease = doc.getString("disease");
-        String row = doc.getString("row");
+        String disease = doc.getString("conditionId");
+        String row = doc.getString("rowId");
 
         return new HistoryItem(
                 doc.getId(),

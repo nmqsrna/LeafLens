@@ -197,7 +197,7 @@ public class HomeFragment extends Fragment {
         //all my alerts, live (rules: staff can only read alerts sent to them)
         alertListener = FirebaseFirestore.getInstance()
                 .collection("alerts")
-                .whereEqualTo("toUserId", uid)
+                .whereEqualTo("growerId", uid)
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded() || error != null || snapshot == null) return;
 
@@ -276,7 +276,7 @@ public class HomeFragment extends Fragment {
     private void markRead(String alertId){
         //rules: staff can only change "read" to true on their own alerts
         FirebaseFirestore.getInstance().collection("alerts")
-                .document(alertId).update("read", true);
+                .document(alertId).update("isRead", true);
         //the live listener refreshes the pop-up and the red dot
     }
 
@@ -285,7 +285,7 @@ public class HomeFragment extends Fragment {
         int count = 0;
         for(DocumentSnapshot doc : alerts){
             if(!isRead(doc)){
-                batch.update(doc.getReference(), "read", true);
+                batch.update(doc.getReference(), "isRead", true);
                 count++;
             }
         }
@@ -301,12 +301,12 @@ public class HomeFragment extends Fragment {
     }
 
     private boolean isRead(DocumentSnapshot doc){
-        Boolean read = doc.getBoolean("read");
+        Boolean read = doc.getBoolean("isRead");
         return read != null && read;
     }
 
     private long timeOf(DocumentSnapshot doc){
-        Timestamp ts = doc.getTimestamp("createdAt", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
+        Timestamp ts = doc.getTimestamp("dateTime", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
         return ts != null ? ts.toDate().getTime() : 0;
     }
 
@@ -354,8 +354,8 @@ public class HomeFragment extends Fragment {
         if(uid == null) return;
 
         recentListener = FirebaseFirestore.getInstance()
-                .collection("detections")
-                .whereEqualTo("userId", uid)
+                .collection("detectionRecords")
+                .whereEqualTo("growerId", uid)
                 .addSnapshotListener(MetadataChanges.INCLUDE, (snapshot, error) -> {
                     if(!isAdded() || error != null || snapshot == null) return;
 

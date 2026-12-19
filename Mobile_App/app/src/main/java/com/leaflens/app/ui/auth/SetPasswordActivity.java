@@ -183,7 +183,7 @@ public class SetPasswordActivity extends AppCompatActivity {
     private void finishSetup(){
         if(isFinishing() || isDestroyed()) return;
 
-        new SessionManager(this).createSession(user.getUid(), SessionManager.ROLE_STAFF, name);
+        new SessionManager(this).createSession(user.getUid(), SessionManager.ROLE_MANAGER, name);
         Toast.makeText(this, R.string.msg_password_updated, Toast.LENGTH_SHORT).show();
 
         Intent intent = new Intent(this, MainActivity.class);

@@ -67,7 +67,7 @@ public class SettingsFragment extends Fragment {
         FirebaseFirestore.getInstance().collection("users").document(uid).get()
                 .addOnSuccessListener(doc -> {
                     if(!isAdded()) return;
-                    String phone = doc.getString("phone");
+                    String phone = doc.getString("phoneNumber");
                     if(phone != null && !phone.isEmpty()){
                         tvPhone.setText(phone);
                         tvPhone.setVisibility(View.VISIBLE);

@@ -50,7 +50,7 @@ public class ManagerHomeActivity extends AppCompatActivity {
 
         //1. only a logged in supervisor can open this screen
         session = new SessionManager(this);
-        if(!session.isLoggedIn() || !session.isSupervisor()){
+        if(!session.isLoggedIn() || !session.isManager()){
             goToLogin();
             return;
         }

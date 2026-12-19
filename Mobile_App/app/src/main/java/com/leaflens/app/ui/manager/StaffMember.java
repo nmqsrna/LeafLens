@@ -24,7 +24,7 @@ public class StaffMember {
     //build from a firestore document (missing fields > safe defaults)
     public static StaffMember fromDoc(@NonNull DocumentSnapshot doc){
         String name = doc.getString("name");
-        String phone = doc.getString("phone");
+        String phone = doc.getString("phoneNumber");
         Boolean mustChange = doc.getBoolean("mustChangePassword");
 
         return new StaffMember(

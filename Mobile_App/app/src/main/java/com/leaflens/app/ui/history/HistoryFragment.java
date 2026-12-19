@@ -100,8 +100,8 @@ public class HistoryFragment extends Fragment {
 
         progress.setVisibility(View.VISIBLE);
         historyListener = FirebaseFirestore.getInstance()
-                .collection("detections")
-                .whereEqualTo("userId", uid)
+                .collection("detectionRecords")
+                .whereEqualTo("growerId", uid)
                 .addSnapshotListener(MetadataChanges.INCLUDE, (snapshot, error) -> {
                     if(!isAdded()) return;
                     progress.setVisibility(View.GONE);
@@ -161,7 +161,7 @@ public class HistoryFragment extends Fragment {
 
     //remove the record (firestore) and the photo (this phone)
     private void deleteItem(HistoryItem item){
-        FirebaseFirestore.getInstance().collection("detections").document(item.id).delete();
+        FirebaseFirestore.getInstance().collection("detectionRecords").document(item.id).delete();
         ScanStorage.deletePhoto(requireContext(), item.id);
         Toast.makeText(requireContext(), R.string.msg_result_deleted, Toast.LENGTH_SHORT).show();
         //list updates by itself (live listener)

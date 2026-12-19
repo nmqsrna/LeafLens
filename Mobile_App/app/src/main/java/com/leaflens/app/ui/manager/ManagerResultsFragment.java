@@ -121,7 +121,7 @@ public class ManagerResultsFragment extends Fragment {
 
         //all staff (also deleted ones, so their old results still have a name)
         staffListener = db.collection("users")
-                .whereEqualTo("role", SessionManager.ROLE_STAFF)
+                .whereEqualTo("role", SessionManager.ROLE_GROWER)
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded()) return;
                     if(error != null || snapshot == null){ showError(); return; }
@@ -130,14 +130,14 @@ public class ManagerResultsFragment extends Fragment {
                         String name = doc.getString("name");
                         staffByUid.put(doc.getId(), new StaffInfo(
                                 name != null ? name : "?",
-                                Boolean.TRUE.equals(doc.getBoolean("active"))));
+                                Boolean.TRUE.equals(doc.getBoolean("isActive"))));
                     }
                     staffLoaded = true;
                     render();
                 });
 
         //all saved detection results
-        detectionsListener = db.collection("detections")
+        detectionsListener = db.collection("detectionRecords")
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded()) return;
                     if(error != null || snapshot == null){ showError(); return; }
@@ -190,8 +190,8 @@ public class ManagerResultsFragment extends Fragment {
         }
 
         for(DocumentSnapshot doc : detections){
-            String uid = doc.getString("userId");
-            int index = classIndex(doc.getString("disease"));
+            String uid = doc.getString("growerId");
+            int index = classIndex(doc.getString("conditionId"));
             if(uid == null || index < 0) continue;
 
             Group g = map.get(uid);
@@ -216,8 +216,8 @@ public class ManagerResultsFragment extends Fragment {
     private List<Group> groupByRow(){
         Map<String, Group> map = new HashMap<>();
         for(DocumentSnapshot doc : detections){
-            String row = doc.getString("row");
-            int index = classIndex(doc.getString("disease"));
+            String row = doc.getString("rowId");
+            int index = classIndex(doc.getString("conditionId"));
             if(row == null || index < 0) continue;
 
             Group g = map.get(row);

@@ -117,8 +117,8 @@ public class ManagerAlertsFragment extends Fragment {
 
         //active staff > chips
         staffListener = db.collection("users")
-                .whereEqualTo("role", SessionManager.ROLE_STAFF)
-                .whereEqualTo("active", true)
+                .whereEqualTo("role", SessionManager.ROLE_GROWER)
+                .whereEqualTo("isActive", true)
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded() || error != null || snapshot == null) return;
 
@@ -133,7 +133,7 @@ public class ManagerAlertsFragment extends Fragment {
 
         //alerts I sent, newest first
         alertsListener = db.collection("alerts")
-                .whereEqualTo("fromUserId", myUid)
+                .whereEqualTo("managerId", myUid)
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded() || error != null || snapshot == null) return;
                     sentAlerts.clear();
@@ -232,11 +232,11 @@ public class ManagerAlertsFragment extends Fragment {
 
         String name = staffNames.get(toUid);
         Map<String, Object> alert = new HashMap<>();
-        alert.put("toUserId", toUid);
-        alert.put("fromUserId", new SessionManager(requireContext()).getUid());
+        alert.put("growerId", toUid);
+        alert.put("managerId", new SessionManager(requireContext()).getUid());
         alert.put("message", message);
-        alert.put("read", false);
-        alert.put("createdAt", FieldValue.serverTimestamp());
+        alert.put("isRead", false);
+        alert.put("dateTime", FieldValue.serverTimestamp());
 
         btnSend.setEnabled(false);
         FirebaseFirestore.getInstance().collection("alerts").add(alert)
