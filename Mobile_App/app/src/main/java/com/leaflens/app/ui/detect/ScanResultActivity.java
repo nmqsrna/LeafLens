@@ -33,7 +33,7 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.leaflens.app.R;
-import com.leaflens.app.detection.LeafInfo;
+import com.leaflens.app.detection.ConditionInformation;
 import com.leaflens.app.utils.ScanStorage;
 import com.leaflens.app.utils.SessionManager;
 
@@ -68,7 +68,7 @@ public class ScanResultActivity extends AppCompatActivity {
     //no reply from firestore after this > probably offline, it will sync later
     private static final long OFFLINE_WAIT_MS = 3000;
 
-    private LeafInfo info;
+    private ConditionInformation info;
     private float confidence;
     private String imagePath;
     private boolean viewOnly;
@@ -85,7 +85,7 @@ public class ScanResultActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         //1. read what was sent (new scan or saved result)
-        info = LeafInfo.fromKey(getIntent().getStringExtra(EXTRA_CLASS_KEY));
+        info = ConditionInformation.fromKey(getIntent().getStringExtra(EXTRA_CLASS_KEY));
         confidence = getIntent().getFloatExtra(EXTRA_CONFIDENCE, 0f);
         String viewId = getIntent().getStringExtra(EXTRA_VIEW_ID);
         viewOnly = (viewId != null);

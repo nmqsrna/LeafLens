@@ -19,7 +19,7 @@ import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.leaflens.app.R;
-import com.leaflens.app.detection.LeafInfo;
+import com.leaflens.app.detection.ConditionInformation;
 import com.leaflens.app.utils.ScanStorage;
 
 import java.io.File;
@@ -92,7 +92,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
 
         void bind(HistoryItem item, Listener listener){
             Context context = itemView.getContext();
-            LeafInfo info = LeafInfo.fromKey(item.diseaseKey);
+            ConditionInformation info = ConditionInformation.fromKey(item.diseaseKey);
 
             //name (EN/BM)
             tvName.setText(info != null ? context.getString(info.nameRes) : item.diseaseKey);

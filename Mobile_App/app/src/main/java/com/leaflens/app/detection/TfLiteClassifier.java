@@ -79,12 +79,12 @@ public class TfLiteClassifier implements LeafClassifier {
         float score = scores[best];
 
         //5. same rule as the flask server: class only when score >= 0.80
-        LeafClass leafClass = (score >= Prediction.CONFIDENCE_THRESHOLD)
-                ? LeafClass.fromKey(CLASS_KEYS[best])
+        LeafCondition leafCondition = (score >= Prediction.CONFIDENCE_THRESHOLD)
+                ? LeafCondition.fromKey(CLASS_KEYS[best])
                 : null;
 
         //isSample = false > real model result
-        return new Prediction(leafClass, score, false);
+        return new Prediction(leafCondition, score, false);
     }
 
     //read the whole .tflite file into memory

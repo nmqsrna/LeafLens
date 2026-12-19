@@ -52,7 +52,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.leaflens.app.R;
 import com.leaflens.app.detection.Classifiers;
-import com.leaflens.app.detection.LeafClass;
+import com.leaflens.app.detection.LeafCondition;
 import com.leaflens.app.detection.LeafClassifier;
 import com.leaflens.app.detection.Prediction;
 
@@ -101,7 +101,7 @@ public class DetectActivity extends AppCompatActivity {
     private long lastAnalysisTime = 0;
 
     // Stability counters (UI thread)
-    private LeafClass pendingClass = null;
+    private LeafCondition pendingClass = null;
     private int sameClassCount = 0;
     private int lowConfidenceCount = 0;
     private int noLeafCount = 0;
@@ -336,7 +336,7 @@ public class DetectActivity extends AppCompatActivity {
         }
 
         // 1. no leaf in view
-        boolean noLeaf = (p.leafClass == null && p.confidence == 0f);
+        boolean noLeaf = (p.leafCondition == null && p.confidence == 0f);
         if (noLeaf) {
             resetCounters();
             noLeafCount++;
@@ -350,10 +350,10 @@ public class DetectActivity extends AppCompatActivity {
         // 3. leaf, 80% or more: same class must appear 3 times in a row
         if (p.isIdentified()) {
             lowConfidenceCount = 0;
-            if (p.leafClass == pendingClass) {
+            if (p.leafCondition == pendingClass) {
                 sameClassCount++;
             } else {
-                pendingClass = p.leafClass;   // new class -> start counting again
+                pendingClass = p.leafCondition;   // new class -> start counting again
                 sameClassCount = 1;
             }
             if (sameClassCount >= CONFIRM_CLASS) {
@@ -388,8 +388,8 @@ public class DetectActivity extends AppCompatActivity {
     }
 
     private void showPredicted(Prediction p, Bitmap photo) {
-        if (p.leafClass == null) return;   // safety: nothing to show
-        boolean disease = p.leafClass.isDisease;
+        if (p.leafCondition == null) return;   // safety: nothing to show
+        boolean disease = p.leafCondition.isDisease;
         int bgAttr = disease
                 ? com.google.android.material.R.attr.colorTertiaryContainer
                 : com.google.android.material.R.attr.colorPrimaryContainer;
@@ -401,7 +401,7 @@ public class DetectActivity extends AppCompatActivity {
 
         // "Leaf curl virus · 91%"
         tvStatusTitle.setText(getString(R.string.format_prediction,
-                getString(p.leafClass.nameRes), p.confidencePercent()));
+                getString(p.leafCondition.nameRes), p.confidencePercent()));
 
         // "Predicted · Sample result"
         String subtitle = getString(R.string.status_predicted);
@@ -494,7 +494,7 @@ public class DetectActivity extends AppCompatActivity {
         }
 
         Intent intent = new Intent(this, ScanResultActivity.class);
-        intent.putExtra(ScanResultActivity.EXTRA_CLASS_KEY, shownPrediction.leafClass.name());
+        intent.putExtra(ScanResultActivity.EXTRA_CLASS_KEY, shownPrediction.leafCondition.name());
         intent.putExtra(ScanResultActivity.EXTRA_CONFIDENCE, shownPrediction.confidencePercent() / 100f);
         intent.putExtra(ScanResultActivity.EXTRA_IMAGE_PATH, photoFile.getAbsolutePath());
         startActivity(intent);

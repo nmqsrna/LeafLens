@@ -8,7 +8,7 @@ import androidx.annotation.StringRes;
 
 import com.leaflens.app.R;
 
-public enum LeafInfo {
+public enum ConditionInformation {
 
     //key = class name from the model / flask server
     BACTERIAL_SPOT("Bacterial_Spot", R.string.class_bacterial_spot, false,
@@ -41,8 +41,8 @@ public enum LeafInfo {
     public final boolean healthy;
     @StringRes public final int descRes, symptomsRes, causesRes, treatmentRes, preventionRes;
 
-    LeafInfo(String key, int nameRes, boolean healthy,
-             int descRes, int symptomsRes, int causesRes, int treatmentRes, int preventionRes){
+    ConditionInformation(String key, int nameRes, boolean healthy,
+                         int descRes, int symptomsRes, int causesRes, int treatmentRes, int preventionRes){
         this.key = key;
         this.nameRes = nameRes;
         this.healthy = healthy;
@@ -55,10 +55,10 @@ public enum LeafInfo {
 
     //"Curl_Virus", "CURL_VIRUS" or "curlvirus" > CURL_VIRUS (null if unknown)
     @Nullable
-    public static LeafInfo fromKey(String key){
+    public static ConditionInformation fromKey(String key){
         if(key == null) return null;
         String wanted = key.replace("_", "").toLowerCase(java.util.Locale.ROOT);
-        for(LeafInfo info : values()){
+        for(ConditionInformation info : values()){
             if(info.key.replace("_", "").toLowerCase(java.util.Locale.ROOT).equals(wanted)) return info;
         }
         return null;

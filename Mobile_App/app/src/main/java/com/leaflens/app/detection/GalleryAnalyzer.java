@@ -65,7 +65,7 @@ public final class GalleryAnalyzer {
                 return;
             }
 
-            if(prediction == null || !prediction.isIdentified() || prediction.leafClass == null){
+            if(prediction == null || !prediction.isIdentified() || prediction.leafCondition == null){
                 MAIN.post(cb::onCannotIdentify);
                 return;
             }

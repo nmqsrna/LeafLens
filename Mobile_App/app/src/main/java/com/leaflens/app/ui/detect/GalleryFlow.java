@@ -64,7 +64,7 @@ public final class GalleryFlow {
                 if(!close(context, progress)) return;
                 //same result screen as the live camera
                 Intent intent = new Intent(context, ScanResultActivity.class);
-                intent.putExtra(ScanResultActivity.EXTRA_CLASS_KEY, prediction.leafClass.name());
+                intent.putExtra(ScanResultActivity.EXTRA_CLASS_KEY, prediction.leafCondition.name());
                 intent.putExtra(ScanResultActivity.EXTRA_CONFIDENCE, prediction.confidencePercent() / 100f);
                 intent.putExtra(ScanResultActivity.EXTRA_IMAGE_PATH, photoPath);
                 context.startActivity(intent);
