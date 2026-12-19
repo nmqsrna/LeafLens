@@ -29,7 +29,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class SvStaffApi {
+public class StaffApiClient {
 
     //error codes from the server, plus two from the app itself
     public static final String ERR_NO_CONNECTION = "no_connection";   //server off or wrong wifi

@@ -40,7 +40,7 @@ public class ManagerStaffFragment extends Fragment {
     private ProgressBar progress;
     private LinearLayout layoutEmpty;
 
-    private SvStaffAdapter adapter;
+    private StaffAdapter adapter;
 
     //all staff from firestore (search filters a copy of this)
     private final List<StaffMember> allStaff = new ArrayList<>();
@@ -91,7 +91,7 @@ public class ManagerStaffFragment extends Fragment {
 
     private void setupList(){
         //tap a card > staff details (edit, reset password, delete)
-        adapter = new SvStaffAdapter(staff -> {
+        adapter = new StaffAdapter(staff -> {
             Intent intent = new Intent(requireContext(), ManagerStaffDetailActivity.class);
             intent.putExtra(ManagerStaffDetailActivity.EXTRA_UID, staff.uid);
             startActivity(intent);

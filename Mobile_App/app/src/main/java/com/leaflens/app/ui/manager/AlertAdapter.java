@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class SvAlertAdapter extends RecyclerView.Adapter<SvAlertAdapter.AlertViewHolder> {
+public class AlertAdapter extends RecyclerView.Adapter<AlertAdapter.AlertViewHolder> {
 
     //one alert from firestore alerts/{id}
     public static class SvAlert {

@@ -50,7 +50,7 @@ public class ManagerAddStaffActivity extends AppCompatActivity {
     private ProgressBar progress;
     private MaterialCardView cardCreated;
 
-    private final SvStaffApi api = new SvStaffApi();
+    private final StaffApiClient api = new StaffApiClient();
 
     private String tempPassword;
     private boolean created = false;
@@ -169,7 +169,7 @@ public class ManagerAddStaffActivity extends AppCompatActivity {
 
         //step 2: ask the server to create login + profile
         setLoading(true);
-        api.createStaff(name, phone, tempPassword, new SvStaffApi.Callback() {
+        api.createStaff(name, phone, tempPassword, new StaffApiClient.Callback() {
             @Override
             public void onSuccess(JSONObject body){
                 if(isFinishing() || isDestroyed()) return;
@@ -199,10 +199,10 @@ public class ManagerAddStaffActivity extends AppCompatActivity {
             case "phone_taken":
                 tilPhone.setError(getString(R.string.sv_err_phone_taken));
                 break;
-            case SvStaffApi.ERR_NO_CONNECTION:
+            case StaffApiClient.ERR_NO_CONNECTION:
                 showBanner(R.string.sv_err_no_connection);
                 break;
-            case SvStaffApi.ERR_NO_TOKEN:
+            case StaffApiClient.ERR_NO_TOKEN:
             case "invalid_token":
             case "not_supervisor":
                 showBanner(R.string.error_session_expired);

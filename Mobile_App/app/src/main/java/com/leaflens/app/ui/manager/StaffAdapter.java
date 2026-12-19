@@ -21,7 +21,7 @@ import com.leaflens.app.utils.PhoneUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SvStaffAdapter extends RecyclerView.Adapter<SvStaffAdapter.StaffViewHolder> {
+public class StaffAdapter extends RecyclerView.Adapter<StaffAdapter.StaffViewHolder> {
 
     //what happens when a card is tapped (staff tab decides)
     public interface OnStaffClickListener {
@@ -31,7 +31,7 @@ public class SvStaffAdapter extends RecyclerView.Adapter<SvStaffAdapter.StaffVie
     private final List<StaffMember> items = new ArrayList<>();
     private final OnStaffClickListener listener;
 
-    public SvStaffAdapter(OnStaffClickListener listener){
+    public StaffAdapter(OnStaffClickListener listener){
         this.listener = listener;
     }
 

@@ -10,7 +10,7 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import com.leaflens.app.R;
 
-public class SvPagerAdapter extends FragmentStateAdapter {
+public class ManagerPagerAdapter extends FragmentStateAdapter {
 
     //tab positions (same order as the 5 nav icons)
     public static final int TAB_HOME = 0;
@@ -20,7 +20,7 @@ public class SvPagerAdapter extends FragmentStateAdapter {
     public static final int TAB_PROFILE = 4;
     public static final int TAB_COUNT = 5;
 
-    public SvPagerAdapter(@NonNull FragmentActivity activity){
+    public ManagerPagerAdapter(@NonNull FragmentActivity activity){
         super(activity);
     }
 

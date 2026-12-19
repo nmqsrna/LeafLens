@@ -48,7 +48,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
     private View rowEdit, rowReset, rowDelete;
     private ProgressBar progress;
 
-    private final SvStaffApi api = new SvStaffApi();
+    private final StaffApiClient api = new StaffApiClient();
 
     private String uid;
     private StaffMember staff;   //latest data from firestore
@@ -188,7 +188,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
 
             //then the server
             v.setEnabled(false);
-            api.updateStaff(uid, name, phone, new SvStaffApi.Callback() {
+            api.updateStaff(uid, name, phone, new StaffApiClient.Callback() {
                 @Override
                 public void onSuccess(JSONObject body){
                     if(isFinishing()) return;
@@ -232,7 +232,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
         String newPassword = PasswordGenerator.generate();
         setLoading(true);
 
-        api.resetPassword(uid, newPassword, new SvStaffApi.Callback() {
+        api.resetPassword(uid, newPassword, new StaffApiClient.Callback() {
             @Override
             public void onSuccess(JSONObject body){
                 if(isFinishing()) return;
@@ -288,7 +288,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
 
     private void doDelete(){
         setLoading(true);
-        api.deleteStaff(uid, new SvStaffApi.Callback() {
+        api.deleteStaff(uid, new StaffApiClient.Callback() {
             @Override
             public void onSuccess(JSONObject body){
                 if(isFinishing()) return;
@@ -310,9 +310,9 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
     //server error code > message
     private int errorMessage(String code){
         switch(code){
-            case SvStaffApi.ERR_NO_CONNECTION: return R.string.sv_err_no_connection;
+            case StaffApiClient.ERR_NO_CONNECTION: return R.string.sv_err_no_connection;
             case "not_found": return R.string.sv_err_not_found;
-            case SvStaffApi.ERR_NO_TOKEN:
+            case StaffApiClient.ERR_NO_TOKEN:
             case "invalid_token":
             case "not_supervisor": return R.string.error_session_expired;
             default: return R.string.error_generic;

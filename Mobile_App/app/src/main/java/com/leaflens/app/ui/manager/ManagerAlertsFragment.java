@@ -43,12 +43,12 @@ public class ManagerAlertsFragment extends Fragment {
     private TextInputLayout tilMessage;
     private TextInputEditText etMessage;
     private MaterialButton btnSend;
-    private SvAlertAdapter adapter;
+    private AlertAdapter adapter;
 
     //live data
     private ListenerRegistration staffListener, alertsListener;
     private final Map<String, String> staffNames = new LinkedHashMap<>();   //active staff: uid > name
-    private final List<SvAlertAdapter.SvAlert> sentAlerts = new ArrayList<>();
+    private final List<AlertAdapter.SvAlert> sentAlerts = new ArrayList<>();
 
     //staff to select after loading (from results "send alert")
     private String wantedUid = null;
@@ -69,7 +69,7 @@ public class ManagerAlertsFragment extends Fragment {
         btnSend = view.findViewById(R.id.btnSvAlertSend);
 
         RecyclerView recycler = view.findViewById(R.id.recyclerSvAlerts);
-        adapter = new SvAlertAdapter();
+        adapter = new AlertAdapter();
         recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
         recycler.setAdapter(adapter);
 
@@ -138,7 +138,7 @@ public class ManagerAlertsFragment extends Fragment {
                     if(!isAdded() || error != null || snapshot == null) return;
                     sentAlerts.clear();
                     for(DocumentSnapshot doc : snapshot.getDocuments()){
-                        sentAlerts.add(SvAlertAdapter.SvAlert.fromDoc(doc));
+                        sentAlerts.add(AlertAdapter.SvAlert.fromDoc(doc));
                     }
                     sentAlerts.sort((a, b) -> {
                         if(a.createdAt == null || b.createdAt == null) return 0;

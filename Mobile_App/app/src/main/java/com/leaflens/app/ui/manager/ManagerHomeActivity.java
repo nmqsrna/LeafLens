@@ -106,7 +106,7 @@ public class ManagerHomeActivity extends AppCompatActivity {
     }
 
     private void setupPager(){
-        pagerSv.setAdapter(new SvPagerAdapter(this));
+        pagerSv.setAdapter(new ManagerPagerAdapter(this));
         pagerSv.setOffscreenPageLimit(1);
         pagerSv.setUserInputEnabled(false);   //no swipe: pages change by tapping icons only
 
@@ -152,7 +152,7 @@ public class ManagerHomeActivity extends AppCompatActivity {
     private float indicatorX(int tab){
         int usableWidth = layoutSvNav.getWidth()
                 - layoutSvNav.getPaddingStart() - layoutSvNav.getPaddingEnd();
-        float slotWidth = usableWidth / (float) SvPagerAdapter.TAB_COUNT;
+        float slotWidth = usableWidth / (float) ManagerPagerAdapter.TAB_COUNT;
         float centerGap = (slotWidth - viewNavIndicator.getWidth()) / 2f;
         return tab * slotWidth + centerGap;
     }
@@ -177,7 +177,7 @@ public class ManagerHomeActivity extends AppCompatActivity {
 
     public void openAlertsFor(String staffUid){
         pendingAlertUid = staffUid;
-        selectTab(SvPagerAdapter.TAB_ALERTS);
+        selectTab(ManagerPagerAdapter.TAB_ALERTS);
     }
 
     //alerts tab takes it once
