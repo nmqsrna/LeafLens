@@ -204,7 +204,7 @@ public class ManagerAddStaffActivity extends AppCompatActivity {
                 break;
             case StaffApiClient.ERR_NO_TOKEN:
             case "invalid_token":
-            case "not_supervisor":
+            case "not_manager":
                 showBanner(R.string.error_session_expired);
                 break;
             default:

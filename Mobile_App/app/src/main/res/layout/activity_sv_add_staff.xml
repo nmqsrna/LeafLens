@@ -84,7 +84,7 @@
                         android:layout_height="wrap_content"
                         android:imeOptions="actionNext"
                         android:inputType="textPersonName|textCapWords"
-                        android:maxLength="60"
+                        android:maxLength="50"
                         android:maxLines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 

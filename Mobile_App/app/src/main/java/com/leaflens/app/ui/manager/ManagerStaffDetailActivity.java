@@ -314,7 +314,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
             case "not_found": return R.string.sv_err_not_found;
             case StaffApiClient.ERR_NO_TOKEN:
             case "invalid_token":
-            case "not_supervisor": return R.string.error_session_expired;
+            case "not_manager": return R.string.error_session_expired;
             default: return R.string.error_generic;
         }
     }

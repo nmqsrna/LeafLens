@@ -57,7 +57,7 @@ public class StaffApiClient {
     public void createStaff(String name, String phone, String password, Callback cb){
         Map<String, Object> body = new HashMap<>();
         body.put("name", name);
-        body.put("phone", phone);
+        body.put("phoneNumber", phone);
         body.put("password", password);
         send("POST", "/staff", new JSONObject(body), cb);
     }
@@ -66,7 +66,7 @@ public class StaffApiClient {
     public void updateStaff(String uid, String name, String phone, Callback cb){
         Map<String, Object> body = new HashMap<>();
         body.put("name", name);
-        body.put("phone", phone);
+        body.put("phoneNumber", phone);
         send("PUT", "/staff/" + uid, new JSONObject(body), cb);
     }
 
