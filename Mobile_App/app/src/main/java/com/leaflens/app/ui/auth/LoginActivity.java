@@ -154,7 +154,7 @@ public class LoginActivity extends AppCompatActivity {
             return false;
         });
 
-        //forgot password > tell user to contact their farm supervisor
+        //forgot password > tell user to contact their farm manager
         btnForgotPassword.setOnClickListener(v ->
                 new MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.dialog_forgot_title)
@@ -194,7 +194,7 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
-    //which role the user chose in the toggle: "staff" or "supervisor"
+    //which role the user chose in the toggle: "grower" or "manager"
     private String selectedRole(){
         return (toggleRole.getCheckedButtonId() == R.id.btnRoleSupervisor)
                 ? SessionManager.ROLE_MANAGER
@@ -215,7 +215,7 @@ public class LoginActivity extends AppCompatActivity {
                 .addOnFailureListener(this::showSignInError);
     }
 
-    //step 3: read users/{uid} from firestore and check role + active
+    //step 3: read users/{uid} from firestore and check role + isActive
     private void checkRole(String uid, String chosenRole){
         db.collection("users").document(uid).get()
                 .addOnSuccessListener(doc -> handleUserDoc(uid, doc, chosenRole))
@@ -238,16 +238,8 @@ public class LoginActivity extends AppCompatActivity {
 
         String role = doc.getString("role");
         String name = doc.getString("name");
-        Boolean active = doc.getBoolean("active");
 
-        //b. account deactivated by the supervisor
-        if(!Boolean.TRUE.equals(active)){
-            auth.signOut();
-            showError(R.string.error_account_inactive);
-            return;
-        }
-
-        //c. toggle choice does not match the real role in firestore
+        //b. toggle choice does not match the real role in firestore
         if(!chosenRole.equals(role)){
             auth.signOut();
             showError(SessionManager.ROLE_MANAGER.equals(chosenRole)
@@ -256,7 +248,16 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        //d. staff still using temp password > must set new password first
+        //c. grower account deleted by the farm manager (isActive = false)
+        //(isActive only exists in grower documents, see SDD data dictionary)
+        if(SessionManager.ROLE_GROWER.equals(role)
+                && !Boolean.TRUE.equals(doc.getBoolean("isActive"))){
+            auth.signOut();
+            showError(R.string.error_account_inactive);
+            return;
+        }
+
+        //d. grower still using temp password > must set new password first
         //(session not saved yet, so closing the app cannot skip this)
         Boolean mustChange = doc.getBoolean("mustChangePassword");
         if(SessionManager.ROLE_GROWER.equals(role) && Boolean.TRUE.equals(mustChange)){
@@ -308,7 +309,7 @@ public class LoginActivity extends AppCompatActivity {
         toggleRole.setEnabled(!loading);
     }
 
-    //supervisor > supervisor home, staff > normal home (bottom bar)
+    //manager > manager home, grower > normal home (bottom bar)
     private void goToHome(String role){
         Class<?> target = SessionManager.ROLE_MANAGER.equals(role)
                 ? ManagerHomeActivity.class
