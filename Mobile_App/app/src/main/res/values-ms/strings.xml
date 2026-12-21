@@ -3,8 +3,8 @@
     <string name="app_tagline">Kesan penyakit daun dengan kamera anda</string>
 
     <!-- Login screen -->
-    <string name="login_title">Selamat kembali</string>
-    <string name="login_subtitle">Log masuk untuk teruskan</string>
+    <string name="login_title">Log Masuk</string>
+    <string name="login_subtitle">Masukkan nombor telefon dan kata laluan anda.</string>
     <string name="hint_email">E-mel</string>
     <string name="hint_password">Kata laluan</string>
     <string name="btn_login">Log Masuk</string>
@@ -268,7 +268,7 @@
     <string name="sv_msg_copied">Disalin</string>
     <string name="sv_err_name_required">Masukkan nama staf</string>
     <string name="sv_err_phone_taken">Nombor telefon ini sudah didaftarkan</string>
-    <string name="sv_err_no_connection">Tidak dapat menghubungi pelayan. Semak Wi-Fi dan pastikan pelayan sedang berjalan.</string>
+    <string name="sv_err_no_connection">Tidak dapat menghubungi pelayan. Semak sambungan internet anda dan cuba lagi.</string>
     <string name="sv_err_whatsapp_missing">WhatsApp tidak dipasang. Butiran telah disalin.</string>
 
     <!-- supervisor (sv) staff details -->

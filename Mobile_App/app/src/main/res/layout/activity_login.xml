@@ -9,29 +9,6 @@
     android:padding="24dp"
     tools:context=".ui.auth.LoginActivity">
 
-    <!-- ===== Language switch (stays at the top) ===== -->
-    <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/toggleLanguage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end"
-        app:selectionRequired="true"
-        app:singleSelection="true">
-
-        <Button
-            android:id="@+id/btnLangEn"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/lang_en" />
-
-        <Button
-            android:id="@+id/btnLangBm"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/lang_bm" />
-    </com.google.android.material.button.MaterialButtonToggleGroup>
 
     <!-- ===== Main content (centred; scrolls only on short screens) ===== -->
     <ScrollView
@@ -45,14 +22,14 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
+            android:gravity="top"
             android:orientation="vertical">
 
             <!-- Logo and app name -->
             <ImageView
                 android:id="@+id/imgLogo"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="8dp"
                 android:contentDescription="@string/app_name"
@@ -91,7 +68,7 @@
                 android:text="@string/login_subtitle"
                 android:textAppearance="?attr/textAppearanceBodyMedium" />
 
-            <!-- ===== NEW: Staff | Farm Supervisor ===== -->
+            <!-- ===== Role: Staff | Farm Manager ===== -->
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggleRole"
                 android:layout_width="match_parent"
@@ -107,7 +84,10 @@
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:text="@string/login_as_staff" />
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/login_as_staff"
+                    app:cornerRadius="24dp" />
 
                 <Button
                     android:id="@+id/btnRoleSupervisor"
@@ -115,18 +95,27 @@
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:text="@string/login_as_supervisor" />
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/login_as_supervisor"
+                    app:cornerRadius="24dp" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <!-- ===== Phone number (replaces email) ===== -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPhone"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/hint_phone"
-                app:placeholderText="@string/placeholder_phone">
+                app:boxCornerRadiusBottomEnd="24dp"
+                app:boxCornerRadiusBottomStart="24dp"
+                app:boxCornerRadiusTopEnd="24dp"
+                app:boxCornerRadiusTopStart="24dp"
+                app:placeholderText="@string/placeholder_phone"
+                app:errorIconDrawable="@null"
+                app:startIconDrawable="@drawable/ic_login_phone">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPhone"
@@ -142,12 +131,17 @@
             <!-- Password -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPassword"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/hint_password"
-                app:endIconMode="password_toggle">
+                app:boxCornerRadiusBottomEnd="24dp"
+                app:boxCornerRadiusBottomStart="24dp"
+                app:boxCornerRadiusTopEnd="24dp"
+                app:boxCornerRadiusTopStart="24dp"
+                app:endIconMode="password_toggle"
+                app:errorIconDrawable="@null"
+                app:startIconDrawable="@drawable/ic_sv_lock">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPassword"
@@ -173,10 +167,10 @@
             <Button
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="48dp"                android:layout_marginTop="8dp"
                 android:text="@string/btn_login"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                app:cornerRadius="24dp" />
 
             <ProgressBar
                 android:id="@+id/progressLogin"

@@ -65,6 +65,9 @@ public class ManagerStaffFragment extends Fragment {
                 startActivity(new Intent(requireContext(), ManagerAddStaffActivity.class)));
 
         listenForStaff();
+
+        //wake up the online staff server now, so it is ready when the manager saves
+        new StaffApiClient().wakeUp();
     }
 
     @Override

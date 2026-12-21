@@ -13,9 +13,9 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
+
 import androidx.core.graphics.Insets;
-import androidx.core.os.LocaleListCompat;
+
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -36,16 +36,13 @@ import com.leaflens.app.ui.manager.ManagerHomeActivity;
 import com.leaflens.app.utils.PhoneUtils;
 import com.leaflens.app.utils.SessionManager;
 
-import java.util.Locale;
+
 
 public class LoginActivity extends AppCompatActivity {
 
-    //lang codes
-    private static final String LANG_ENGLISH = "en";
-    private static final String LANG_MALAY = "ms";
 
     //views
-    private MaterialButtonToggleGroup toggleLanguage, toggleRole;
+    private MaterialButtonToggleGroup toggleRole;
     private TextInputLayout tilPhone, tilPassword;
     private TextInputEditText etPhone, etPassword;
     private Button btnLogin, btnForgotPassword;
@@ -76,7 +73,6 @@ public class LoginActivity extends AppCompatActivity {
 
         //3. connect code to layout and set up actions
         bindViews();
-        setupLanguageToggle();
         setupListeners();
     }
 
@@ -100,7 +96,6 @@ public class LoginActivity extends AppCompatActivity {
 
     //find each view from activity_login.xml by its id
     private void bindViews(){
-        toggleLanguage = findViewById(R.id.toggleLanguage);
         toggleRole = findViewById(R.id.toggleRole);
         tilPhone = findViewById(R.id.tilPhone);
         tilPassword = findViewById(R.id.tilPassword);
@@ -109,36 +104,6 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         btnForgotPassword = findViewById(R.id.btnForgotPassword);
         progressLogin = findViewById(R.id.progressLogin);
-    }
-
-    //en or bm switch (choice is remembered after app closes)
-    private void setupLanguageToggle(){
-        if(LANG_MALAY.equals(getCurrentLanguage())){
-            toggleLanguage.check(R.id.btnLangBm);
-        }else{
-            toggleLanguage.check(R.id.btnLangEn);
-        }
-
-        toggleLanguage.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if(!isChecked) return;
-
-            String chosen = (checkedId == R.id.btnLangBm) ? LANG_MALAY : LANG_ENGLISH;
-            if(!chosen.equals(getCurrentLanguage())){
-                //clear old messages so they don't stay in previous language
-                tilPhone.setError(null);
-                tilPassword.setError(null);
-
-                //change app lang and reload the screen
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(chosen));
-            }
-        });
-    }
-
-    //return "en" or "ms"
-    private String getCurrentLanguage(){
-        LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
-        Locale locale = appLocales.isEmpty() ? Locale.getDefault() : appLocales.get(0);
-        return (locale != null) ? locale.getLanguage() : LANG_ENGLISH;
     }
 
     //what happens when each button is tapped

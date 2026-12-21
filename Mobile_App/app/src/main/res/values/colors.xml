@@ -19,7 +19,7 @@
     <color name="chilli_tertiary_container_light">#FFDAD5</color>
     <color name="chilli_on_tertiary_container_light">#410002</color>
 
-    <color name="leaf_background_light">#F6FBF4</color>
+    <color name="leaf_background_light">#FAFAF8</color>
     <color name="leaf_on_background_light">#171D19</color>
     <color name="leaf_surface_variant_light">#DCE5DB</color>
     <color name="leaf_on_surface_variant_light">#404943</color>

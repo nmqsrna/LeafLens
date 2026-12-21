@@ -43,14 +43,33 @@ public class StaffApiClient {
 
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
 
+    //long timeouts: the free online server sleeps when not used and takes about 1 minute to wake up
     private final OkHttpClient client = new OkHttpClient.Builder()
-            .connectTimeout(5, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
-            .writeTimeout(15, TimeUnit.SECONDS)
+            .connectTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(90, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
             .build();
 
     private final Handler mainThread = new Handler(Looper.getMainLooper());
 
+    //--------wake up the server--------
+
+    //the free server sleeps after 15 minutes with no use
+    //called when the staff tab opens, so it is awake by the time the manager saves
+    public void wakeUp(){
+        Request request = new Request.Builder()
+                .url(ServerConfig.BASE_URL + "/health")
+                .build();
+        client.newCall(request).enqueue(new okhttp3.Callback() {
+            @Override
+            public void onFailure(@NonNull Call call, @NonNull IOException e){ }
+
+            @Override
+            public void onResponse(@NonNull Call call, @NonNull Response response){
+                response.close();
+            }
+        });
+    }
     //--------staff actions--------
 
     //FR-STF-01: create staff with temp password

@@ -4,8 +4,8 @@
     <string name="app_tagline">Detect leaf diseases with your camera</string>
 
     <!-- Login screen -->
-    <string name="login_title">Welcome back</string>
-    <string name="login_subtitle">Log in to continue</string>
+    <string name="login_title">Log in</string>
+    <string name="login_subtitle">Enter your phone number and password.</string>
     <string name="hint_email">Email</string>
     <string name="hint_password">Password</string>
     <string name="btn_login">Log In</string>
@@ -28,7 +28,7 @@
 
     <!-- Login: role toggle and phone number -->
     <string name="login_as_staff">Staff</string>
-    <string name="login_as_supervisor">Farm Supervisor</string>
+    <string name="login_as_supervisor">Farm Manager</string>
     <string name="hint_phone">Phone number</string>
     <string name="placeholder_phone">e.g. 012-345 6789</string>
 
@@ -36,15 +36,15 @@
     <string name="error_phone_required">Enter your phone number</string>
     <string name="error_phone_invalid">Enter a valid phone number</string>
     <string name="error_login_failed_phone">Incorrect phone number or password</string>
-    <string name="error_not_staff">This is a Farm Supervisor account. Tap “Farm Supervisor” above to log in.</string>
+    <string name="error_not_staff">This is a Farm Manager account. Tap “Farm Manager” above to log in.</string>
     <string name="error_not_supervisor">This is a Staff account. Tap “Staff” above to log in.</string>
-    <string name="error_account_inactive">This account has been deactivated. Please contact your Farm Supervisor.</string>
+    <string name="error_account_inactive">This account has been deactivated. Please contact your Farm Manager.</string>
     <string name="error_too_many_attempts">Too many attempts. Please try again later.</string>
     <string name="error_network">No internet connection. Please try again.</string>
 
     <!-- Login: forgot password -->
     <string name="dialog_forgot_title">Forgot your password?</string>
-    <string name="dialog_forgot_message">Please contact your Farm Supervisor. They can reset it and send you a new temporary password.</string>
+    <string name="dialog_forgot_message">Please contact your Farm Manager. They can reset it and send you a new temporary password.</string>
 
     <!-- Create Account screen -->
     <string name="register_title">Create your account</string>
@@ -132,7 +132,7 @@
     <string name="tip_chilli_title">Chilli tip</string>
     <string name="tip_chilli_body">Check the underside of leaves for whiteflies.</string>
     <string name="tip_row_title">Save with the farm row</string>
-    <string name="tip_row_body">Pick the block and row before saving, so your Farm Supervisor knows where to check.</string>
+    <string name="tip_row_body">Pick the block and row before saving, so your Farm Manager knows where to check.</string>
 
     <!-- Home: recent scans -->
     <string name="home_recent_title">Recent scans</string>
@@ -153,7 +153,7 @@
 
 
     <!-- Supervisor Home -->
-    <string name="supervisor_greeting">Hi, Farm Supervisor</string>
+    <string name="supervisor_greeting">Hi, Farm Manager</string>
 
     <!-- Placeholder pages -->
     <string name="placeholder_coming_soon">This page is coming soon</string>
@@ -209,7 +209,7 @@
 
     <!-- set new password (first login) -->
     <string name="set_password_title">Set a new password</string>
-    <string name="set_password_subtitle">For your security, please replace the temporary password given by your Farm Supervisor.</string>
+    <string name="set_password_subtitle">For your security, please replace the temporary password given by your Farm Manager.</string>
     <string name="set_password_rules">At least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol (e.g. @ # $ %).</string>
     <string name="btn_save_password">Save password</string>
     <string name="set_password_logout">Not you? Log out</string>
@@ -286,7 +286,7 @@
     <string name="sv_msg_copied">Copied</string>
     <string name="sv_err_name_required">Enter the staff name</string>
     <string name="sv_err_phone_taken">This phone number is already registered</string>
-    <string name="sv_err_no_connection">Can\'t reach the server. Check Wi-Fi and that the server is running.</string>
+    <string name="sv_err_no_connection">Can\'t reach the server. Check your internet connection and try again.</string>
     <string name="sv_err_whatsapp_missing">WhatsApp is not installed. The details were copied instead.</string>
 
     <!-- supervisor (sv) staff details -->
@@ -448,7 +448,7 @@
     <string name="sv_alerts_err_send">Couldn\'t send the alert. Please try again.</string>
 
     <!-- staff home: alert from supervisor (FR-MON-03) -->
-    <string name="home_alert_from">Alert from your Farm Supervisor</string>
+    <string name="home_alert_from">Alert from your Farm Manager</string>
     <string name="home_alert_new">New</string>
     <string name="home_alert_more">+%1$d more</string>
     <string name="btn_got_it">Got it</string>
@@ -458,6 +458,6 @@
     <string name="notif_title">Notifications</string>
     <string name="notif_mark_all_read">Mark all read</string>
     <string name="notif_empty">No notifications yet</string>
-    <string name="notif_from">From your Farm Supervisor</string>
+    <string name="notif_from">From your Farm Manager</string>
     <string name="cd_notifications">Notifications</string>
 </resources>
