@@ -11,6 +11,8 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -54,9 +56,11 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-
+import java.util.concurrent.atomic.AtomicBoolean;
 public class HistoryFragment extends Fragment {
 
+    //no reply from firestore after this > probably offline, the delete is sent later (same as save)
+    private static final long OFFLINE_WAIT_MS = 3000;
     private TextView tvEmptyTitle, tvEmptyBody;
     private RecyclerView recycler;
     private ProgressBar progress;
@@ -324,11 +328,33 @@ public class HistoryFragment extends Fragment {
                 .show();
     }
 
-    //remove the record (firestore) and the photo (this phone)
+    //remove the record (firestore) first, then the photo (this phone)
+    //the photo is removed only after firestore accepts, so a failed delete keeps both
     private void deleteRecord(HistoryItem item){
-        FirebaseFirestore.getInstance().collection("detectionRecords").document(item.id).delete();
-        ScanStorage.deletePhoto(requireContext(), item.id);
-        Toast.makeText(requireContext(), R.string.msg_result_deleted, Toast.LENGTH_SHORT).show();
+        Context app = requireContext().getApplicationContext();   //still works if the tab is closed
+        AtomicBoolean answered = new AtomicBoolean(false);        //only the first answer counts
+        Handler handler = new Handler(Looper.getMainLooper());
+
+        //no reply after 3 s = offline: firestore keeps the delete and sends it when online
+        Runnable offline = () -> {
+            if(!answered.compareAndSet(false, true)) return;
+            ScanStorage.deletePhoto(app, item.id);
+            Toast.makeText(app, R.string.msg_result_deleted, Toast.LENGTH_SHORT).show();
+        };
+        handler.postDelayed(offline, OFFLINE_WAIT_MS);
+
+        FirebaseFirestore.getInstance().collection("detectionRecords").document(item.id).delete()
+                .addOnSuccessListener(unused -> {
+                    if(!answered.compareAndSet(false, true)) return;
+                    handler.removeCallbacks(offline);
+                    ScanStorage.deletePhoto(app, item.id);
+                    Toast.makeText(app, R.string.msg_result_deleted, Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(e -> {
+                    if(!answered.compareAndSet(false, true)) return;
+                    handler.removeCallbacks(offline);
+                    Toast.makeText(app, R.string.error_generic, Toast.LENGTH_LONG).show();
+                });
         //list updates by itself (live listener)
     }
 

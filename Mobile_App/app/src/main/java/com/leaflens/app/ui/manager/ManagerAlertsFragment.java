@@ -6,6 +6,8 @@
 package com.leaflens.app.ui.manager;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
@@ -34,9 +36,12 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ManagerAlertsFragment extends Fragment {
 
+    //no reply from firestore after this > probably offline, the alert is sent later (same as save)
+    private static final long OFFLINE_WAIT_MS = 3000;
     //views
     private ChipGroup chipGroupStaff;
     private TextView tvNoStaff, tvNone;
@@ -242,14 +247,31 @@ public class ManagerAlertsFragment extends Fragment {
         alert.put("dateTime", FieldValue.serverTimestamp());
 
         btnSend.setEnabled(false);
+        AtomicBoolean answered = new AtomicBoolean(false);   //only the first answer counts
+        Handler handler = new Handler(Looper.getMainLooper());
+
+        //no reply after 3 s = offline: firestore keeps the alert and sends it when online
+        Runnable offline = () -> {
+            if(!answered.compareAndSet(false, true)) return;
+            if(!isAdded()) return;
+            btnSend.setEnabled(true);
+            clearForm();
+            Toast.makeText(requireContext(), R.string.msg_saved_offline, Toast.LENGTH_LONG).show();
+        };
+        handler.postDelayed(offline, OFFLINE_WAIT_MS);
+
         FirebaseFirestore.getInstance().collection("alerts").add(alert)
                 .addOnSuccessListener(ref -> {
+                    if(!answered.compareAndSet(false, true)) return;
+                    handler.removeCallbacks(offline);
                     if(!isAdded()) return;
                     btnSend.setEnabled(true);
                     clearForm();
                     Toast.makeText(requireContext(), getString(R.string.sv_alerts_sent_ok, name), Toast.LENGTH_SHORT).show();
                 })
                 .addOnFailureListener(e -> {
+                    if(!answered.compareAndSet(false, true)) return;
+                    handler.removeCallbacks(offline);
                     if(!isAdded()) return;
                     btnSend.setEnabled(true);
                     Toast.makeText(requireContext(), R.string.sv_alerts_err_send, Toast.LENGTH_LONG).show();
