@@ -361,9 +361,6 @@
 
     <!-- history tab (staff) -->
     <string name="history_title">Sejarah imbasan</string>
-    <plurals name="history_count">
-        <item quantity="other">%d keputusan disimpan</item>
-    </plurals>
     <string name="history_empty_title">Belum ada keputusan disimpan</string>
     <string name="history_empty_body">Imbas daun cili dan tekan Simpan untuk menyimpan keputusan di sini.</string>
     <string name="history_load_error">Tidak dapat memuatkan sejarah. Semak internet anda dan cuba lagi.</string>
@@ -374,6 +371,19 @@
     <string name="dialog_delete_result_message">Keputusan dan gambarnya akan dibuang daripada sejarah anda.</string>
     <string name="btn_delete_result">Padam</string>
     <string name="msg_result_deleted">Keputusan dipadam</string>
+
+
+    <!-- history search and filter -->
+    <string name="history_search_hint">Cari penyakit, baris atau tarikh</string>
+    <string name="history_filter">Tapis</string>
+    <string name="history_filter_all">Semua keputusan</string>
+    <string name="history_filter_today">Hari ini</string>
+    <string name="history_filter_week">7 hari lepas</string>
+    <string name="history_filter_month">Bulan ini</string>
+    <string name="history_filter_healthy">Daun sihat</string>
+    <string name="history_filter_diseased">Daun berpenyakit</string>
+    <string name="history_no_match_title">Tiada keputusan yang sepadan</string>
+    <string name="history_no_match_body">Cuba perkataan lain atau tukar tapisan.</string>
 
     <!-- gallery upload -->
     <string name="gallery_checking">Menyemak gambar anda…</string>

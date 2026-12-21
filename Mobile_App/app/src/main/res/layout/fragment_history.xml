@@ -1,27 +1,87 @@
 <!--date: 09_12_2026-->
 <!--staff history tab: saved results (newest first), delete-->
+<!--updated 21_12_2026: search bar + filter button, list grouped by date (full-width date bars)-->
+<!--updated 21_12_2026: 40dp search row with soft fill and no outline, count line removed-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:paddingStart="16dp"
-    android:paddingTop="20dp"
-    android:paddingEnd="16dp">
+    android:paddingTop="20dp">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- title and search row (16dp from the screen edges) -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/history_title"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
 
-    <TextView
-        android:id="@+id/tvHistoryCount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textAppearance="?attr/textAppearanceBodySmall"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/history_title"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- search bar: 40dp tall, soft fill, no outline -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilHistorySearch"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:boxBackgroundColor="@color/sv_bg"
+                app:boxCornerRadiusBottomEnd="20dp"
+                app:boxCornerRadiusBottomStart="20dp"
+                app:boxCornerRadiusTopEnd="20dp"
+                app:boxCornerRadiusTopStart="20dp"
+                app:boxStrokeWidth="0dp"
+                app:boxStrokeWidthFocused="0dp"
+                app:endIconMinSize="40dp"
+                app:endIconMode="clear_text"
+                app:hintEnabled="false"
+                app:startIconDrawable="@drawable/ic_search"
+                app:startIconMinSize="40dp"
+                app:startIconTint="@color/sv_text_muted">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etHistorySearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:hint="@string/history_search_hint"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingTop="0dp"
+                    android:paddingBottom="0dp"
+                    android:textSize="14sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- filter button: 40dp, same soft fill, no outline (colour changes in code when a filter is on) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHistoryFilter"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/history_filter"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:backgroundTint="@color/sv_bg"
+                app:cornerRadius="20dp"
+                app:icon="@drawable/ic_filter"
+                app:iconSize="20dp"
+                app:iconTint="@color/sv_text_muted" />
+        </LinearLayout>
+    </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -29,14 +89,13 @@
         android:layout_marginTop="12dp"
         android:layout_weight="1">
 
+        <!-- no side padding here: date bars go edge to edge, cards get their 16dp in the adapter -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerHistory"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingStart="2dp"
             android:paddingTop="2dp"
-            android:paddingEnd="2dp"
             android:paddingBottom="110dp" />
 
         <ProgressBar
@@ -54,8 +113,8 @@
             android:layout_marginTop="48dp"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp"
             android:visibility="gone">
 
             <TextView

@@ -379,10 +379,6 @@
 
     <!-- history tab (staff) -->
     <string name="history_title">Scan history</string>
-    <plurals name="history_count">
-        <item quantity="one">%d saved result</item>
-        <item quantity="other">%d saved results</item>
-    </plurals>
     <string name="history_empty_title">No saved results yet</string>
     <string name="history_empty_body">Scan a chilli leaf and tap Save to keep the result here.</string>
     <string name="history_load_error">Couldn\'t load your history. Check your internet and try again.</string>
@@ -393,6 +389,19 @@
     <string name="dialog_delete_result_message">The result and its photo will be removed from your history.</string>
     <string name="btn_delete_result">Delete</string>
     <string name="msg_result_deleted">Result deleted</string>
+
+
+    <!-- history search and filter -->
+    <string name="history_search_hint">Search disease, row or date</string>
+    <string name="history_filter">Filter</string>
+    <string name="history_filter_all">All results</string>
+    <string name="history_filter_today">Today</string>
+    <string name="history_filter_week">Last 7 days</string>
+    <string name="history_filter_month">This month</string>
+    <string name="history_filter_healthy">Healthy leaves</string>
+    <string name="history_filter_diseased">Diseased leaves</string>
+    <string name="history_no_match_title">No matching results</string>
+    <string name="history_no_match_body">Try another word or change the filter.</string>
 
     <!-- gallery upload -->
     <string name="gallery_checking">Checking your photo…</string>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--date: 21_12_2026-->
+<!--history: options in the filter dropdown beside the search bar (one choice at a time)-->
+<!--plain text list, the chosen option is shown in bold green by HistoryFragment-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/filterAll"
+        android:title="@string/history_filter_all" />
+
+    <item
+        android:id="@+id/filterToday"
+        android:title="@string/history_filter_today" />
+
+    <item
+        android:id="@+id/filterWeek"
+        android:title="@string/history_filter_week" />
+
+    <item
+        android:id="@+id/filterMonth"
+        android:title="@string/history_filter_month" />
+
+    <item
+        android:id="@+id/filterHealthy"
+        android:title="@string/history_filter_healthy" />
+
+    <item
+        android:id="@+id/filterDiseased"
+        android:title="@string/history_filter_diseased" />
+</menu>

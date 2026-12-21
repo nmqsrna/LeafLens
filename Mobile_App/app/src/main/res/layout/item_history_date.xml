@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--date: 21_12_2026-->
+<!--history: full-width grey bar above each day's results, e.g. "Monday, 21 December 2026"-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvHistoryDate"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@color/sv_bg"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="10dp"
+    android:textAppearance="?attr/textAppearanceBodyMedium"
+    android:textColor="?attr/colorOnSurfaceVariant" />

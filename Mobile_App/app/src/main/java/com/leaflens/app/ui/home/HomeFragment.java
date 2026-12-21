@@ -364,9 +364,11 @@ public class HomeFragment extends Fragment {
                         items.add(HistoryItem.fromDoc(doc));
                     }
 
-                    //newest first, keep only the top 3
+                    //newest first (no date goes to the bottom), keep only the top 3
                     Collections.sort(items, (a, b) -> {
-                        if(a.createdAt == null || b.createdAt == null) return 0;
+                        if(a.createdAt == null && b.createdAt == null) return 0;
+                        if(a.createdAt == null) return 1;
+                        if(b.createdAt == null) return -1;
                         return b.createdAt.compareTo(a.createdAt);
                     });
                     showRecent(items.size() > RECENT_LIMIT ? items.subList(0, RECENT_LIMIT) : items);
