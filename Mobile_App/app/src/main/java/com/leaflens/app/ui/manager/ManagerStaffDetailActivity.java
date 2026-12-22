@@ -46,6 +46,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
     //views
     private TextView tvInitials, tvName, tvStatus, tvPhone, tvError;
     private View rowEdit, rowReset, rowDelete;
+    private View cardActions;   //edit, reset, delete (hidden for inactive staff)
     private ProgressBar progress;
 
     private final StaffApiClient api = new StaffApiClient();
@@ -96,6 +97,7 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
         rowEdit = findViewById(R.id.rowSvEdit);
         rowReset = findViewById(R.id.rowSvReset);
         rowDelete = findViewById(R.id.rowSvDelete);
+        cardActions = findViewById(R.id.cardMgrDetailActions);
         progress = findViewById(R.id.progressSvDetail);
     }
 
@@ -113,11 +115,11 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
         FirebaseFirestore.getInstance().collection("users").document(uid)
                 .addSnapshotListener(this, (doc, error) -> {
                     if(error != null || doc == null) return;
-                    if(!doc.exists() || !Boolean.TRUE.equals(doc.getBoolean("isActive"))){
-                        finish();   //deleted (here or elsewhere) > back to list
+                    if(!doc.exists()){
+                        finish();   //profile removed completely > back to list
                         return;
                     }
-                    showStaff(doc);
+                    showStaff(doc);   //inactive (deleted) staff stay open, view only
                 });
     }
 
@@ -129,11 +131,17 @@ public class ManagerStaffDetailActivity extends AppCompatActivity {
         String formatted = PhoneUtils.format(staff.phone);
         tvPhone.setText(formatted != null ? formatted : staff.phone);
 
-        if(staff.mustChangePassword){
+        //status chip: grey if deleted, amber if still on temp password, else green active
+        if(!staff.active){
+            setStatus(R.string.sv_staff_status_inactive, R.color.sv_text_muted, R.color.sv_bg);
+        }else if(staff.mustChangePassword){
             setStatus(R.string.sv_staff_status_new_password, R.color.sv_amber, R.color.sv_amber_soft);
         }else{
             setStatus(R.string.sv_staff_status_active, R.color.sv_green, R.color.sv_green_soft);
         }
+
+        //view only for inactive staff: no edit, reset or delete
+        cardActions.setVisibility(staff.active ? View.VISIBLE : View.GONE);
     }
 
     private void setStatus(int textRes, int textColorRes, int bgColorRes){

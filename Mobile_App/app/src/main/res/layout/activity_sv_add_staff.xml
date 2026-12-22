@@ -67,16 +67,16 @@
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <!--full name-->
+                <!--full name (underline field, same as login)-->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilSvName"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/LeafLens.UnderlineField"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:hint="@string/sv_add_hint_name"
-                    app:boxStrokeColor="@color/sv_green"
-                    app:hintTextColor="@color/sv_green">
+                    app:errorIconDrawable="@null"
+                    app:startIconDrawable="@drawable/ic_sv_profile">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSvName"
@@ -88,18 +88,18 @@
                         android:maxLines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!--phone number-->
+                <!--phone number (underline field)-->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilSvPhone"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/LeafLens.UnderlineField"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="16dp"
                     android:hint="@string/sv_add_hint_phone"
-                    app:boxStrokeColor="@color/sv_green"
+                    app:errorIconDrawable="@null"
                     app:helperText="@string/sv_add_helper_phone"
-                    app:hintTextColor="@color/sv_green"
-                    app:placeholderText="@string/placeholder_phone">
+                    app:placeholderText="@string/placeholder_phone"
+                    app:startIconDrawable="@drawable/ic_login_phone">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSvPhone"

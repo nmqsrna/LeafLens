@@ -102,17 +102,14 @@
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <!-- ===== Phone number (replaces email) ===== -->
+            <!-- updated 22_12_2026: underline field (LeafLens.UnderlineField in themes.xml) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPhone"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                style="@style/LeafLens.UnderlineField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/hint_phone"
-                app:boxCornerRadiusBottomEnd="24dp"
-                app:boxCornerRadiusBottomStart="24dp"
-                app:boxCornerRadiusTopEnd="24dp"
-                app:boxCornerRadiusTopStart="24dp"
                 app:placeholderText="@string/placeholder_phone"
                 app:errorIconDrawable="@null"
                 app:startIconDrawable="@drawable/ic_login_phone">
@@ -128,17 +125,14 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Password -->
+            <!-- Password (underline field) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPassword"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"                android:layout_width="match_parent"
+                style="@style/LeafLens.UnderlineField"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/hint_password"
-                app:boxCornerRadiusBottomEnd="24dp"
-                app:boxCornerRadiusBottomStart="24dp"
-                app:boxCornerRadiusTopEnd="24dp"
-                app:boxCornerRadiusTopStart="24dp"
                 app:endIconMode="password_toggle"
                 app:errorIconDrawable="@null"
                 app:startIconDrawable="@drawable/ic_sv_lock">

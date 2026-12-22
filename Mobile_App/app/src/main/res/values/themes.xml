@@ -35,4 +35,31 @@
     <style name="ThemeOverlay.LeafLens.FilterMenu" parent="">
         <item name="colorSurfaceContainer">@color/white</item>
     </style>
+
+    <!-- text fields: no box, only a line at the bottom (login, set password, add/edit staff) -->
+    <!-- name sits on the line and floats up small when tapped -->
+    <!-- updated 22_12_2026: line closer to the text, no grey fill -->
+    <style name="LeafLens.UnderlineField" parent="Widget.Material3.TextInputLayout.FilledBox.Dense">
+        <item name="boxBackgroundColor">@color/field_no_fill</item>
+        <item name="boxStrokeColor">@color/sv_green</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/sv_green</item>
+        <item name="boxCornerRadiusTopStart">0dp</item>
+        <item name="boxCornerRadiusTopEnd">0dp</item>
+        <item name="startIconTint">@color/sv_text_muted</item>
+        <item name="startIconMinSize">40dp</item>
+        <item name="endIconMinSize">40dp</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.LeafLens.UnderlineField</item>
+    </style>
+
+    <!-- gives the typing box inside each underline field smaller top/bottom space -->
+    <style name="ThemeOverlay.LeafLens.UnderlineField" parent="ThemeOverlay.Material3.TextInputEditText.FilledBox.Dense">
+        <item name="editTextStyle">@style/LeafLens.UnderlineField.EditText</item>
+    </style>
+
+    <style name="LeafLens.UnderlineField.EditText" parent="Widget.Material3.TextInputEditText.FilledBox.Dense">
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
 </resources>

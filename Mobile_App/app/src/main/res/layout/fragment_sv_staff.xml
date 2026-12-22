@@ -50,31 +50,38 @@
             app:cornerRadius="14dp" />
     </LinearLayout>
 
-    <!--==== search ====-->
+    <!--==== search (same shape as the history search bar: 40dp, round, no outline) ====-->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSvStaffSearch"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:hint="@string/sv_staff_search_hint"
         app:boxBackgroundColor="@android:color/white"
-        app:boxCornerRadiusBottomEnd="14dp"
-        app:boxCornerRadiusBottomStart="14dp"
-        app:boxCornerRadiusTopEnd="14dp"
-        app:boxCornerRadiusTopStart="14dp"
-        app:boxStrokeColor="@color/sv_green"
+        app:boxCornerRadiusBottomEnd="20dp"
+        app:boxCornerRadiusBottomStart="20dp"
+        app:boxCornerRadiusTopEnd="20dp"
+        app:boxCornerRadiusTopStart="20dp"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        app:endIconMinSize="40dp"
         app:endIconMode="clear_text"
-        app:hintEnabled="false">
+        app:hintEnabled="false"
+        app:startIconDrawable="@drawable/ic_search"
+        app:startIconMinSize="40dp"
+        app:startIconTint="@color/sv_text_muted">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSvStaffSearch"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:hint="@string/sv_staff_search_hint"
             android:imeOptions="actionSearch"
             android:inputType="text"
-            android:maxLines="1" />
+            android:maxLines="1"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:textSize="14sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <!--==== list area: list / loading / empty ====-->

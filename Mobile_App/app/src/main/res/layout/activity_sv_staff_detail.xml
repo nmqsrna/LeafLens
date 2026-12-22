@@ -154,8 +154,9 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!--==== actions card: edit, reset, delete ====-->
+        <!--==== actions card: edit, reset, delete (hidden for inactive staff) ====-->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMgrDetailActions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

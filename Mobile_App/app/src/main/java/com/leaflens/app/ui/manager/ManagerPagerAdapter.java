@@ -1,5 +1,6 @@
 //date: 09_12_2026
-//gives viewpager2 the page for each supervisor tab (swipe order = nav icon order)
+//gives viewpager2 the page for each farm manager tab (swipe order = nav icon order)
+//updated 22_12_2026: home tab shows ManagerDashboardFragment instead of the placeholder
 
 package com.leaflens.app.ui.manager;
 
@@ -7,8 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
-
-import com.leaflens.app.R;
 
 public class ManagerPagerAdapter extends FragmentStateAdapter {
 
@@ -25,7 +24,6 @@ public class ManagerPagerAdapter extends FragmentStateAdapter {
     }
 
     //which page to show at each position
-    //(placeholders for now, real pages replace them step by step)
     @NonNull
     @Override
     public Fragment createFragment(int position){
@@ -38,8 +36,9 @@ public class ManagerPagerAdapter extends FragmentStateAdapter {
                 return new ManagerResultsFragment();
             case TAB_PROFILE:
                 return new ManagerProfileFragment();
+            case TAB_HOME:
             default:
-                return SvPlaceholderFragment.newInstance(R.string.sv_tab_home);
+                return new ManagerDashboardFragment();
         }
     }
 

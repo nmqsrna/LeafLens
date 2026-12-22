@@ -243,6 +243,7 @@
     <string name="sv_staff_search_hint">Cari nama atau telefon</string>
     <string name="sv_staff_status_active">Aktif</string>
     <string name="sv_staff_status_new_password">Perlu kata laluan baharu</string>
+    <string name="sv_staff_status_inactive">Tidak aktif</string>
     <string name="sv_staff_empty_title">Belum ada akaun staf</string>
     <string name="sv_staff_empty_body">Tekan Tambah staf untuk cipta akaun pertama.</string>
     <string name="sv_staff_no_match">Tiada staf sepadan dengan carian anda</string>

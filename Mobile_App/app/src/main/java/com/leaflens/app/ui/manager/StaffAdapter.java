@@ -81,12 +81,17 @@ public class StaffAdapter extends RecyclerView.Adapter<StaffAdapter.StaffViewHol
             String formatted = PhoneUtils.format(staff.phone);
             tvPhone.setText(formatted != null ? formatted : staff.phone);
 
-            //status chip: amber if still on temp password, else green active
-            if(staff.mustChangePassword){
+            //status chip: grey if deleted, amber if still on temp password, else green active
+            if(!staff.active){
+                setStatus(R.string.sv_staff_status_inactive, R.color.sv_text_muted, R.color.sv_bg);
+            }else if(staff.mustChangePassword){
                 setStatus(R.string.sv_staff_status_new_password, R.color.sv_amber, R.color.sv_amber_soft);
             }else{
                 setStatus(R.string.sv_staff_status_active, R.color.sv_green, R.color.sv_green_soft);
             }
+
+            //inactive staff look faded, so active staff stand out (1f = normal)
+            itemView.setAlpha(staff.active ? 1f : 0.6f);
 
             itemView.setOnClickListener(v -> {
                 if(listener != null) listener.onStaffClick(staff);

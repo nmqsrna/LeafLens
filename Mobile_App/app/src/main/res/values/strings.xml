@@ -261,6 +261,7 @@
     <string name="sv_staff_search_hint">Search name or phone</string>
     <string name="sv_staff_status_active">Active</string>
     <string name="sv_staff_status_new_password">New password needed</string>
+    <string name="sv_staff_status_inactive">Inactive</string>
     <string name="sv_staff_empty_title">No staff accounts yet</string>
     <string name="sv_staff_empty_body">Tap Add staff to create the first account.</string>
     <string name="sv_staff_no_match">No staff match your search</string>

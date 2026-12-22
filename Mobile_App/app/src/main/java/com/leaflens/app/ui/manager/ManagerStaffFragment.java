@@ -117,7 +117,7 @@ public class ManagerStaffFragment extends Fragment {
 
     //--------load staff (firestore)--------
 
-    //live query: users where role = staff and active = true
+    //live query: all grower accounts, active and inactive (deleted)
     //(updates by itself when a staff account is added, edited or deleted)
     private void listenForStaff(){
         progress.setVisibility(View.VISIBLE);
@@ -126,7 +126,6 @@ public class ManagerStaffFragment extends Fragment {
         staffListener = FirebaseFirestore.getInstance()
                 .collection("users")
                 .whereEqualTo("role", SessionManager.ROLE_GROWER)
-                .whereEqualTo("isActive", true)
                 .addSnapshotListener((snapshot, error) -> {
                     if(!isAdded()) return;   //page already closed
                     progress.setVisibility(View.GONE);
@@ -145,12 +144,19 @@ public class ManagerStaffFragment extends Fragment {
             allStaff.add(StaffMember.fromDoc(doc));
         }
 
-        //sort a > z by name
-        Collections.sort(allStaff, (a, b) -> a.name.compareToIgnoreCase(b.name));
+        //active staff first, inactive (deleted) at the bottom; each group a > z by name
+        Collections.sort(allStaff, (a, b) -> {
+            if(a.active != b.active) return a.active ? -1 : 1;
+            return a.name.compareToIgnoreCase(b.name);
+        });
 
-        //e.g. "3 staff accounts"
+        //e.g. "3 staff accounts" (active only)
+        int activeCount = 0;
+        for(StaffMember staff : allStaff){
+            if(staff.active) activeCount++;
+        }
         tvCount.setText(getResources().getQuantityString(
-                R.plurals.sv_staff_count, allStaff.size(), allStaff.size()));
+                R.plurals.sv_staff_count, activeCount, activeCount));
 
         showFiltered();
     }

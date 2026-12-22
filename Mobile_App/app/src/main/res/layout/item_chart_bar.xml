@@ -1,23 +1,25 @@
 <!--date: 07_12_2026-->
 <!--one row of the horizontal bar chart: label | bar | count-->
+<!--updated 22_12_2026: used by the farm manager home (one row per condition, bar colour set in code)-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="10dp"
+    android:layout_marginTop="12dp"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
-    <!--condition name (e.g. Bacterial Spot)-->
+    <!--condition name (e.g. Bacterial spot)-->
     <TextView
         android:id="@+id/tvBarLabel"
-        android:layout_width="112dp"
+        android:layout_width="128dp"
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textAppearance="?attr/textAppearanceBodySmall" />
+        android:textColor="@color/sv_dark"
+        android:textSize="13sp" />
 
-    <!--the bar itself-->
+    <!--the bar itself (colour = condition colour, same as detection results)-->
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progressBar"
         android:layout_width="0dp"
@@ -25,6 +27,7 @@
         android:layout_marginHorizontal="8dp"
         android:layout_weight="1"
         android:max="100"
+        app:trackColor="#FFEEF1EB"
         app:trackCornerRadius="5dp"
         app:trackThickness="10dp" />
 
@@ -35,6 +38,8 @@
         android:layout_height="wrap_content"
         android:gravity="end"
         android:minWidth="24dp"
-        android:textAppearance="?attr/textAppearanceLabelLarge" />
+        android:textColor="@color/sv_dark"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
 </LinearLayout>
