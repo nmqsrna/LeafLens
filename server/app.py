@@ -118,8 +118,9 @@ def staff_ping():
 @require_manager
 def create_staff():
     """UC-005: register a Chilli Grower with name, phone number and temporary password
-    updated 22_12_2026: a phone number of a deleted (inactive) grower brings back the same account,
-    so the old detection records stay with that person"""
+    updated 22_12_2026: phone number of a deleted (inactive) grower
+    - same name   > bring back the same account (old detection records stay with that person)
+    - other name  > new account (old person stays inactive with their own records)"""
     body = request.get_json(silent=True) or {}
     name = (body.get("name") or "").strip()
     phone = normalize_phone(body.get("phoneNumber"))
@@ -143,20 +144,26 @@ def create_staff():
     except Exception:
         return fail("server_error", 500)
 
-    old_uid = None   # uid of a deleted grower to bring back
+    old_uid = None   # uid of a deleted grower to bring back (same person)
     if existing_login is not None:
         # login exists: only allowed if it belongs to a deleted grower (left over login)
         doc = db.collection("users").document(existing_login.uid).get()
         data = doc.to_dict() if doc.exists else None
-        if data and data.get("role") == ROLE_GROWER and data.get("isActive") is False:
-            old_uid = existing_login.uid
-        else:
+        if not (data and data.get("role") == ROLE_GROWER and data.get("isActive") is False):
             return fail("phone_taken", 409)   # active staff or the manager
+        if same_name(data.get("name"), name):
+            old_uid = existing_login.uid       # same person: bring back
+        else:
+            try:
+                fb_auth.delete_user(existing_login.uid)   # other person: free the number
+            except Exception:
+                return fail("server_error", 500)
     else:
-        # no login: look for a deleted grower profile with this phone number
+        # no login: look for a deleted grower with this phone number AND the same name
         for doc in db.collection("users").where("phoneNumber", "==", phone).stream():
             data = doc.to_dict() or {}
-            if data.get("role") == ROLE_GROWER and data.get("isActive") is False:
+            if (data.get("role") == ROLE_GROWER and data.get("isActive") is False
+                    and same_name(data.get("name"), name)):
                 old_uid = doc.id
                 break
 
@@ -200,6 +207,13 @@ def create_staff():
         return fail("server_error", 500)
 
     return jsonify({"status": "ok", "uid": user.uid}), 201
+
+
+def same_name(a, b):
+    """same person check: names equal, ignoring capital letters and extra spaces"""
+    def clean(s):
+        return " ".join((s or "").split()).lower()
+    return clean(a) == clean(b)
 
 
 @app.route("/staff/<uid>", methods=["PUT"])
