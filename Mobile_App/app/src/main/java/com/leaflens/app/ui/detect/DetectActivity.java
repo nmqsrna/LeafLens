@@ -1,9 +1,8 @@
-//date: 11_12_2026
+//date: 23_12_2026
 //live camera scan: scanning / predicted / cannot identify / cannot analyse
-//updated: no leaf in view = "scanning", same class 3 times in a row before showing, cannot analyse (FR-007)
+//updated: zoom button + pinch (1x to 3x), flash icon turns green when on
 
 package com.leaflens.app.ui.detect;
-
 
 import android.Manifest;
 import android.content.Intent;
@@ -15,6 +14,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Log;
+import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -22,9 +22,8 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.activity.result.PickVisualMediaRequest;
-
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.AttrRes;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -34,6 +33,7 @@ import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.Preview;
+import androidx.camera.core.ZoomState;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
@@ -44,7 +44,6 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.widget.ImageViewCompat;
 
-
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
@@ -52,12 +51,13 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.leaflens.app.R;
 import com.leaflens.app.detection.Classifiers;
-import com.leaflens.app.detection.LeafCondition;
 import com.leaflens.app.detection.LeafClassifier;
+import com.leaflens.app.detection.LeafCondition;
 import com.leaflens.app.detection.Prediction;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -76,6 +76,10 @@ public class DetectActivity extends AppCompatActivity {
     private static final int MODEL_INPUT_SIZE = 224;    // mobilenetv2 input size (224 x 224)
     private static final float CROP_FRACTION = 0.7f;    // analyse the centre 70% (scan frame area)
     private static final int PHOTO_MAX_SIZE = 720;      // saved photo size (px), keeps files small
+
+    // zoom
+    private static final float MAX_ZOOM = 3f;           // more than this gets too blurry for the model
+    private static final float ZOOM_STEP = 0.5f;        // one tap on + or -
 
     // stability: how many results in a row before the card changes
     private static final int CONFIRM_CLASS = 3;         // same class 3 times in a row (about 1.5 s) -> show it
@@ -230,6 +234,8 @@ public class DetectActivity extends AppCompatActivity {
                 camera = provider.bindToLifecycle(
                         this, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis);
 
+                setupZoom();
+
                 if (!camera.getCameraInfo().hasFlashUnit()) {
                     btnFlash.setEnabled(false);
                 }
@@ -241,15 +247,58 @@ public class DetectActivity extends AppCompatActivity {
         }, ContextCompat.getMainExecutor(this));
     }
 
+    /** Flash on: green icon. Flash off: white icon. */
     private void toggleFlash() {
         if (camera == null) return;
         torchOn = !torchOn;
         camera.getCameraControl().enableTorch(torchOn);
 
-        int bg = torchOn
+        int color = torchOn
                 ? ContextCompat.getColor(this, R.color.leaf_primary_dark)
-                : 0x33FFFFFF;
-        btnFlash.setBackgroundTintList(ColorStateList.valueOf(bg));
+                : 0xFFFFFFFF;
+        btnFlash.setIconTint(ColorStateList.valueOf(color));
+    }
+
+    // ---------------------------------------------------------------
+    // Zoom (1x to 3x): small button or two fingers
+    // ---------------------------------------------------------------
+
+    private void setupZoom() {
+        // number in the middle always shows the real zoom
+        TextView tvZoom = findViewById(R.id.tvZoom);
+        camera.getCameraInfo().getZoomState().observe(this, state ->
+                tvZoom.setText(String.format(Locale.US, "%.1fx", state.getZoomRatio())));
+
+        // small button: + and -
+        findViewById(R.id.btnZoomIn).setOnClickListener(v -> setZoom(currentZoom() + ZOOM_STEP));
+        findViewById(R.id.btnZoomOut).setOnClickListener(v -> setZoom(currentZoom() - ZOOM_STEP));
+
+        // two fingers on the camera view
+        ScaleGestureDetector pinch = new ScaleGestureDetector(this,
+                new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                    @Override
+                    public boolean onScale(@NonNull ScaleGestureDetector detector) {
+                        setZoom(currentZoom() * detector.getScaleFactor());
+                        return true;
+                    }
+                });
+        previewView.setOnTouchListener((v, event) -> {
+            pinch.onTouchEvent(event);
+            return true;
+        });
+    }
+
+    private float currentZoom() {
+        ZoomState state = camera.getCameraInfo().getZoomState().getValue();
+        return state == null ? 1f : state.getZoomRatio();
+    }
+
+    /** Keeps the zoom between 1x and 3x (or the phone's own limit). */
+    private void setZoom(float zoom) {
+        ZoomState state = camera.getCameraInfo().getZoomState().getValue();
+        if (state == null) return;
+        float max = Math.min(state.getMaxZoomRatio(), MAX_ZOOM);
+        camera.getCameraControl().setZoomRatio(Math.max(1f, Math.min(zoom, max)));
     }
 
     // ---------------------------------------------------------------

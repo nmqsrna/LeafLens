@@ -93,7 +93,7 @@
         android:layout_gravity="bottom"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="150dp"
+        android:layout_marginBottom="160dp"
         app:cardBackgroundColor="?attr/colorSurface"
         app:cardCornerRadius="20dp"
         app:cardElevation="0dp"
@@ -171,6 +171,54 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- ===== Small zoom button:  −  1.0x  +  ===== -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="250dp"
+        app:cardBackgroundColor="#8C000000"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnZoomOut"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="−"
+                android:textColor="#FFFFFFFF"
+                android:textSize="22sp" />
+
+            <TextView
+                android:id="@+id/tvZoom"
+                android:layout_width="44dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="1.0x"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnZoomIn"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:textSize="22sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
     <!-- ===== Bottom controls: Gallery · Capture · Flash ===== -->
     <LinearLayout
         android:id="@+id/bottomBar"
@@ -193,14 +241,16 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGallery"
-                style="@style/Widget.Material3.Button.IconButton.Outlined"
+                style="@style/Widget.Material3.Button.IconButton"
                 android:layout_width="52dp"
                 android:layout_height="52dp"
                 android:contentDescription="@string/btn_gallery"
+                android:padding="0dp"
                 app:icon="@drawable/ic_photo"
-                app:iconSize="22dp"
-                app:iconTint="#FFFFFFFF"
-                app:strokeColor="#FFFFFFFF" />
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="26dp"
+                app:iconTint="#FFFFFFFF" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -249,9 +299,11 @@
                 android:layout_width="52dp"
                 android:layout_height="52dp"
                 android:contentDescription="@string/btn_flash"
-                app:backgroundTint="#33FFFFFF"
+                android:padding="0dp"
                 app:icon="@drawable/ic_flash"
-                app:iconSize="22dp"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="26dp"
                 app:iconTint="#FFFFFFFF" />
 
             <TextView

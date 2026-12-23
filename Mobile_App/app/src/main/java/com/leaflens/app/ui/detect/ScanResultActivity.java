@@ -184,10 +184,7 @@ public class ScanResultActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvInfoPrevention)).setText(info.preventionRes);
 
         if(info.healthy){
-            int[] hide = {
-                    R.id.tvLabelSymptoms, R.id.tvInfoSymptoms,
-                    R.id.tvLabelCauses, R.id.tvInfoCauses,
-                    R.id.tvLabelTreatment, R.id.tvInfoTreatment};
+            int[] hide = {R.id.cardSymptoms, R.id.cardCauses, R.id.cardTreatment};
             for(int id : hide){
                 findViewById(id).setVisibility(View.GONE);
             }

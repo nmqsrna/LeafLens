@@ -1,6 +1,7 @@
-<!--date: 11_12_2026-->
-<!--scan result: photo, prediction, farm row, disease info, save (UC-03)-->
-<!--updated: ids for healthy layout (FR-009) + farm row as text in view mode-->
+<?xml version="1.0" encoding="utf-8"?>
+<!--date: 23_12_2026-->
+<!--scan result: photo, prediction, farm row, disease info, save-->
+<!--updated: disease info split into 5 cards with icons-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -221,7 +222,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!--condition information: 5 sections for a disease, about + care tips for a healthy leaf-->
+            <!--===== info card 1: about =====-->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -237,99 +238,252 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/result_info_title"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textStyle="bold" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                    <!--about-->
-                    <TextView
-                        style="@style/TextAppearance.Material3.LabelLarge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/info_label_description"
-                        android:textColor="?attr/colorPrimary" />
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_sv_pill"
+                            android:backgroundTint="@color/sv_green_soft"
+                            android:importantForAccessibility="no"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_info_about"
+                            app:tint="@color/sv_green" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/info_label_description"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvInfoDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="10dp"
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                    <!--common symptoms (hidden for healthy)-->
-                    <TextView
-                        android:id="@+id/tvLabelSymptoms"
-                        style="@style/TextAppearance.Material3.LabelLarge"
-                        android:layout_width="wrap_content"
+            <!--===== info card 2: common symptoms (hidden for healthy) =====-->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSymptoms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/info_label_symptoms"
-                        android:textColor="?attr/colorPrimary" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_sv_pill"
+                            android:backgroundTint="@color/sv_amber_soft"
+                            android:importantForAccessibility="no"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_info_symptoms"
+                            app:tint="@color/sv_amber" />
+
+                        <TextView
+                            android:id="@+id/tvLabelSymptoms"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/info_label_symptoms"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvInfoSymptoms"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="10dp"
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                    <!--possible causes (hidden for healthy)-->
-                    <TextView
-                        android:id="@+id/tvLabelCauses"
-                        style="@style/TextAppearance.Material3.LabelLarge"
-                        android:layout_width="wrap_content"
+            <!--===== info card 3: possible causes (hidden for healthy) =====-->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCauses"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/info_label_causes"
-                        android:textColor="?attr/colorPrimary" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_sv_pill"
+                            android:backgroundTint="@color/sv_red_soft"
+                            android:importantForAccessibility="no"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_help"
+                            app:tint="@color/sv_red" />
+
+                        <TextView
+                            android:id="@+id/tvLabelCauses"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/info_label_causes"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvInfoCauses"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="10dp"
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                    <!--treatment suggestions (hidden for healthy)-->
-                    <TextView
-                        android:id="@+id/tvLabelTreatment"
-                        style="@style/TextAppearance.Material3.LabelLarge"
-                        android:layout_width="wrap_content"
+            <!--===== info card 4: treatment suggestions (hidden for healthy) =====-->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardTreatment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/info_label_treatment"
-                        android:textColor="?attr/colorPrimary" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_sv_pill"
+                            android:backgroundTint="@color/info_blue_soft"
+                            android:importantForAccessibility="no"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_info_treatment"
+                            app:tint="@color/info_blue" />
+
+                        <TextView
+                            android:id="@+id/tvLabelTreatment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/info_label_treatment"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvInfoTreatment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="10dp"
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                    <!--prevention (shown as "care tips" for healthy)-->
-                    <TextView
-                        android:id="@+id/tvLabelPrevention"
-                        style="@style/TextAppearance.Material3.LabelLarge"
-                        android:layout_width="wrap_content"
+            <!--===== info card 5: prevention (title is "care tips" for healthy) =====-->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/info_label_prevention"
-                        android:textColor="?attr/colorPrimary" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_sv_pill"
+                            android:backgroundTint="@color/sv_green_soft"
+                            android:importantForAccessibility="no"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_info_prevention"
+                            app:tint="@color/sv_green" />
+
+                        <TextView
+                            android:id="@+id/tvLabelPrevention"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/info_label_prevention"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvInfoPrevention"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="10dp"
                         android:lineSpacingMultiplier="1.25"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
                 </LinearLayout>

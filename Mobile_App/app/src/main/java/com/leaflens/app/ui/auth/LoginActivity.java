@@ -161,7 +161,7 @@ public class LoginActivity extends AppCompatActivity {
 
     //which role the user chose in the toggle: "grower" or "manager"
     private String selectedRole(){
-        return (toggleRole.getCheckedButtonId() == R.id.btnRoleSupervisor)
+        return (toggleRole.getCheckedButtonId() == R.id.btnRoleManager)
                 ? SessionManager.ROLE_MANAGER
                 : SessionManager.ROLE_GROWER;
     }
@@ -208,7 +208,7 @@ public class LoginActivity extends AppCompatActivity {
         if(!chosenRole.equals(role)){
             auth.signOut();
             showError(SessionManager.ROLE_MANAGER.equals(chosenRole)
-                    ? R.string.error_not_supervisor
+                    ? R.string.error_not_manager
                     : R.string.error_not_staff);
             return;
         }

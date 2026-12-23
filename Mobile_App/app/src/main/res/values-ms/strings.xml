@@ -27,7 +27,7 @@
 
     <!-- Login: role toggle and phone number -->
     <string name="login_as_staff">Staf</string>
-    <string name="login_as_supervisor">Penyelia Ladang</string>
+    <string name="login_as_supervisor">Pengurus Ladang</string>
     <string name="hint_phone">Nombor telefon</string>
     <string name="placeholder_phone">cth. 012-345 6789</string>
 
@@ -35,15 +35,15 @@
     <string name="error_phone_required">Masukkan nombor telefon anda</string>
     <string name="error_phone_invalid">Masukkan nombor telefon yang sah</string>
     <string name="error_login_failed_phone">Nombor telefon atau kata laluan tidak betul</string>
-    <string name="error_not_staff">Ini akaun Penyelia Ladang. Tekan “Penyelia Ladang” di atas untuk log masuk.</string>
+    <string name="error_not_staff">Ini akaun Pengurus Ladang. Tekan “Pengurus Ladang” di atas untuk log masuk.</string>
     <string name="error_not_supervisor">Ini akaun Staf. Tekan “Staf” di atas untuk log masuk.</string>
-    <string name="error_account_inactive">Akaun ini telah dinyahaktifkan. Sila hubungi Penyelia Ladang anda.</string>
+    <string name="error_account_inactive">Akaun ini telah dinyahaktifkan. Sila hubungi Pengurus Ladang anda.</string>
     <string name="error_too_many_attempts">Terlalu banyak percubaan. Sila cuba sebentar lagi.</string>
     <string name="error_network">Tiada sambungan internet. Sila cuba lagi.</string>
 
     <!-- Login: forgot password -->
     <string name="dialog_forgot_title">Lupa kata laluan?</string>
-    <string name="dialog_forgot_message">Sila hubungi Penyelia Ladang anda. Mereka boleh menetapkan semula kata laluan dan menghantar kata laluan sementara yang baharu kepada anda.</string>
+    <string name="dialog_forgot_message">Sila hubungi Pengurus Ladang anda. Mereka boleh menetapkan semula kata laluan dan menghantar kata laluan sementara yang baharu kepada anda.</string>
 
     <!-- Create Account screen -->
     <string name="register_title">Cipta akaun anda</string>
@@ -98,6 +98,9 @@
     <string name="nav_detect">Kesan</string>
     <string name="nav_settings">Tetapan</string>
     <string name="cd_detect">Kesan penyakit daun</string>
+    <string name="nav_schedule">Jadual</string>
+    <string name="nav_results">Keputusan</string>
+    <string name="schedule_empty">Belum ada imbasan dijadualkan</string>
 
     <!-- Home: header -->
     <string name="greeting_morning">Selamat pagi,</string>
@@ -118,7 +121,7 @@
     <string name="tip_chilli_title">Tip cili</string>
     <string name="tip_chilli_body">Periksa bahagian bawah daun untuk lalat putih.</string>
     <string name="tip_row_title">Simpan dengan baris ladang</string>
-    <string name="tip_row_body">Pilih blok dan baris sebelum menyimpan, supaya Penyelia Ladang tahu di mana untuk diperiksa.</string>
+    <string name="tip_row_body">Pilih blok dan baris sebelum menyimpan, supaya Pengurus Ladang tahu di mana untuk diperiksa.</string>
 
     <!-- Home: recent scans -->
     <string name="home_recent_title">Imbasan terkini</string>
@@ -139,7 +142,7 @@
 
 
     <!-- Supervisor Home -->
-    <string name="supervisor_greeting">Hai, Penyelia Ladang</string>
+    <string name="supervisor_greeting">Hai, Pengurus Ladang</string>
 
     <!-- Placeholder pages -->
     <string name="placeholder_coming_soon">Halaman ini akan datang</string>
@@ -193,7 +196,7 @@
 
     <!-- set new password (first login) -->
     <string name="set_password_title">Tetapkan kata laluan baharu</string>
-    <string name="set_password_subtitle">Demi keselamatan anda, sila tukar kata laluan sementara yang diberikan oleh Penyelia Ladang anda.</string>
+    <string name="set_password_subtitle">Demi keselamatan anda, sila tukar kata laluan sementara yang diberikan oleh Pengurus Ladang anda.</string>
     <string name="hint_new_password">Kata laluan baharu</string>
     <string name="hint_confirm_new_password">Sahkan kata laluan baharu</string>
     <string name="set_password_rules">Sekurang-kurangnya 8 aksara, dengan huruf besar, huruf kecil, nombor dan simbol (cth. @ # $ %).</string>
@@ -442,7 +445,7 @@
     <string name="sv_alerts_err_send">Tidak dapat menghantar amaran. Sila cuba lagi.</string>
 
     <!-- staff home: alert from supervisor (FR-MON-03) -->
-    <string name="home_alert_from">Amaran daripada Penyelia Ladang anda</string>
+    <string name="home_alert_from">Amaran daripada Pengurus Ladang anda</string>
     <string name="home_alert_new">Baharu</string>
     <string name="home_alert_more">+%1$d lagi</string>
     <string name="btn_got_it">Faham</string>
@@ -452,6 +455,6 @@
     <string name="notif_title">Notifikasi</string>
     <string name="notif_mark_all_read">Tandakan semua dibaca</string>
     <string name="notif_empty">Belum ada notifikasi</string>
-    <string name="notif_from">Daripada Penyelia Ladang anda</string>
+    <string name="notif_from">Daripada Pengurus Ladang anda</string>
     <string name="cd_notifications">Notifikasi</string>
 </resources>

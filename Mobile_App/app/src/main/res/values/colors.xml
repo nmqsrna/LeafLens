@@ -62,6 +62,9 @@
     <color name="sv_amber_soft">#FFFBEBCF</color>
 
     <!-- condition colours (charts) -->
+    <!-- disease info card: treatment suggestions -->
+    <color name="info_blue">#FF0C447C</color>
+    <color name="info_blue_soft">#FFE6F1FB</color>
     <color name="class_healthy">#FF3B7D23</color>
     <color name="class_bacterial_spot">#FFC62828</color>
     <color name="class_cercospora">#FFD9622B</color>

@@ -80,6 +80,12 @@ public class HomeFragment extends Fragment {
     private ViewPager2 pagerTips;
     private LinearLayout layoutDots;
 
+    //tips move to the next card by themselves
+    private static final long TIP_DELAY_MS = 5000;   //5 seconds
+    private final Runnable autoSlide = () -> {
+        int next = (pagerTips.getCurrentItem() + 1) % layoutDots.getChildCount();   //after the last > first
+        pagerTips.setCurrentItem(next, true);
+    };
     //recent scans
     private RecyclerView recyclerRecent;
     private View cardEmptyRecent, btnSeeAll;
@@ -442,7 +448,38 @@ public class HomeFragment extends Fragment {
             public void onPageSelected(int position){
                 updateDots(position);
             }
+
+            @Override
+            public void onPageScrollStateChanged(int state){
+                if(state == ViewPager2.SCROLL_STATE_DRAGGING){
+                    stopAutoSlide();    //user is swiping > wait
+                }else if(state == ViewPager2.SCROLL_STATE_IDLE && isResumed()){
+                    startAutoSlide();   //card stopped > count 5 seconds again
+                }
+            }
         });
+    }
+
+    private void startAutoSlide(){
+        stopAutoSlide();   //never two timers at once
+        pagerTips.postDelayed(autoSlide, TIP_DELAY_MS);
+    }
+
+    private void stopAutoSlide(){
+        pagerTips.removeCallbacks(autoSlide);
+    }
+
+    //home is showing > start, user leaves home > stop
+    @Override
+    public void onResume(){
+        super.onResume();
+        startAutoSlide();
+    }
+
+    @Override
+    public void onPause(){
+        super.onPause();
+        stopAutoSlide();
     }
 
     //adds one small dot per slide
