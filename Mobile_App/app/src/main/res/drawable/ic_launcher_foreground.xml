@@ -1,30 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--app logo: scan frame + chilli leaf with disease spots-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
-        <aapt:attr name="android:fillColor">
+
+    <!--scan frame: shadow, then the white corners-->
+    <group
+        android:translateX="1.4"
+        android:translateY="2">
+        <path
+            android:pathData="M31,43V37a6,6 0 0 1 6,-6h6M65,31h6a6,6 0 0 1 6,6v6M77,65v6a6,6 0 0 1 -6,6h-6M43,77h-6a6,6 0 0 1 -6,-6v-6"
+            android:strokeWidth="4.4"
+            android:strokeColor="#5906291A"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+    <path
+        android:pathData="M31,43V37a6,6 0 0 1 6,-6h6M65,31h6a6,6 0 0 1 6,6v6M77,65v6a6,6 0 0 1 -6,6h-6M43,77h-6a6,6 0 0 1 -6,-6v-6"
+        android:strokeWidth="4.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
             <gradient
-                android:endX="85.84757"
-                android:endY="92.4963"
-                android:startX="42.9492"
-                android:startY="49.59793"
-                android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
-            </gradient>
+                android:type="linear"
+                android:startX="32"
+                android:startY="30"
+                android:endX="76"
+                android:endY="78"
+                android:startColor="#FFFFFF"
+                android:endColor="#A9C4B1" />
         </aapt:attr>
     </path>
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
-        android:strokeWidth="1"
-        android:strokeColor="#00000000" />
+
+    <!--leaf: everything inside this group is drawn at 82% size-->
+    <group
+        android:scaleX="0.82"
+        android:scaleY="0.82"
+        android:translateX="9.72"
+        android:translateY="9.72">
+
+        <!--leaf shadow-->
+        <group
+            android:translateX="3"
+            android:translateY="4">
+            <path
+                android:fillColor="#5906291A"
+                android:pathData="M35,75C27,57 34,37 52,34C61,32.5 69,32 77,27C77,36 79,45 76,55C72,70 54,79 35,75Z" />
+        </group>
+
+        <!--stem-->
+        <path
+            android:pathData="M37,72C34,76 32,79 30.5,83"
+            android:strokeWidth="3.6"
+            android:strokeColor="#5E9E3A"
+            android:strokeLineCap="round" />
+
+        <!--light side-->
+        <path android:pathData="M35,75C27,57 34,37 52,34C61,32.5 69,32 77,27C67,42 46,53 35,75Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="38"
+                    android:startY="36"
+                    android:endX="54"
+                    android:endY="62"
+                    android:startColor="#C9EC7E"
+                    android:endColor="#74B843" />
+            </aapt:attr>
+        </path>
+
+        <!--shaded side-->
+        <path android:pathData="M35,75C46,53 67,42 77,27C77,36 79,45 76,55C72,70 54,79 35,75Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="52"
+                    android:startY="50"
+                    android:endX="68"
+                    android:endY="74"
+                    android:startColor="#2F7D36"
+                    android:endColor="#57A33E" />
+            </aapt:attr>
+        </path>
+
+        <!--small veins-->
+        <path
+            android:pathData="M41.5,65C38,60 36.5,55 36.5,50M49,55C45.5,50 44.5,46 45,41M58.5,46.5C56,43.5 55.5,41 56,38"
+            android:strokeWidth="1.3"
+            android:strokeColor="#5E9F38"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M41.5,65C47,68 53,69.5 58,69M49,55C55,58.5 62,60 68,59M58.5,46.5C63,49 68,50 73,48.5"
+            android:strokeWidth="1.3"
+            android:strokeColor="#7DBF58"
+            android:strokeLineCap="round" />
+
+        <!--middle vein-->
+        <path
+            android:fillColor="#EAF7B8"
+            android:pathData="M35,75C46,53 67,42 77,27C66,40 44,51 35,75Z"
+            android:strokeWidth="0.9"
+            android:strokeColor="#EAF7B8"
+            android:strokeLineJoin="round" />
+
+        <!--disease spots: yellow edge, brown middle, light centre-->
+        <path
+            android:fillColor="#F2CF45"
+            android:pathData="M54.70,64.5a5.8,5.1 0 1 0 11.6 0a5.8,5.1 0 1 0 -11.6 0zM65.40,51.5a4.6,4.05 0 1 0 9.2 0a4.6,4.05 0 1 0 -9.2 0zM46.10,65.5a3.4,3 0 1 0 6.8 0a3.4,3 0 1 0 -6.8 0z" />
+        <path
+            android:fillColor="#8A4B1C"
+            android:pathData="M56.56,64.5a3.94,3.47 0 1 0 7.88 0a3.94,3.47 0 1 0 -7.88 0zM66.87,51.5a3.13,2.75 0 1 0 6.26 0a3.13,2.75 0 1 0 -6.26 0zM47.19,65.5a2.31,2.04 0 1 0 4.62 0a2.31,2.04 0 1 0 -4.62 0z" />
+        <path
+            android:fillColor="#E8D3AE"
+            android:pathData="M58.65,64.1a1.45,1.27 0 1 0 2.9 0a1.45,1.27 0 1 0 -2.9 0zM68.45,51.1a1.15,1.01 0 1 0 2.3 0a1.15,1.01 0 1 0 -2.3 0zM48.25,65.1a0.85,0.75 0 1 0 1.7 0a0.85,0.75 0 1 0 -1.7 0z" />
+    </group>
 </vector>
