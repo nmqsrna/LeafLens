@@ -104,27 +104,41 @@
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.button.MaterialButtonToggleGroup
-                    android:id="@+id/toggleSvLanguage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:selectionRequired="true"
-                    app:singleSelection="true">
+                <!-- pill switch: grey bar outside, white pill slides inside -->
+                <FrameLayout
+                    android:layout_width="136dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_switch_bar"
+                    android:padding="4dp">
 
-                    <Button
-                        android:id="@+id/btnSvLangEn"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/sv_lang_en" />
+                    <com.google.android.material.tabs.TabLayout
+                        android:id="@+id/toggleSvLanguage"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:background="@android:color/transparent"
+                        app:tabGravity="fill"
+                        app:tabIndicator="@drawable/bg_switch_pill"
+                        app:tabIndicatorAnimationMode="linear"
+                        app:tabIndicatorColor="@color/white"
+                        app:tabIndicatorFullWidth="true"
+                        app:tabIndicatorGravity="stretch"
+                        app:tabMinWidth="0dp"
+                        app:tabMode="fixed"
+                        app:tabRippleColor="@android:color/transparent"
+                        app:tabSelectedTextColor="@color/black"
+                        app:tabTextColor="@color/sv_text_muted">
 
-                    <Button
-                        android:id="@+id/btnSvLangBm"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/sv_lang_bm" />
-                </com.google.android.material.button.MaterialButtonToggleGroup>
+                        <com.google.android.material.tabs.TabItem
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sv_lang_en" />
+
+                        <com.google.android.material.tabs.TabItem
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sv_lang_bm" />
+                    </com.google.android.material.tabs.TabLayout>
+                </FrameLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

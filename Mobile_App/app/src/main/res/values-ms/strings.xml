@@ -27,7 +27,7 @@
 
     <!-- Login: role toggle and phone number -->
     <string name="login_as_staff">Staf</string>
-    <string name="login_as_supervisor">Pengurus Ladang</string>
+    <string name="login_as_manager">Pengurus Ladang</string>
     <string name="hint_phone">Nombor telefon</string>
     <string name="placeholder_phone">cth. 012-345 6789</string>
 
@@ -36,7 +36,7 @@
     <string name="error_phone_invalid">Masukkan nombor telefon yang sah</string>
     <string name="error_login_failed_phone">Nombor telefon atau kata laluan tidak betul</string>
     <string name="error_not_staff">Ini akaun Pengurus Ladang. Tekan “Pengurus Ladang” di atas untuk log masuk.</string>
-    <string name="error_not_supervisor">Ini akaun Staf. Tekan “Staf” di atas untuk log masuk.</string>
+    <string name="error_not_manager">Ini akaun Staf. Tekan “Staf” di atas untuk log masuk.</string>
     <string name="error_account_inactive">Akaun ini telah dinyahaktifkan. Sila hubungi Pengurus Ladang anda.</string>
     <string name="error_too_many_attempts">Terlalu banyak percubaan. Sila cuba sebentar lagi.</string>
     <string name="error_network">Tiada sambungan internet. Sila cuba lagi.</string>

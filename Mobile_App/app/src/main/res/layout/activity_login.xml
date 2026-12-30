@@ -68,38 +68,41 @@
                 android:text="@string/login_subtitle"
                 android:textAppearance="?attr/textAppearanceBodyMedium" />
 
-            <!-- ===== Role: Staff | Farm Manager ===== -->
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/toggleRole"
+            <!-- pill switch: grey bar outside, white pill slides inside -->
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginTop="20dp"
-                app:checkedButton="@id/btnRoleStaff"
-                app:selectionRequired="true"
-                app:singleSelection="true">
+                android:background="@drawable/bg_switch_bar"
+                android:padding="4dp">
 
-                <Button
-                    android:id="@+id/btnRoleStaff"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="@string/login_as_staff"
-                    app:cornerRadius="24dp" />
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/toggleRole"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:background="@android:color/transparent"
+                    app:tabGravity="fill"
+                    app:tabIndicator="@drawable/bg_switch_pill"
+                    app:tabIndicatorAnimationMode="linear"
+                    app:tabIndicatorColor="@color/white"
+                    app:tabIndicatorFullWidth="true"
+                    app:tabIndicatorGravity="stretch"
+                    app:tabMode="fixed"
+                    app:tabRippleColor="@android:color/transparent"
+                    app:tabSelectedTextColor="@color/black"
+                    app:tabTextColor="@color/sv_text_muted">
 
-                <Button
-                    android:id="@+id/btnRoleManager"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="@string/login_as_manager"
-                    app:cornerRadius="24dp" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/login_as_staff" />
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/login_as_manager" />
+                </com.google.android.material.tabs.TabLayout>
+            </FrameLayout>
 
             <!-- ===== Phone number (replaces email) ===== -->
             <!-- updated 22_12_2026: underline field (LeafLens.UnderlineField in themes.xml) -->

@@ -11,12 +11,9 @@ import androidx.annotation.StringRes;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.leaflens.app.R;
 
-import java.net.ContentHandler;
-import java.security.PrivateKey;
-
 public class IntroDialogs {
 
-    //separate from the session, so these choice are kept after logout
+    //separate from the session, so these choices are kept after logout
     private static final String PREF_NAME = "leaflens_settings";
     private static final String KEY_SKIP_CAMERA = "skip_camera_intro";
     private static final String KEY_SKIP_GALLERY = "skip_gallery_intro";
@@ -24,7 +21,7 @@ public class IntroDialogs {
     private IntroDialogs(){}
 
     //before open camera
-    public static void  showCameraIntro(Context context, Runnable onContinue){
+    public static void showCameraIntro(Context context, Runnable onContinue){
         show(context, KEY_SKIP_CAMERA,
                 R.string.dialog_camera_title,
                 R.string.dialog_camera_message,
@@ -41,23 +38,24 @@ public class IntroDialogs {
                 onContinue);
     }
 
-    //show both intro again > for future option in settings
+    //show both intro again for this user > for future option in settings
     public static void resetAll(Context context){
         prefs(context).edit()
-                .remove(KEY_SKIP_CAMERA)
-                .remove(KEY_SKIP_GALLERY)
+                .remove(userKey(context, KEY_SKIP_CAMERA))
+                .remove(userKey(context, KEY_SKIP_GALLERY))
                 .apply();
     }
 
     //---
     private static void show(Context context, String skipKey,
                              @StringRes int title, @StringRes int message,
-                             @StringRes int positionButton, Runnable onContinue){
+                             @StringRes int positiveButton, Runnable onContinue){
 
         SharedPreferences prefs = prefs(context);
+        String key = userKey(context, skipKey);
 
-        //user chose don't show this again > go straight ahead
-        if(prefs.getBoolean(skipKey, false)){
+        //this user chose don't show again > go straight ahead
+        if(prefs.getBoolean(key, false)){
             onContinue.run();
             return;
         }
@@ -71,17 +69,22 @@ public class IntroDialogs {
                 .setMessage(message)
                 .setView(checkboxView)
                 .setNegativeButton(R.string.btn_cancel, null)
-                .setPositiveButton(positionButton, (dialog, which) ->  {
-                    if(checkBox.isChecked()) {
-                        prefs.edit().putBoolean(skipKey, true).apply();
+                .setPositiveButton(positiveButton, (dialog, which) -> {
+                    if(checkBox.isChecked()){
+                        prefs.edit().putBoolean(key, true).apply();
                     }
                     onContinue.run();
                 })
                 .show();
-        }
+    }
 
-        private static SharedPreferences prefs(Context context){
-            return context.getApplicationContext()
-                    .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        }
+    //one saved choice per user, e.g. skip_camera_intro_<uid>
+    private static String userKey(Context context, String key){
+        return key + "_" + new SessionManager(context).getUid();
+    }
+
+    private static SharedPreferences prefs(Context context){
+        return context.getApplicationContext()
+                .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+    }
 }

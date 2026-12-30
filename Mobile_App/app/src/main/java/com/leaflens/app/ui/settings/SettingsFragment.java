@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.leaflens.app.R;
@@ -77,16 +77,25 @@ public class SettingsFragment extends Fragment {
 
     //--------language--------
 
-    //en or bm (choice is remembered; app reloads in the new language, stays on this tab)
-    private void setupLanguageToggle(MaterialButtonToggleGroup toggle){
-        toggle.check(LANG_MALAY.equals(currentLanguage()) ? R.id.btnSettingsLangBm : R.id.btnSettingsLangEn);
+    private void setupLanguageToggle(TabLayout toggle){
+        //0 = EN, 1 = BM: show the language in use now
+        int current = LANG_MALAY.equals(currentLanguage()) ? 1 : 0;
+        toggle.selectTab(toggle.getTabAt(current));
 
-        toggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if(!isChecked) return;
-            String chosen = (checkedId == R.id.btnSettingsLangBm) ? LANG_MALAY : LANG_ENGLISH;
-            if(!chosen.equals(currentLanguage())){
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(chosen));
+        toggle.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab){
+                String chosen = (tab.getPosition() == 1) ? LANG_MALAY : LANG_ENGLISH;
+                if(!chosen.equals(currentLanguage())){
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(chosen));
+                }
             }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab){ }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab){ }
         });
     }
 

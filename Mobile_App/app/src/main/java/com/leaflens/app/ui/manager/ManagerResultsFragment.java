@@ -18,7 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.tabs.TabLayout;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -39,7 +39,7 @@ public class ManagerResultsFragment extends Fragment {
     private static final int HEALTHY = 0;
 
     //views
-    private MaterialButtonToggleGroup toggle;
+    private TabLayout toggle;
     private ProgressBar progress;
     private View cardEmpty, cardResults;
     private TextView tvEmptyTitle, tvEmptyBody, tvTotalLabel, tvTotal;
@@ -95,10 +95,19 @@ public class ManagerResultsFragment extends Fragment {
         tvTotal = view.findViewById(R.id.tvSvResultsTotal);
         layoutBlocks = view.findViewById(R.id.layoutSvResultBlocks);
 
-        //by staff first (UC-04 step 1)
-        toggle.check(R.id.btnSvResultsByStaff);
-        toggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if(isChecked) render();
+
+        layoutBlocks = view.findViewById(R.id.layoutSvResultBlocks);
+
+        //0 = by staff (selected first), 1 = by farm row
+        toggle.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab){ render(); }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab){ }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab){ }
         });
 
         progress.setVisibility(View.VISIBLE);
@@ -163,7 +172,7 @@ public class ManagerResultsFragment extends Fragment {
         cardEmpty.setVisibility(View.GONE);
         cardResults.setVisibility(View.VISIBLE);
 
-        boolean byStaff = toggle.getCheckedButtonId() != R.id.btnSvResultsByRow;
+        boolean byStaff = toggle.getSelectedTabPosition() != 1;
         List<Group> groups = byStaff ? groupByStaff() : groupByRow();
 
         //draw blocks

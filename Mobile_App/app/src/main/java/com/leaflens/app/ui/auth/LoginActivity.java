@@ -19,7 +19,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -42,7 +42,7 @@ public class LoginActivity extends AppCompatActivity {
 
 
     //views
-    private MaterialButtonToggleGroup toggleRole;
+    private TabLayout toggleRole;
     private TextInputLayout tilPhone, tilPassword;
     private TextInputEditText etPhone, etPassword;
     private Button btnLogin, btnForgotPassword;
@@ -159,9 +159,9 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
-    //which role the user chose in the toggle: "grower" or "manager"
+    //which role the user chose in the switch: 0 = staff (grower), 1 = farm manager
     private String selectedRole(){
-        return (toggleRole.getCheckedButtonId() == R.id.btnRoleManager)
+        return (toggleRole.getSelectedTabPosition() == 1)
                 ? SessionManager.ROLE_MANAGER
                 : SessionManager.ROLE_GROWER;
     }
@@ -266,12 +266,18 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     //show or hide spinner & block input while logging in
+    //show or hide spinner & block input while logging in
     private void setLoading(boolean loading){
         progressLogin.setVisibility(loading ? View.VISIBLE : View.GONE);
         btnLogin.setEnabled(!loading);
         etPhone.setEnabled(!loading);
         etPassword.setEnabled(!loading);
-        toggleRole.setEnabled(!loading);
+
+        //lock both sides of the switch while logging in
+        for(int i = 0; i < toggleRole.getTabCount(); i++){
+            TabLayout.Tab tab = toggleRole.getTabAt(i);
+            if(tab != null) tab.view.setEnabled(!loading);
+        }
     }
 
     //manager > manager home, grower > normal home (bottom bar)
